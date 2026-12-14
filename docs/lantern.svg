@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <title>LanternDelta</title>
+ <rect width="512" height="512" fill="#10242e"/>
+ <path d="M212 116a44 44 0 0 1 88 0" fill="none" stroke="#fff1c9" stroke-width="17"/>
+ <path d="m155 141 101-33 101 33v21H155Z" fill="#ff8657"/>
+ <path d="m174 181 16 159h132l16-159Z" fill="#ffd280"/>
+ <path d="M256 186 175 341h162Z" fill="#fff6ce"/>
+ <path d="M256 229 212 319h88Z" fill="#ff8657"/>
+ <path d="m166 352-19 33h218l-19-33Z" fill="#ff8657"/>
+ <path d="m111 184-36-16m29 67-46 4m61 46-34 18m316-119 36-16m-29 67 46 4m-61 46 34 18" fill="none" stroke="#78dcc6" stroke-width="14" stroke-linecap="round"/>
+ <path fill="#78dcc6" d="M201 403h110v12H201z"/>
+</svg>

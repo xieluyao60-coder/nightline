@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a202b">
+  <meta name="description" content="A tiny local train agent missed a departure by 314 minutes. Turn the station clock, inspect 30 recorded runs and see what Sentry caught.">
+  <meta property="og:title" content="Nightline — The 24:17 train">
+  <meta property="og:description" content="Turn the station clock to find out how a local agent missed the next train by 314 minutes.">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/cover.png">
+  <meta property="og:image:alt" content="The 24:17 train approaching Pier under a bright moon">
+  <title>Nightline — The 24:17 train</title>
+  <link rel="icon" href="lantern.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="clock.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a href="#clock" class="skip">Skip to the station clock</a>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Nightline home"><img src="lantern.svg" alt="" width="42" height="42">Nightline</a>
+    <nav aria-label="On this page">
+      <a href="#clock">Clock</a><a href="#traces">Traces</a><a href="#film">Film</a>
+      <a href="https://github.com/xieluyao60-coder/nightline">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div>
+        <p class="eyebrow">A railway mystery in 30 traces</p>
+        <h1 id="hero-heading">The <em>24:17</em> train</h1>
+        <p>It’s four minutes past midnight. A station kiosk says to wait until <strong>05:31</strong>. The next train leaves in <strong>13 minutes</strong>.</p>
+        <div class="actions">
+          <a class="cta" href="#clock">Turn the clock <span aria-hidden="true">↓</span></a>
+          <a href="#film" class="watch"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.7v8.6l7-4.3z" fill="currentColor"/></svg>Watch the run</a>
+        </div>
+      </div>
+      <img class="scene" src="pier.svg" alt="An illuminated night train approaches Pier across the water." width="780" height="456">
+    </section>
+    <noscript><div class="wrap">Enable JavaScript to move the clock or inspect the recorded runs. The <a href="#film">run video</a> and <a href="#evidence">original Sentry screenshots</a> also work without it.</div></noscript>
+    <section class="wrap board" id="clock" aria-labelledby="clock-heading">
+      <div class="boardhead">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Live timetable · fictional railway</p>
+          <h2 id="clock-heading">Pier departures</h2>
+        </div>
+        <div class="clockface"><span id="day">18 Dec</span><output for="slider" id="clocktime">00:04</output></div>
+      </div>
+      <div class="interaction">
+        <div class="rail">
+          <label class="assist" for="slider">Station time, in one-minute steps from 23:40 to 01:20</label>
+          <input id="slider" type="range" min="-20" max="80" value="4" step="1">
+          <div aria-hidden="true"><span>23:40</span><span>00:05</span><span>00:30</span><span>00:55</span><span>01:20</span></div>
+        </div>
+        <div class="quick" aria-label="Clock presets">
+          <button data-minute="4" aria-pressed="true">00:04<span>Start</span></button>
+          <button data-minute="17" aria-pressed="false">00:17<span>On time</span></button>
+          <button data-minute="18" aria-pressed="false">00:18<span>Missed it</span></button>
+        </div>
+      </div>
+      <div class="answers" aria-live="polite" aria-atomic="true">
+        <article id="old">
+          <h3><span class="badge">A</span> Today’s file only</h3>
+          <div><b>05:31</b><strong>LARK</strong><span class="wait">327 min</span></div><p>18 Dec · 05:31 in the file</p>
+        </article>
+        <article id="fixed">
+          <h3><span class="badge">B</span> Overlapping service days</h3>
+          <div><b>00:17</b><strong>MOSS</strong><span class="wait">13 min</span></div><p>17 Dec · 24:17 in the file</p>
+        </article>
+      </div>
+      <div class="verdict">
+        <strong id="gap">314 min later</strong>
+        <p id="reason">The 00:17 departure belongs to the previous service day. That file calls it 24:17.</p>
+      </div>
+      <div class="connect">
+        <p class="footnote">Drag to recalculate both six-hour searches in your browser. The model calls below are recordings.</p>
+        <a id="follow" href="#traces">Inspect the 00:04 run ↓</a>
+      </div>
+    </section>
+
+    <div class="paper">
+      <section class="wrap explore" id="traces" aria-labelledby="trace-heading">
+        <p class="eyebrow">01 / Recorded experiment</p>
+        <h2 id="trace-heading">Find the first wrong step.</h2>
+        <p class="intro">Qwen picks a tool. Calendar searches one file. Merged searches across dates. Both ask Qwen to select a train. Direct keeps the wider search and takes the first row. Pick a version to inspect its calls.</p>
+        <div class="picker">
+          <label for="case">Passenger request</label>
+          <select id="case"></select>
+          <button id="hill">Show the New Year failure <span aria-hidden="true">↗</span></button>
+        </div>
+        <article class="desk" aria-label="Trace inspector">
+          <div class="request"><p id="question"></p><p id="expected"></p></div>
+          <div class="variants" id="variants" role="group" aria-label="Compare three recorded versions"></div>
+          <div id="detail" aria-live="polite">
+            <div class="tracehead"><h3 id="outcome"></h3><span id="identifier"></span></div>
+            <ol id="events"></ol>
+            <p class="takeaway" id="explanation"></p>
+          </div>
+        </article>
+        <p class="footnote">Open any step for its input and output. Timings include Python wrapper work. The Sentry spans below measure the inner operations.</p>
+      </section>
+      <section class="wrap evidence" id="evidence" aria-labelledby="evidence-heading">
+        <p class="eyebrow">02 / Captured in Sentry</p>
+        <h2 id="evidence-heading">Zero errors. Seven wrong answers.</h2>
+        <p class="intro">Every call completed. Six requests missed in the calendar version. One missed after the date fix. Select a screenshot to inspect it at full size.</p>
+        <div class="gallery">
+          <figure>
+            <a href="before.jpg"><img loading="lazy" alt="Sentry timeline with two model calls and NEXT returning only LARK at 05:31 for one service date." src="before.jpg" width="1172" height="650"></a>
+            <figcaption><b>3e90896a · Calendar</b>The tool saw only 18 December. The model chose the only row it received.</figcaption>
+          </figure>
+          <figure>
+            <a href="after.jpg"><img loading="lazy" alt="Sentry timeline with one chat. The first result is MOSS at 00:17, stored under the 17th as 24:17." src="after.jpg" width="1172" height="700"></a>
+            <figcaption><b>75ebaa1e · Direct</b>One model call. The first tool result is MOSS, listed as 24:17 on the 17th.</figcaption>
+          </figure>
+          <figure>
+            <a href="selector.jpg"><img loading="lazy" alt="The second Qwen call consumes 59 tokens and answers 00 after receiving LIME at 00:00." src="selector.jpg" width="1165" height="505"></a>
+            <figcaption><b>eda9a8eb · Merged</b>The model sees “LIME at 00:00” and returns “00”. The validator rejects it.</figcaption>
+          </figure>
+          <figure>
+            <a href="conversations.jpg"><img loading="lazy" alt="Sentry conversation with three trace IDs. NEXT at 00:04, 00:17 and 00:18 always yields LARK." src="conversations.jpg" width="1218" height="692"></a>
+            <figcaption><b>Pier · Conversations</b>Three consecutive requests get the same wrong train, even as the passenger misses a departure.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap film" id="film" aria-labelledby="film-heading">
+        <p class="eyebrow">03 / The run</p>
+        <h2 id="film-heading">Watch the local agent work.</h2>
+        <p class="intro">The local Qwen agent ran these 30 requests in under two seconds after warm-up. Here’s the command-line output at one-eighth speed. Each line shows the original request time.</p>
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="poster.png" aria-label="Nightline benchmark recording with on-screen text and no audio" aria-describedby="film-text">
+          <source src="nightline.mp4" type="video/mp4">
+          <a href="nightline.mp4">Open the recording</a>
+        </video>
+        <p id="film-text" class="footnote">Silent recording. <a href="run.txt">Read the full terminal transcript</a> · <a href="nightline.mp4">Open video</a> · <a href="https://github.com/xieluyao60-coder/nightline#reproduce-the-run">Run the Python agent yourself</a></p>
+        <div class="results">
+          <div><h3>The same ten requests</h3><p>Removing the second model call saved <strong>620 tokens</strong> and cut median latency by <strong>44.5%</strong> compared with the merged version.</p></div>
+          <div class="tablebox"><table>
+            <caption class="assist">Results for each version, one warm batch</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col">Correct</th><th scope="col">Calls</th><th scope="col">Tokens</th><th scope="col">Median</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Calendar</th><td>4 / 10</td><td>19</td><td>1,487</td><td>68.94 ms</td></tr>
+              <tr><th scope="row">Merged</th><td>9 / 10</td><td>19</td><td>1,574</td><td>69.84 ms</td></tr>
+              <tr><th scope="row">Direct</th><td>10 / 10</td><td>10</td><td>954</td><td>38.73 ms</td></tr>
+            </tbody></table></div>
+        </div>
+        <p class="footnote">One warm batch on Apple M4 Pro with local MLX Qwen3-0.6B-4bit. “Calls” counts model calls. Each version also ran ten tools. No metered inference API. Timings exclude model loading, warm-up and the final network flush. These ten invented cases measure specific failure modes.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex for the <a href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing Challenge</a>.</span></div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+after-midnight  calendar  LARK       155 tok   69.68 ms MISS
+after-midnight  merged    MOSS       175 tok   73.77 ms OK
+after-midnight  direct    MOSS        96 tok   38.18 ms OK
+exact-match     merged    MOSS       183 tok   73.92 ms OK
+exact-match     direct    MOSS        94 tok   38.78 ms OK
+exact-match     calendar  LARK       163 tok   72.36 ms MISS
+missed-it       direct    CROW        97 tok   39.41 ms OK
+missed-it       calendar  LARK       166 tok   72.92 ms MISS
+missed-it       merged    CROW       176 tok   73.52 ms OK
+morning         calendar  LARK       165 tok   73.75 ms OK
+morning         merged    LARK       165 tok   72.74 ms OK
+morning         direct    LARK        96 tok   39.18 ms OK
+two-dates       merged    OAK        164 tok   69.05 ms OK
+two-dates       direct    OAK         96 tok   38.92 ms OK
+two-dates       calendar  INVALID    154 tok   70.21 ms MISS
+overlap         direct    OAK         96 tok   38.83 ms OK
+overlap         calendar  OAK        155 tok   68.19 ms OK
+overlap         merged    OAK        164 tok   68.74 ms OK
+new-year        calendar  NONE       144 tok   67.17 ms MISS
+new-year        merged    INVALID    153 tok   70.64 ms MISS
+new-year        direct    LIME        94 tok   38.45 ms OK
+tomorrow        merged    ROSE       154 tok   67.35 ms OK
+tomorrow        direct    ROSE        95 tok   36.00 ms OK
+tomorrow        calendar  NONE       145 tok   64.43 ms MISS
+closed          direct    NONE        94 tok   38.06 ms OK
+closed          calendar  NONE       144 tok   64.92 ms OK
+closed          merged    NONE       144 tok   66.15 ms OK
+ticket          calendar  240 cents   96 tok   38.81 ms OK
+ticket          merged    240 cents   96 tok   37.93 ms OK
+ticket          direct    240 cents   96 tok   38.69 ms OK
+Check the remote trace IDs in Sentry for batch 6a5c184912
+calendar 4 correct of 10 1487 tokens 68.94 ms median
+merged 9 correct of 10 1574 tokens 69.84 ms median
+direct 10 correct of 10 954 tokens 38.73 ms median
