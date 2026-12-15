@@ -8,6 +8,7 @@ import unittest
 
 import sentry_sdk as sdk
 
+from decoder_probe import STORED, verify_scores
 from examples import CONTROLS, NAMES
 from kiosk import confirm
 from lille import by_service_day, first, indexes, service_seconds
@@ -163,6 +164,29 @@ class PublishedTest(unittest.TestCase):
             self.assertTrue(set(routes.values()).issubset(ROUTES))
         self.assertEqual(Counter(r.split()[1] for r in examples["Harbor"].values()),
                          {"HILL": 29, "PIER": 7})
+
+    def test_station_probe_keeps_the_recorded_verb_and_decision(self):
+        probe = json.loads(STORED.read_text())
+        variants = json.loads((DOCS / "examples.json").read_text())
+        records = self.data["records"]
+        verify_scores(probe, records, variants)
+        full = probe["Park"]
+        self.assertEqual(full["unknown-N01"]["top_piece"], " QU")
+        self.assertEqual(full["unknown-N06"]["full_choice"], "HILL")
+        self.assertEqual(full["fresh-N03-hill"]["top_piece"], " Hill")
+        self.assertTrue(all(full[key]["forced"] for key in variants["Park"]))
+        self.assertEqual(Counter(full[key]["full_choice"] for key in variants["Park"]),
+                         {"PIER": 18, "HILL": 12, "MILL": 6})
+        valid = [q for q in records if q["target"]]
+        self.assertEqual(len(valid), 144)
+        self.assertTrue(all(full[q["key"]]["original"] == full[q["key"]]["full_choice"]
+                            for q in valid))
+        blocked = [q for q in valid if full[q["key"]]["forced"]]
+        self.assertEqual(len(blocked), 4)
+        self.assertEqual(sum(q["turns"]["menu"]["outcome"] == "correct" for q in blocked), 3)
+        for split, count in [("either", 21), ("limit", 11)]:
+            self.assertEqual(sum(not full[q["key"]]["forced"] for q in records
+                                 if q["split"] == split), count)
 
 
 class ScheduleTest(unittest.TestCase):
