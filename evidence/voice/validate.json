@@ -1,0 +1,226 @@
+{
+  "arms": {
+    "confirm_now": {
+      "correct_deferred": 1054,
+      "executed": 3140,
+      "match": 3093,
+      "no_as_action": 1,
+      "prompt": 1184,
+      "unintelligible_as_action": 24
+    },
+    "context": {
+      "correct_deferred": 667,
+      "executed": 3544,
+      "match": 3480,
+      "no_as_action": 15,
+      "no_as_now": 14,
+      "now_executed": 404,
+      "now_match": 387,
+      "prompt": 780,
+      "unintelligible_as_action": 26,
+      "unknown_as_now": 2
+    },
+    "direct": {
+      "executed": 4324,
+      "match": 4147,
+      "no_as_action": 110,
+      "no_as_now": 109,
+      "now_executed": 1184,
+      "now_match": 1054,
+      "unintelligible_as_action": 35,
+      "unknown_as_now": 11
+    }
+  },
+  "bare_now": {
+    "NEXT": 2,
+    "NO": 109,
+    "NOW": 1054,
+    "OTHER": 8,
+    "UNKNOWN": 11,
+    "affirm_NEXT": 1,
+    "affirm_NO": 14,
+    "affirm_NOW": 387,
+    "affirm_UNKNOWN": 2,
+    "after_affirm": 404,
+    "calls": 898,
+    "elsewhere": 780,
+    "gaps": 34,
+    "turns": 1184
+  },
+  "credit": "Let's Go Database, Carnegie Mellon University © 2010–2011. Aggregate replay of annotations.",
+  "license": "https://github.com/DialRC/LetsGoDataset/blob/8e7a60c0e20ef5550d0f653475875b3faed8999e/LICENSE",
+  "months": {
+    "200904": {
+      "arms": {
+        "confirm_now": {
+          "correct_deferred": 347,
+          "executed": 944,
+          "match": 925,
+          "no_as_action": 0,
+          "prompt": 386,
+          "unintelligible_as_action": 10
+        },
+        "context": {
+          "correct_deferred": 213,
+          "executed": 1082,
+          "match": 1059,
+          "no_as_action": 3,
+          "no_as_now": 3,
+          "now_executed": 138,
+          "now_match": 134,
+          "prompt": 248,
+          "unintelligible_as_action": 11,
+          "unknown_as_now": 1
+        },
+        "direct": {
+          "executed": 1330,
+          "match": 1272,
+          "no_as_action": 32,
+          "no_as_now": 32,
+          "now_executed": 386,
+          "now_match": 347,
+          "unintelligible_as_action": 14,
+          "unknown_as_now": 4
+        }
+      },
+      "bare_now": {
+        "NO": 32,
+        "NOW": 347,
+        "OTHER": 3,
+        "UNKNOWN": 4,
+        "affirm_NO": 3,
+        "affirm_NOW": 134,
+        "affirm_UNKNOWN": 1,
+        "after_affirm": 138,
+        "calls": 299,
+        "elsewhere": 248,
+        "gaps": 11,
+        "turns": 386
+      },
+      "population": {
+        "calls": 1451,
+        "reference_commands": 1418,
+        "turns": 21747,
+        "unintelligible": 4030
+      }
+    },
+    "200905": {
+      "arms": {
+        "confirm_now": {
+          "correct_deferred": 360,
+          "executed": 1128,
+          "match": 1115,
+          "no_as_action": 1,
+          "prompt": 394,
+          "unintelligible_as_action": 5
+        },
+        "context": {
+          "correct_deferred": 231,
+          "executed": 1264,
+          "match": 1244,
+          "no_as_action": 7,
+          "no_as_now": 6,
+          "now_executed": 136,
+          "now_match": 129,
+          "prompt": 258,
+          "unintelligible_as_action": 6,
+          "unknown_as_now": 1
+        },
+        "direct": {
+          "executed": 1522,
+          "match": 1475,
+          "no_as_action": 31,
+          "no_as_now": 30,
+          "now_executed": 394,
+          "now_match": 360,
+          "unintelligible_as_action": 7,
+          "unknown_as_now": 2
+        }
+      },
+      "bare_now": {
+        "NO": 30,
+        "NOW": 360,
+        "OTHER": 2,
+        "UNKNOWN": 2,
+        "affirm_NO": 6,
+        "affirm_NOW": 129,
+        "affirm_UNKNOWN": 1,
+        "after_affirm": 136,
+        "calls": 307,
+        "elsewhere": 258,
+        "gaps": 8,
+        "turns": 394
+      },
+      "population": {
+        "calls": 1828,
+        "reference_commands": 1680,
+        "turns": 25772,
+        "unintelligible": 4748
+      }
+    },
+    "200906": {
+      "arms": {
+        "confirm_now": {
+          "correct_deferred": 347,
+          "executed": 1068,
+          "match": 1053,
+          "no_as_action": 0,
+          "prompt": 404,
+          "unintelligible_as_action": 9
+        },
+        "context": {
+          "correct_deferred": 223,
+          "executed": 1198,
+          "match": 1177,
+          "no_as_action": 5,
+          "no_as_now": 5,
+          "now_executed": 130,
+          "now_match": 124,
+          "prompt": 274,
+          "unintelligible_as_action": 9,
+          "unknown_as_now": 0
+        },
+        "direct": {
+          "executed": 1472,
+          "match": 1400,
+          "no_as_action": 47,
+          "no_as_now": 47,
+          "now_executed": 404,
+          "now_match": 347,
+          "unintelligible_as_action": 14,
+          "unknown_as_now": 5
+        }
+      },
+      "bare_now": {
+        "NEXT": 2,
+        "NO": 47,
+        "NOW": 347,
+        "OTHER": 3,
+        "UNKNOWN": 5,
+        "affirm_NEXT": 1,
+        "affirm_NO": 5,
+        "affirm_NOW": 124,
+        "after_affirm": 130,
+        "calls": 292,
+        "elsewhere": 274,
+        "gaps": 15,
+        "turns": 404
+      },
+      "population": {
+        "calls": 1580,
+        "reference_commands": 1530,
+        "turns": 24119,
+        "unintelligible": 4175
+      }
+    }
+  },
+  "period": "validate",
+  "population": {
+    "calls": 4859,
+    "reference_commands": 4628,
+    "turns": 71638,
+    "unintelligible": 12953
+  },
+  "sha256": "09afa654a6d98ef1411be777deda245044b28d7f19bb6fcfb41929c17c1ed5d6",
+  "source": "https://github.com/DialRC/LetsGoDataset/blob/8e7a60c0e20ef5550d0f653475875b3faed8999e/annotations/letsgo_transcript_2008_2009_v4.csv"
+}
