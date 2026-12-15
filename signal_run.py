@@ -22,9 +22,9 @@ from tracing import configure, dump, messages, model_call, turn, validate
 ARMS = ("scope", "signal")
 
 
-def route(model, name, question):
+def route(model, name, question, *, contract=check):
     """No trial metadata or partner. A proposal and the final action are distinct."""
-    offer = check(question)
+    offer = contract(question)
     if not offer.routes:
         return dict(gate=offer.reason, action=None, reply=None, events=[],
                     text=None, probe=None, margin=None, features=None)
@@ -40,11 +40,11 @@ def route(model, name, question):
                 text=offer.text, probe=probe, margin=margin, features=features)
 
 
-def execute(model, name, trial, batch):
+def execute(model, name, trial, batch, *, variant="signal", contract=check):
     case = replace(trial.case, session=name + "-" + trial.phrase)
     start = perf_counter_ns()
-    with turn(case, "signal", batch) as root:
-        row = route(model, name, case.question)
+    with turn(case, variant, batch) as root:
+        row = route(model, name, case.question, contract=contract)
         action = row["action"]
         if action:
             result, choice, answer = serve(action, case.when)
@@ -67,7 +67,7 @@ def execute(model, name, trial, batch):
         })
         trace = root.trace_id
     elapsed = round((perf_counter_ns() - start) / 1e6, 3)
-    return dict(**row, trace=trace, case=case.key, model=name, policy="signal", ms=elapsed,
+    return dict(**row, trace=trace, case=case.key, model=name, policy=variant, ms=elapsed,
                 choice=choice, outcome=outcome, tokens=tokens)
 
 
@@ -82,7 +82,7 @@ def checked_record(row, spans, trial, batch):
         if operation == "invoke_agent":
             fields = dict(batch=batch, pair=trial.phrase, model=name, variant=arm, split=trial.split,
                           action=row["action"] or "ASK", expected=trial.route or "ASK")
-            if arm == "signal":
+            if arm in ("signal", "signal_v2"):
                 fields.update(proposal=row["reply"] or "ASK", revised=row["reply"] != row["action"])
                 for key in ("text", "probe", "margin"):
                     record[key] = row[key]
@@ -111,12 +111,12 @@ def checked_record(row, spans, trial, batch):
     return dict(**record, span_ms=elapsed)
 
 
-def pack(rows, spans, questions, names, batch):
+def pack(rows, spans, questions, names, batch, *, arms=ARMS):
     group = defaultdict(list)
     for span in spans:
         group[span["trace_id"]].append(span)
     index = {(r["case"], r["model"], r["policy"]): r for r in rows}
-    count = 2 * len(questions) * len(names)
+    count = len(arms) * len(questions) * len(names)
     if not (len(index) == len(rows) == len(group) == count):
         raise ValueError("Incomplete SDK capture")
     records, features = [], {}
@@ -125,7 +125,7 @@ def pack(rows, spans, questions, names, batch):
         runs = {}
         for name in names:
             runs[name] = {}
-            for arm in ARMS:
+            for arm in arms:
                 row = index[case.key, name, arm]
                 runs[name][arm] = checked_record(row, group[row["trace"]], trial, batch)
                 if row.get("features"):

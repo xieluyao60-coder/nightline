@@ -23,7 +23,7 @@ MODES = (*ARMS, "raw", "probe", "text")
 MEASURES = ("correct", "wrong", "unanswered", "withheld", "false_call")
 
 
-def audit(data, vectors, *, bank=None):
+def audit(data, vectors, *, bank=None, contract=signal):
     check(set(data) == {"models", "batch", "records"} and re.fullmatch("[0-9a-f]{10}", data["batch"]),
           "Invalid batch")
     names = data["models"]
@@ -37,7 +37,7 @@ def audit(data, vectors, *, bank=None):
                         target=trial.route, expected=c.expected)
         check({k: v for k, v in q.items() if k != "runs"} == identity, "Wrong input or key")
         check(set(q["runs"]) == set(names), "Wrong models")
-        gates = {"scope": scope(c.question)[0], "signal": signal(c.question)}
+        gates = {"scope": scope(c.question)[0], "signal": contract(c.question)}
         for name, results in q["runs"].items():
             check(set(results) == set(ARMS), "Missing arm")
             for arm, row in results.items():

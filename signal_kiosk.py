@@ -7,7 +7,7 @@ import sentry_sdk as sdk
 
 from fleet import FLEET, load
 from routing import serve
-from signal_gate import check
+from service_context import check
 from signal_run import route
 from timetable import Case
 from tracing import configure, dump, messages, turn, validate
@@ -15,10 +15,10 @@ from tracing import configure, dump, messages, turn, validate
 
 def ask(question, when, name, directory):
     case = Case("local", "kiosk", when, question)
-    memory = configure(signal=True)
+    memory = configure(retest=True)
     model = load(name, directory) if check(question).routes else None
-    with turn(case, "signal", "local") as root:
-        row = route(model, name, question)
+    with turn(case, "signal_v2", "local") as root:
+        row = route(model, name, question, contract=check)
         action = row["action"]
         if action:
             result, choice, answer = serve(action, when)
