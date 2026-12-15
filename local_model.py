@@ -20,16 +20,53 @@ class LocalModel:
             raise ValueError("Pass a local directory of verified weights")
         self.model, self.tok = load(str(location), tokenizer_config={"trust_remote_code": False})
 
-    def chat(self, system, messages):
+    def chat(self, system, messages, *, allowed=None):
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
         ids = self.tok.apply_chat_template(
             [{"role": "system", "content": system}, *messages],
             tokenize=True, add_generation_prompt=True, enable_thinking=False, return_dict=False,
         )
+        sampler = make_sampler(temp=0) if allowed is None else menu_sampler(self.tok, allowed)
         chunks = []
         for event in stream_generate(self.model, self.tok, ids, max_tokens=10,
-                                     sampler=make_sampler(temp=0)):
+                                     sampler=sampler):
             chunks.append(event.text)
-        return dict(text="".join(chunks).strip(), input=event.prompt_tokens,
+        text = "".join(chunks).strip()
+        if allowed is not None and text not in allowed:
+            raise ValueError("Generated text left the tool menu")
+        return dict(text=text, input=event.prompt_tokens,
                     output=event.generation_tokens, finish=event.finish_reason)
+
+
+def token_menu(tok, allowed):
+    """Map each reachable token prefix to the legal next token IDs."""
+    if not allowed:
+        raise ValueError("An empty offer means ask, not sample")
+    choices = {}
+    for option in allowed:
+        tokens = tuple(tok.encode(option, add_special_tokens=False))
+        if not tokens or len(tokens) >= 10 or tok.eos_token_id in tokens:
+            raise ValueError("Invalid code for the ten-token budget")
+        for pos, token in enumerate((*tokens, tok.eos_token_id)):
+            choices.setdefault(tokens[:pos], set()).add(token)
+    return {prefix: sorted(next_ids) for prefix, next_ids in choices.items()}
+
+
+def menu_sampler(tok, allowed):
+    """Greedy token choice over an explicit finite menu for one MLX stream."""
+    import mlx.core as mx
+
+    menu = token_menu(tok, allowed)
+    prefix = []
+
+    def sample(logprobs):
+        # MLX may sample one step ahead of consuming EOS.
+        if prefix and prefix[-1] == tok.eos_token_id:
+            return mx.array([tok.eos_token_id], dtype=mx.uint32)
+        ids = menu[tuple(prefix)]
+        index = 0 if len(ids) == 1 else mx.argmax(logprobs[:, ids], axis=-1).item()
+        prefix.append(ids[index])
+        return mx.array([ids[index]], dtype=mx.uint32)
+
+    return sample
