@@ -1,0 +1,43 @@
+Nightline | Two trains to Kerava | 15 December 2026
+
+Text description of a 30-second silent replay. All times refer to Helsinki.
+Data from Fintraffic / digitraffic.fi, CC BY 4.0. The animation pairs public
+station calls and shows the elapsed time between them.
+
+0 to 9.6 seconds
+Which train arrives first?
+
+The predictions were public by 13:46:53. At Helsinki the first option, K 9209,
+was due to leave at 14:01:00 and arrive in Kerava at 14:35:00. R 9681 was due
+to leave at 14:10:00 and arrive at 14:32:30. These are the public train
+numbers and clocks. The model saw aliases and equally shifted clocks.
+
+Qwen3 0.6B answered four times on the same pair. Each change is relative
+to the original layout. Here are the answers in display order.
+
+Original           A   K 9209
+Reverse rows       B   R 9681
+Exchange letters   B   K 9209
+Change both        A   R 9681
+
+The replies always point to the top row.
+
+9.6 to 16.75 seconds
+The agent trace lasted 140.433 ms. A board lookup preceded four model
+calls totaling 496 tokens. In execution order the calls were both changes,
+original, reversed rows and exchanged letters. The normal reply picked
+K 9209. A 0.022 ms check compared the posted arrivals. It returned R 9681.
+
+16.75 to 30 seconds
+A clock advances at compressed speed. The bars mark elapsed time between
+departure and arrival. No train positions were inferred.
+K 9209 left at 14:02:16 and arrived at 14:38:05.
+R 9681 left at 14:10:20 and arrived at 14:32:51.
+R 9681 left 8 minutes 4 seconds later and reached Kerava 314 seconds sooner.
+The linked arrival record shows the check helped on this decision.
+
+Forecast        24c2a795c7654afcaedee93cc0fdfc29
+Linked arrival  4f174eeffeb1412a91a415e001dda1bc
+Replay          https://xieluyao60-coder.github.io/nightline/rail.html?trace=24c2a795&show=1#trace
+Source          https://www.digitraffic.fi/en/railway-traffic/
+License         https://creativecommons.org/licenses/by/4.0/

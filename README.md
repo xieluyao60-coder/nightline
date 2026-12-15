@@ -4,6 +4,28 @@
 
 At **00:04** a fictional station kiosk recommends the **05:31**. The next train actually departs at **00:17**. A successful tool call can still be 314 minutes wrong.
 
+## Would you wait for the second train?
+
+[Pick a train in Helsinki](https://xieluyao60-coder.github.io/nightline/rail.html?trace=24c2a795#board), reverse the rows, and reveal both actual arrivals. [Replay a missed departure](https://xieluyao60-coder.github.io/nightline/rail.html?ride=HKI-KE#live) or open the [live reader](https://xieluyao60-coder.github.io/nightline/rail.html#live). It contacts Fintraffic only when you ask. This is a comparison of two direct trains, assuming either can be boarded.
+
+[![R 9681 departed 8 minutes 4 seconds later but reached Kerava 314 seconds earlier.](docs/arrival.png)](https://xieluyao60-coder.github.io/nightline/rail.html?trace=4f174eef&show=1#trace)
+
+In the [first half hour](https://xieluyao60-coder.github.io/nightline/rail.html?window=w1#score), Qwen3 8B picked the train that arrived first **92 times in 93**. Keeping both rows in place and exchanging only A and B dropped that to **6**. [Removing the menu](https://xieluyao60-coder.github.io/nightline/rail.html?pair=w1-040&view=2#context) kept all 372 replies identical. A clock check caught mistakes and also made the model redundant for this choice.
+
+[The same prompt five hours later](https://xieluyao60-coder.github.io/nightline/rail.html#twins) gave the same replies and the opposite winner. R saved 314 seconds in the afternoon and cost 774 seconds in the evening. [Compare the inputs and bound the misses](audit_twins.py) for any fixed rule that only sees those fields. The first historical forecast favoring K came **16 minutes 52 seconds after K left**. See [the version checks](evidence/rail/history.json) or [inspect the 296 helpful and 26 harmful overrides](https://xieluyao60-coder.github.io/nightline/rail.html#audit).
+
+[Watch the 30-second replay](https://xieluyao60-coder.github.io/nightline/rail.html#film) · [Text transcript](docs/rail-film.txt) · [Six windows and every late prediction](RAIL.md) · [Name the arrival time](https://xieluyao60-coder.github.io/nightline/rail.html#repair) · [Ask the opposite question](https://xieluyao60-coder.github.io/nightline/rail.html#opposite) · [Speech recognition on a deployed bus service](VOICE.md)
+
+From a full checkout with Git and Python 3.10+, trace a single choice in either direction. No account, downloaded weights or network needed.
+
+```sh
+python3 audit_rail.py --wave w1 --commits --trace 24c2a795
+python3 audit_rail.py --wave w1 --commits --trace 4f174eef
+python3 audit_delivery.py
+```
+
+## Explore the earlier experiments
+
 **[Follow the train and theatre tickets](https://xieluyao60-coder.github.io/nightline/signal.html?trace=c3bef0ef#desk)** · **[Ask the revised kiosk](https://xieluyao60-coder.github.io/nightline/signal.html#counter)** · [Run all 72 pairs](https://xieluyao60-coder.github.io/nightline/signal.html#grade) · [Two fresh Sentry tests](SIGNAL.md) · [Separate writer check](COUNTER.md)
 
 **[Ask the Lille kiosk](https://xieluyao60-coder.github.io/nightline/metro.html)** · **[Change one word on a ticket](https://xieluyao60-coder.github.io/nightline/tickets.html)** · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
@@ -245,6 +267,12 @@ NODE_PATH="$PWD/out/ui/node_modules" node signal_test.cjs
 
 The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The new page checks 6,480 trace references, 239 overrides, live scoring of all three wordings and explicit follow-up after a refusal. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. Browser rendering is outside this test.
 
+## Data for the railway and speech studies
+
+Railway data © [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/railway-traffic/), API v1, 15 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected, paired and translated calls, joined to observed movements. Provided as is without warranty. [Source terms and limitations](https://www.digitraffic.fi/en/terms-of-service/).
+
+Let's Go Database © 2010–2011 Carnegie Mellon University. [Original authors and documentation](https://github.com/DialRC/LetsGoDataset/tree/8e7a60c0e20ef5550d0f653475875b3faed8999e) · [License and disclaimer](https://github.com/DialRC/LetsGoDataset/blob/8e7a60c0e20ef5550d0f653475875b3faed8999e/LICENSE). Only new aggregate results are included.
+
 ## Credits
 
-A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex designed, implemented, tested, illustrated and documented Nightline and ran the experiments. Nine local MLX checkpoints produced the [paired results](PAIRS.md). All customer inputs, station data and prices in the Sentry project are fictional. The Lille demo and offline language model integration use the attributed public schedule above.
+A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex designed, implemented, tested, illustrated and documented Nightline and ran the experiments. Nine local MLX checkpoints produced the [paired results](PAIRS.md). Sentry received fictional requests, station names and prices. The arrival study sent clocks translated from public boards and differences in seconds. It sent no traveller data or speech transcripts. The Lille demo and offline language model integration use the attributed public schedule above.

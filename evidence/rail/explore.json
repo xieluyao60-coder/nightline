@@ -1,0 +1,408 @@
+{
+  "windows": [
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "w6"
+  ],
+  "evening": true,
+  "asOf": "2026-12-15T18:32:30Z",
+  "http": {
+    "w1-forecast": {
+      "wave": "w1",
+      "batch": "d52f27f41a",
+      "phase": "forecast",
+      "accepted": 1090,
+      "traces": 1023,
+      "spans": 7161,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T11:50:33Z",
+      "last": "2026-12-15T11:55:18Z"
+    },
+    "w1-settle": {
+      "wave": "w1",
+      "batch": "d52f27f41a",
+      "phase": "settle",
+      "accepted": 1023,
+      "traces": 1023,
+      "spans": 1023,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T13:26:10Z",
+      "last": "2026-12-15T13:30:50Z"
+    },
+    "w2-forecast": {
+      "wave": "w2",
+      "batch": "62a2d1ca90",
+      "phase": "forecast",
+      "accepted": 1327,
+      "traces": 1056,
+      "spans": 7392,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T17:43:31Z",
+      "last": "2026-12-15T17:50:04Z"
+    },
+    "w2-settle": {
+      "wave": "w2",
+      "batch": "62a2d1ca90",
+      "phase": "settle",
+      "accepted": 1056,
+      "traces": 1056,
+      "spans": 1056,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T17:50:12Z",
+      "last": "2026-12-15T17:55:06Z"
+    },
+    "w3-forecast": {
+      "wave": "w3",
+      "batch": "7f3ae66e2f",
+      "phase": "forecast",
+      "accepted": 1182,
+      "traces": 1023,
+      "spans": 7161,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T18:18:16Z",
+      "last": "2026-12-15T18:22:58Z"
+    },
+    "w3-settle": {
+      "wave": "w3",
+      "batch": "7f3ae66e2f",
+      "phase": "settle",
+      "accepted": 1023,
+      "traces": 1023,
+      "spans": 1023,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T18:24:24Z",
+      "last": "2026-12-15T18:28:37Z"
+    },
+    "w3-answers": {
+      "wave": "w3",
+      "batch": "eb6691d807",
+      "phase": "answers",
+      "accepted": 296,
+      "traces": 279,
+      "spans": 1953,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T18:23:00Z",
+      "last": "2026-12-15T18:24:12Z"
+    },
+    "w4-forecast": {
+      "wave": "w4",
+      "batch": "9e37dc8a05",
+      "phase": "forecast",
+      "accepted": 1300,
+      "traces": 1100,
+      "spans": 7700,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T16:54:18Z",
+      "last": "2026-12-15T17:07:39Z"
+    },
+    "w4-settle": {
+      "wave": "w4",
+      "batch": "9e37dc8a05",
+      "phase": "settle",
+      "accepted": 1100,
+      "traces": 1100,
+      "spans": 1100,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T17:02:47Z",
+      "last": "2026-12-15T17:07:08Z"
+    },
+    "w4-answers": {
+      "wave": "w4",
+      "batch": "090c0a4e0e",
+      "phase": "answers",
+      "accepted": 323,
+      "traces": 300,
+      "spans": 2100,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T17:01:13Z",
+      "last": "2026-12-15T17:02:34Z"
+    },
+    "w5-forecast": {
+      "wave": "w5",
+      "batch": "9461e017aa",
+      "phase": "forecast",
+      "accepted": 1279,
+      "traces": 1100,
+      "spans": 7700,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T14:03:26Z",
+      "last": "2026-12-15T14:08:44Z"
+    },
+    "w5-settle": {
+      "wave": "w5",
+      "batch": "9461e017aa",
+      "phase": "settle",
+      "accepted": 1100,
+      "traces": 1100,
+      "spans": 1100,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T16:28:33Z",
+      "last": "2026-12-15T16:33:18Z"
+    },
+    "w5-answers": {
+      "wave": "w5",
+      "batch": "73ef101280",
+      "phase": "answers",
+      "accepted": 322,
+      "traces": 300,
+      "spans": 2100,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T14:08:48Z",
+      "last": "2026-12-15T14:10:05Z"
+    },
+    "w6-forecast": {
+      "wave": "w6",
+      "batch": "0ec77c0203",
+      "phase": "forecast",
+      "accepted": 1240,
+      "traces": 1089,
+      "spans": 7623,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T14:29:08Z",
+      "last": "2026-12-15T14:35:14Z"
+    },
+    "w6-settle": {
+      "wave": "w6",
+      "batch": "0ec77c0203",
+      "phase": "settle",
+      "accepted": 1089,
+      "traces": 1089,
+      "spans": 1089,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T16:33:28Z",
+      "last": "2026-12-15T16:38:11Z"
+    },
+    "w6-answers": {
+      "wave": "w6",
+      "batch": "078e050397",
+      "phase": "answers",
+      "accepted": 315,
+      "traces": 297,
+      "spans": 2079,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T14:35:17Z",
+      "last": "2026-12-15T14:36:31Z"
+    },
+    "e1-evening": {
+      "wave": "e1",
+      "batch": "49b4f9439c",
+      "phase": "evening",
+      "accepted": 99,
+      "traces": 83,
+      "spans": 1245,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T16:43:34Z",
+      "last": "2026-12-15T16:43:59Z"
+    },
+    "e2-evening": {
+      "wave": "e2",
+      "batch": "eb9430a7fb",
+      "phase": "evening",
+      "accepted": 101,
+      "traces": 86,
+      "spans": 1290,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-15T17:12:34Z",
+      "last": "2026-12-15T17:12:58Z"
+    }
+  },
+  "explore": {
+    "evening": {
+      "gen_ai.invoke_agent": 169,
+      "gen_ai.chat": 2028,
+      "gen_ai.execute_tool": 338
+    },
+    "choices": {
+      "A to A": 147,
+      "A to B": 22
+    },
+    "rail": {
+      "gen_ai.invoke_agent": 6391,
+      "gen_ai.chat": 25564,
+      "gen_ai.execute_tool": 12782,
+      "rail.settle": 6391
+    },
+    "patterns": {
+      "row": 3457,
+      "letter": 848,
+      "mixed": 1743,
+      "train": 343
+    },
+    "effects": {
+      "unchanged": 2780,
+      "helped": 296,
+      "unresolved": 3289,
+      "hurt": 26
+    },
+    "answers": {
+      "gen_ai.invoke_agent": 1176,
+      "gen_ai.chat": 4704,
+      "gen_ai.execute_tool": 2352
+    },
+    "arms": {
+      "letter": 392,
+      "time": 392,
+      "free": 392
+    },
+    "byEffect": {
+      "helped": {
+        "row": 201,
+        "letter": 60,
+        "mixed": 35
+      },
+      "hurt": {
+        "row": 19,
+        "letter": 4,
+        "mixed": 3
+      }
+    }
+  },
+  "lookup": {
+    "forecast": "24c2a795c7654afcaedee93cc0fdfc29",
+    "case": "w1-040",
+    "effect": "helped",
+    "resultTracePrefix": "4f174eef",
+    "spans": 1
+  },
+  "hurtLookup": {
+    "forecast": "c0e74c4f4ca34207927b471fe61c2987",
+    "case": "w6-086",
+    "effect": "hurt",
+    "resultTracePrefix": "ac408021",
+    "spans": 1
+  },
+  "recovery": {
+    "wave": "w4",
+    "trace": "69be434940654d46b250b8755694fd78",
+    "packet": "0280",
+    "status": [
+      503,
+      200
+    ],
+    "retriedSpans": 6,
+    "retriedAt": "2026-12-15T17:07:39Z",
+    "before": [
+      "aac70984"
+    ],
+    "after": [
+      "a21782cf",
+      "850e5a3c",
+      "ae656edc",
+      "84a6420f",
+      "a7f912ce",
+      "aac70984",
+      "8d96dac0"
+    ],
+    "patternsBefore": {
+      "row": 596,
+      "mixed": 299,
+      "letter": 145,
+      "train": 59
+    },
+    "patternsAfter": {
+      "row": 597,
+      "mixed": 299,
+      "letter": 145,
+      "train": 59
+    }
+  },
+  "twinLookup": {
+    "order": [
+      "board",
+      "rows",
+      "letters",
+      "both"
+    ],
+    "field": "gen_ai.input.messages",
+    "checksum": "FNV-1a-32",
+    "traces": {
+      "24c2a795c7654afcaedee93cc0fdfc29": {
+        "env": "rail",
+        "inputs": [
+          "5f1a58e2",
+          "aa7d21ca",
+          "c58ffbda",
+          "914de40a"
+        ],
+        "chat": [
+          "91866676",
+          "85625226",
+          "a355b4a3",
+          "8e09929d"
+        ],
+        "outputs": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      },
+      "d49430fe7a7445329444e9abf5e974a5": {
+        "env": "evening",
+        "inputs": [
+          "5f1a58e2",
+          "aa7d21ca",
+          "c58ffbda",
+          "914de40a"
+        ],
+        "chat": [
+          "b73aa0c3",
+          "b62b813e",
+          "8a5ec6db",
+          "8022af19"
+        ],
+        "outputs": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "earlier": [
+          "91f6f91c",
+          "904886b2",
+          "8727ee87",
+          "858e43a7"
+        ],
+        "later": [
+          "be13f4a9",
+          "b9124b36",
+          "bfe4f359",
+          "a1b733e5"
+        ],
+        "earlierOutputs": [
+          "09:02:30",
+          "09:02:30",
+          "09:02:30",
+          "09:02:30"
+        ],
+        "laterOutputs": [
+          "09:05:00",
+          "09:05:00",
+          "09:05:00",
+          "09:05:00"
+        ]
+      }
+    }
+  }
+}

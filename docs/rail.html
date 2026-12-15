@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091e29">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://rata.digitraffic.fi https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Which train arrives first? · Nightline</title>
+  <meta name="description" content="Two trains, four ways to show the same timetable, eleven local models. Make a pick, switch the rows and see what arrived first in Helsinki.">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/cover.png">
+  <link rel="icon" type="image/svg+xml" href="lantern.svg">
+  <link rel="stylesheet" href="rail.css">
+  <script defer src="arrivals.js"></script>
+  <script defer src="rail-replay.js"></script>
+  <script defer src="rail-history.js"></script>
+  <script defer src="rail.js"></script>
+  <script defer src="current.js"></script>
+</head>
+<body id="top">
+  <a href="#board" class="skip">Skip to the trains</a>
+  <header class="wrap">
+    <a href="./" class="brand"><img src="lantern.svg" width="38" height="38" alt="">Nightline</a>
+    <nav aria-label="On this page">
+      <a href="#repair">Fix</a><a href="#trace">Trace</a><a href="#score">Results</a><a href="#opposite">Evening</a><a href="#voice">Bus calls</a><a class="link-live" href="#live">Live board ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap lead" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">Helsinki region &nbsp; / &nbsp; 15 Dec 2026 &nbsp; / &nbsp; Replay</p>
+        <h1 id="headline">Would you wait for<br>the <em>second train?</em></h1>
+        <p class="intro">Both trains stop at your station. You can catch either one. Pick the train you think will <strong>arrive first</strong>.</p>
+      </div>
+      <div aria-hidden="true" class="motif">
+        <svg viewBox="0 0 365 166" fill="none">
+          <defs>
+            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#ffe4aa"/><stop offset="1" stop-color="#ffad75"/>
+            </linearGradient>
+          </defs>
+          <circle cx="240" cy="68" r="55" fill="url(#sun)"/>
+          <path d="M26 110l65-28 39 9 52-23 80 17 43-15 60 28v49H26" fill="#1f4651"/>
+          <path d="M0 116l107-20 90 15 68-14 100-5v60H0" fill="#133542"/>
+          <path d="M36 100h245q16 0 26 12l17 19H36Z" fill="#ecede1"/>
+          <path d="M37 108h246q9 0 15 8H37" fill="#091e29"/>
+          <path d="M36 122h280l5 6H36" fill="#50c9ad"/>
+          <path d="M63 104v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17m19-17v17" stroke="#ecede1" stroke-width="4"/>
+          <path d="M10 138h333M90 151h244" stroke="#76cfba" stroke-width="2"/>
+          <path d="M40 81l173-49 130 6m-58-8v69m-155-51v51" stroke="#89bfb8" stroke-width="2"/>
+          <path d="M144 100l-13-15 16-13h16" stroke="#ecede1" stroke-width="2"/>
+          <circle cx="57" cy="30" r="3" fill="#c2eddb"/><circle cx="95" cy="13" r="1.8" fill="#ffd18b"/>
+        </svg>
+      </div>
+    </section>
+    <div class="wrap">
+      <details id="film">
+        <summary>Watch a 30-second trip from the prompt to the platform</summary>
+        <video controls playsinline preload="none" width="1440" height="900" poster="film-cover.png"
+               aria-label="How the second train reached Kerava first, a silent replay of board W1-040"
+               aria-describedby="film-caption" src="rail-film.mp4">
+          <a href="rail-film.mp4">Open the silent replay</a>
+        </video>
+        <p id="film-caption">A silent replay of four model calls and two real arrivals on 15 Dec. The bars measure time. All clocks here show Helsinki time.</p>
+        <p><a href="rail-film.txt">Text transcript</a> · <a href="rail-film.mp4">Open MP4</a> · <a href="?trace=24c2a795&amp;show=1#trace">Inspect this exact trace</a></p>
+      </details>
+    </div>
+    <noscript><p class="wrap note">Enable JavaScript for the replay or <a href="https://github.com/xieluyao60-coder/nightline/blob/main/RAIL.md">read the full report</a>.</p></noscript>
+    <div id="load-message" role="status" class="wrap note">Opening the recorded boards…</div>
+    <div class="wrap" id="board" hidden>
+      <div id="stories" class="cluster" aria-label="Highlighted boards"></div>
+      <div class="ticket">
+        <div class="topline">
+          <div>
+            <p class="eyebrow" id="board-caption"></p>
+            <h2 id="journey"></h2>
+          </div>
+          <label class="model-label">Model
+            <select id="model"></select>
+          </label>
+        </div>
+        <div class="duo">
+          <div>
+            <div class="departures">
+              <div class="service columns" aria-hidden="true"><span>Train</span><span>Leaves</span><span>Arrives</span><span>Pick</span></div>
+              <div id="offers" role="group" aria-label="Pick a train"></div>
+            </div>
+            <p id="estimate" class="note"></p>
+            <div class="cluster flips">
+              <button id="reverse" aria-pressed="false">⇅ Swap rows</button>
+              <button id="rename" aria-pressed="false">A ⇄ B Swap letters</button>
+              <button id="reset">Reset</button>
+            </div>
+          </div>
+          <div class="answer">
+            <p class="eyebrow">Recorded reply · before verification</p>
+            <div id="proposal" aria-live="polite" aria-atomic="true"></div>
+            <div class="views" id="views" aria-label="Four independent model replies"></div>
+            <p id="pattern" class="note"></p>
+          </div>
+        </div>
+        <div class="stamp">
+          <p id="commit-note"></p>
+          <button class="cta" id="reveal" aria-expanded="false" aria-controls="arrival">Reveal actual arrivals ↓</button>
+        </div>
+        <div id="arrival" hidden>
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="result-heading"></h3>
+            <p id="verdict"></p>
+          </div>
+          <div id="race"></div>
+          <div id="compare"></div>
+          <p id="extra" class="note"></p>
+          <div id="evidence" class="cluster"></div>
+          <div class="dated">
+            <div class="cluster">
+              <button id="check-trains">Verify actual journeys ↗</button>
+              <button id="check-history">Verify original forecasts ↗</button>
+            </div>
+            <p class="note">Click to check with Fintraffic. Each check sends the two train numbers, service date and standard network metadata. The first compares actual times. The second reads both version histories, which can be several megabytes, to find the exact estimates on the saved board.</p>
+            <p id="train-status" role="status"></p>
+            <p id="history-status" role="status"></p>
+            <details class="note">
+              <summary>How often did the forecast history match?</summary>
+              <p id="coverage-history"></p>
+              <a href="https://github.com/xieluyao60-coder/nightline/blob/main/RAIL.md#checking-the-inputs-against-a-second-endpoint">What counts as a match ↗</a>
+            </details>
+          </div>
+        </div>
+      </div>
+      <div class="jump">
+        <a href="#film">Watch the replay ↑</a>
+        <a href="#repair">Change the answer format ↓</a>
+        <a href="#trace">Read the exact prompt ↓</a>
+        <a href="#search">Find another pair ↓</a>
+        <button id="next">Next board →</button>
+      </div>
+    </div>
+    <div class="light">
+      <div class="wrap" id="twins" hidden>
+        <details class="technical" id="twin-panel">
+          <summary>Five hours later, the exact same prompt. Would you make the same choice?</summary>
+          <p class="eyebrow">Helsinki → Kerava &nbsp; / &nbsp; Qwen3 0.6B</p>
+          <h2>Same words. Different winner.</h2>
+          <p>We shifted both departure windows to start at 08:30. Each of the four prompts matches word for word across the two trips. Both times the model answered <strong id="twin-labels"></strong>. Try one rule on both trips.</p>
+          <div class="cluster" id="twin-buttons" role="group" aria-label="Pick the same line on both trips"></div>
+          <div class="duo" id="twin-cards" aria-live="polite" aria-atomic="true"></div>
+          <p id="twin-detail"></p>
+          <div id="updates" hidden>
+            <h3>Would a last look have helped?</h3>
+            <p id="updates-why"></p>
+            <div id="updates-at" class="cluster" role="group" aria-label="Replay historical forecasts in Helsinki time"></div>
+            <div id="updates-board" aria-live="polite" aria-atomic="true"></div>
+            <p class="note">Retrospective replay of Fintraffic’s historical versions. Start with the saved station board, then advance at each change in estimated arrival, using the published schedule where missing. These timestamps are from the archive. The station screen may update at other times.</p>
+            <p class="note"><a href="https://rata.digitraffic.fi/api/v1/trains/history/2026-12-15/9309">K history ↗</a> · <a href="https://rata.digitraffic.fi/api/v1/trains/history/2026-12-15/9715">R history ↗</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/evidence/rail/history.json">See every version check</a></p>
+          </div>
+          <details>
+            <summary>Read the shared model input and compare other boards</summary>
+            <pre id="twin-prompt"></pre>
+            <p id="twin-bound"></p>
+            <p class="note">Post hoc comparison. A fixed rule with just these inputs must make the same choice each time. Later updates could change the answer. We count only publicly recorded, timely decisions with known outcomes in this check.</p>
+            <p><a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_twins.py">Rebuild the comparison</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/RAIL.md#same-words-different-winner">Read the full result</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/evidence/rail/explore.json">Compare 16 Sentry span IDs</a></p>
+          </details>
+        </details>
+      </div>
+      <section class="wrap section" id="repair" aria-labelledby="repair-heading" hidden>
+        <p class="eyebrow">A second experiment &nbsp; / &nbsp; Qwen3 0.6B &nbsp; / &nbsp; Windows 3–6</p>
+        <h2 id="repair-heading">Ask for the time.</h2>
+        <p class="intro" id="repair-intro"></p>
+        <div id="repair-summary"></div>
+        <div id="repair-lab"></div>
+        <details class="technical">
+          <summary>Could the decoder give away the answer?</summary>
+          <p>The two allowed strings might start with the same digits. The decoder supplies that prefix. At the first difference, the model must favor a digit. The decoder completes the rest. A tied score earns no credit. Matching the time to a train uses equality only.</p>
+          <p>The free variant has no menu. It needs one complete HH:MM:SS identifying exactly one train. It can spend 32 tokens. Each menu gets ten. Missing, ambiguous or truncated replies count as misses. The original benchmark keeps its published decoder.</p>
+          <p><a href="https://github.com/xieluyao60-coder/nightline/blob/ee415110f50d0ffe5778c38ffef1c9002de64b96/ANSWER_PLAN.md">Read the plan</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_answers.py">Check the counts</a></p>
+        </details>
+      </section>
+      <section class="wrap section" id="trace" aria-labelledby="trace-heading">
+        <p class="eyebrow">Sentry Agent Tracing &nbsp; / &nbsp; Two linked traces</p>
+        <h2 id="trace-heading">The trains arrive after the trace ends.</h2>
+        <p class="intro">A later measurement links back to the agent’s root span. Open a chat below to see the exact times it received.</p>
+        <div id="waterfall"></div>
+        <details class="technical" id="audit" hidden>
+          <summary>Which answers did the clock check rescue or spoil?</summary>
+          <p>In Sentry Explore, I filtered the linked outcomes by whether the change helped or hurt. Then I grouped each set by what the model picked across all four layouts. Pick a group to inspect any decision.</p>
+          <div id="audit-switch" class="cluster" role="group" aria-label="Effect of the clock check"></div>
+          <p id="audit-query" class="code"></p>
+          <div id="audit-groups" role="group" aria-label="Response pattern"></div>
+          <p id="audit-result" role="status"></p>
+          <div class="audit-picker">
+            <label>Matching forecasts, largest difference first<select id="audit-matches"></select></label>
+            <button id="audit-open" class="solid">Read this trace ↑</button>
+          </div>
+          <p class="note" id="audit-note"></p>
+          <p class="note">The group counts come from a <a href="https://github.com/xieluyao60-coder/nightline/blob/main/evidence/rail/explore.json">manual reading of Sentry</a>. The matches come from the <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_delivery.py">archived decisions</a>. A match checks consistency. It cannot authenticate the reading.</p>
+        </details>
+        <details class="technical" id="context" hidden>
+          <summary>Would the actual station names change the reply?</summary>
+          <p>In a separate local run I put the Helsinki names and times back together. I also took the A/B menu away. Only a single valid letter within ten tokens counted. These offline controls had no Sentry calls.</p>
+          <div id="context-rows"></div>
+          <p class="note">Read each string as normal, rows flipped, letters exchanged, then both. A question mark means no valid reply. The same 93 pairs were tested in all four conditions.</p>
+          <p class="note"><a href="https://github.com/xieluyao60-coder/nightline/actions/runs/49534128330">Pre-departure receipt</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_context.py">Recalculate against actual arrivals</a></p>
+        </details>
+        <div class="proof">
+          <h3>Did we publish the answer in time?</h3>
+          <p id="seal"></p>
+          <div id="links" class="cluster"></div>
+          <button id="verify" disabled>Check the receipt on GitHub</button>
+          <p class="note">On click, this tab reads the public Actions timestamp and compares the SHA-256 hashes of all committed predictions with this replay. GitHub receives standard web requests. No sign-in.</p>
+          <p id="verified" role="status"></p>
+        </div>
+      </section>
+      <section class="wrap section" id="score" aria-labelledby="score-heading">
+        <p class="eyebrow">Six windows &nbsp; / &nbsp; 16 directions &nbsp; / &nbsp; 11 models</p>
+        <h2 id="score-heading">Four layouts. One right train?</h2>
+        <p id="experiment-note" class="note">Choose a half hour to see which forecasts made the cutoff. The full score keeps every late batch. Times are local to Helsinki.</p>
+        <div id="windows" class="cluster" role="group" aria-label="Score by scheduled departure window"></div>
+        <p class="intro" aria-live="polite" id="totals"></p>
+        <p class="note" id="timing"></p>
+        <div id="policies" class="metrics"></div>
+        <p id="caveat"></p>
+        <div id="cost" class="technical" aria-labelledby="cost-heading">
+          <h3 id="cost-heading">How many seconds did a wrong answer cost?</h3>
+          <p id="cost-intro"></p>
+          <div id="cost-bars"></div>
+          <div id="cost-changes"></div>
+        </div>
+        <div class="joined" id="kiosk-result" hidden>
+          <h3>Separate kiosk study · windows 3–6</h3>
+          <p id="kiosk-stats"></p>
+          <p id="kiosk-pair" class="note"></p>
+          <div class="cluster" id="kiosk-links"></div>
+          <p id="kiosk-checked" role="status"></p>
+        </div>
+        <div id="scores"></div>
+        <p class="note">Normal gives A to the first scheduled departure and lists it first. All four requires a correct pick in every layout. Same row and same letter count patterns across all four responses. A pattern describes behavior. It cannot tell us why a model chose it.</p>
+        <p id="overrides"></p>
+        <p class="note" id="sample-time"></p>
+        <details class="technical">
+          <summary>How did the clock check do on close calls?</summary>
+          <div id="margins"></div>
+        </details>
+        <div id="search">
+          <h3>Open any decision</h3>
+          <p class="note">Filter on the selected model’s normal reply. Paste a trace ID from either stage to skip the filters.</p>
+          <div class="filters">
+            <label>Route<select id="line"></select></label>
+            <label>Outcome<select id="effect">
+              <option value="">All decisions</option>
+              <option value="+">Check helped</option>
+              <option value="-">Check hurt</option>
+              <option value="wrong">Final pick arrived later</option>
+              <option value="unconfirmed">Late or unverified</option>
+              <option value="r">Kept the same row</option>
+              <option value="l">Kept the same letter</option>
+              <option value="t">Kept the same train</option>
+              <option value="m">Mixed replies</option>
+            </select></label>
+            <label>Model<select id="find-model"></select></label>
+          </div>
+          <div class="filters browse">
+            <label>Matching boards<select id="matches"></select></label>
+            <label>Trace ID or prefix<input id="prefix" placeholder="6+ hex characters" autocomplete="off" maxlength="32" spellcheck="false"></label>
+            <button id="open" class="solid">Open board ↑</button>
+          </div>
+          <p id="found" class="note" role="status"></p>
+        </div>
+        <div class="cluster study-links">
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/main/RAIL.md">Full results</a>
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/defa212/RAIL_PLAN.md">Frozen protocol</a>
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/main/RAIL_CONTROLS.md">Decoder controls</a>
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_rail.py">Recompute it</a>
+        </div>
+      </section>
+      <section class="wrap section" id="opposite" aria-labelledby="opposite-heading" hidden>
+        <p class="eyebrow">Two new half hours &nbsp; / &nbsp; One model &nbsp; / &nbsp; Helsinki region</p>
+        <h2 id="opposite-heading">Ask the opposite question.</h2>
+        <p class="intro">Two people read the same board. One needs the earlier train. The other will meet someone on the later one. Would one word change the answer?</p>
+        <div id="evening-scores" class="metrics"></div>
+        <p class="note" id="evening-rules"></p>
+        <p class="note" id="evening-baseline"></p>
+        <details id="evening-lab" class="technical">
+          <summary>Try earlier and later on a new board</summary>
+          <p id="evening-totals"></p>
+          <div class="cluster" id="evening-stories"></div>
+          <div class="filters">
+            <label>Board and Sentry trace<select id="evening-select"></select></label>
+            <label>Layout<select id="evening-layout"></select></label>
+          </div>
+          <div class="cluster" id="evening-direction" role="group" aria-label="Question">
+            <button data-word="earlier" aria-pressed="true">Earlier</button>
+            <button data-word="later" aria-pressed="false">Later</button>
+          </div>
+          <div id="evening-compare" aria-live="polite"></div>
+          <div class="cluster" id="evening-links"></div>
+          <p role="status" class="note" id="evening-status"></p>
+          <p class="note">The model saw the translated times above. Changing “earlier” to “later” changes the instruction and sentence ending. To check the public timestamp and file hashes, the verification button contacts GitHub. The rest of the replay uses the local archive.</p>
+        </details>
+        <p class="note"><a href="https://github.com/xieluyao60-coder/nightline/blob/af7a046874d0f7a8242e669cec39b69c943eaef4/EVENING_PLAN.md">Revised times and protocol before capture</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_evening.py">Recalculate this test</a></p>
+      </section>
+    </div>
+    <section class="wrap section" id="voice" aria-labelledby="voice-heading">
+      <p class="eyebrow">Pittsburgh &nbsp; / &nbsp; Historical bus calls &nbsp; / &nbsp; Local replay</p>
+      <h2 id="voice-heading">A caller’s “no”<br>became <em>“now.”</em></h2>
+      <p class="intro">What can go wrong before a tool even runs? In 1,331 turns the speech recognizer returned just “now.” In 97, the crowd transcript was “no.” Try changing when the kiosk asks for confirmation.</p>
+      <div class="ticket">
+        <div class="cluster" role="group" aria-label="How to handle a bare now" id="rules">
+          <button data-rule="direct" aria-pressed="true">Act on “now”</button>
+          <button data-rule="context" aria-pressed="false">Check one turn back</button>
+          <button data-rule="confirm_now" aria-pressed="false">Always confirm</button>
+        </div>
+        <div id="voice-panel" aria-live="polite" aria-atomic="true"></div>
+        <p class="note">No microphone. No recorded conversations. These are counts from a held-out replay of 72,318 clips across 4,977 calls in July–September 2009. The rule uses recognized text only. It counts a deferred match as a cost and gives no credit for a retry.</p>
+      </div>
+      <p class="note">The callers used a real bus service, long before Nightline existed. Their words never entered Sentry. We compared short commands to crowd transcriptions. A match cannot establish that a person received the right itinerary.</p>
+      <p class="note">Let’s Go Database © 2010–2011 Carnegie Mellon University. New aggregate analysis. <a href="https://github.com/DialRC/LetsGoDataset/tree/8e7a60c0e20ef5550d0f653475875b3faed8999e">Source</a> · <a href="https://github.com/DialRC/LetsGoDataset/blob/8e7a60c0e20ef5550d0f653475875b3faed8999e/LICENSE">License and disclaimer</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/VOICE.md">Every denominator</a></p>
+    </section>
+    <section id="live" class="wrap section" aria-labelledby="current-heading">
+      <p class="eyebrow">Optional &nbsp; / &nbsp; From Fintraffic</p>
+      <h2 id="current-heading">Try a board right now.</h2>
+      <p class="intro">Compare the next two eligible commuter trains. Try missing the first. For an instant answer, replay a finished trip, then reveal both actual arrivals.</p>
+      <div class="ticket">
+        <div class="cluster">
+          <label>Direction<select id="direction"></select></label>
+          <button class="cta" id="fetch">Read current board</button>
+          <button id="recorded">Replay 15 Dec 2026</button>
+        </div>
+        <p class="note">The dated replay uses saved station records. A current lookup sends the origin station and standard network metadata to Fintraffic. Results stay in this tab. The feed can lag. We reuse a board for up to one minute and allow two minutes before boarding. Checking for changes replaces your comparison. Trains you missed stay out until you switch routes or start a replay.</p>
+        <p id="live-status" role="status"></p>
+        <div id="live-board"></div>
+        <div class="cluster" id="live-actions" hidden>
+          <button id="miss">I missed the first train</button>
+          <button id="later">Check actual arrivals</button>
+        </div>
+        <div id="live-score" aria-live="polite"></div>
+      </div>
+      <p class="note">Experimental comparison only. It omits transfers, walking times, platform changes and fare restrictions. Check <a href="https://www.hsl.fi/en">HSL</a> for your journey. At night there may be fewer than two trains.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Rail data © <a href="https://www.digitraffic.fi/en/railway-traffic/">Fintraffic / digitraffic.fi</a>, API v1. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Archived 15 Dec 2026 and as fetched for the optional live check. We filter and pair trains, convert clocks and join observations. Provided as is, without warranty. <a href="https://www.digitraffic.fi/en/terms-of-service/">Terms and limitations</a>.</p>
+    <div class="cluster">
+      <a href="./">The 24:17 train</a><a href="signal.html">The switch</a><a href="metro.html">Lille</a>
+      <a href="https://github.com/xieluyao60-coder/nightline">Source</a><a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
