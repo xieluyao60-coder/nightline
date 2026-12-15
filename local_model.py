@@ -20,7 +20,7 @@ class LocalModel:
             raise ValueError("Pass a local directory of verified weights")
         self.model, self.tok = load(str(location), tokenizer_config={"trust_remote_code": False})
 
-    def chat(self, system, messages, *, allowed=None):
+    def chat(self, system, messages, *, allowed=None, observe_first=None):
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
         context = [{"role": "system", "content": system}] if system else []
@@ -28,7 +28,7 @@ class LocalModel:
             [*context, *messages],
             tokenize=True, add_generation_prompt=True, enable_thinking=False, return_dict=False,
         )
-        sampler = make_sampler(temp=0) if allowed is None else menu_sampler(self.tok, allowed)
+        sampler = make_sampler(temp=0) if allowed is None else menu_sampler(self.tok, allowed, observe_first)
         chunks = []
         for event in stream_generate(self.model, self.tok, ids, max_tokens=10,
                                      sampler=sampler):
@@ -54,7 +54,7 @@ def token_menu(tok, allowed):
     return {prefix: sorted(next_ids) for prefix, next_ids in choices.items()}
 
 
-def menu_sampler(tok, allowed):
+def menu_sampler(tok, allowed, observe_first=None):
     """Greedy token choice over an explicit finite menu for one MLX stream."""
     import mlx.core as mx
 
@@ -65,6 +65,8 @@ def menu_sampler(tok, allowed):
         # MLX may sample one step ahead of consuming EOS.
         if prefix and prefix[-1] == tok.eos_token_id:
             return mx.array([tok.eos_token_id], dtype=mx.uint32)
+        if not prefix and observe_first is not None:
+            observe_first(logprobs)
         ids = menu[tuple(prefix)]
         index = 0 if len(ids) == 1 else mx.argmax(logprobs[:, ids], axis=-1).item()
         prefix.append(ids[index])
