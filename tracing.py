@@ -48,7 +48,8 @@ class Memory(Transport):
             self.spans.extend(json.loads(item.get_bytes())["items"])
 
 
-def configure(send=False, *, transport=None, routing=False, pairs=False, signal=False, retest=False):
+def configure(send=False, *, transport=None, routing=False, pairs=False, signal=False, retest=False,
+              rail=False):
     """Give the SDK a class so it supplies project options to the transport."""
     if send:
         dsn = os.environ.get("NIGHTLINE_DSN", "")
@@ -67,6 +68,8 @@ def configure(send=False, *, transport=None, routing=False, pairs=False, signal=
         environment, version = "signal", "4.0"
     if retest:
         environment, version = "retest", "4.1"
+    if rail:
+        environment, version = "rail", "5.0"
     sdk.init(
         dsn=dsn, transport=delivery, traces_sample_rate=1.0, default_integrations=False,
         before_send_span=scrub, before_send=lambda event, hint: None,

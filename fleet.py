@@ -9,8 +9,8 @@ MANIFEST = Path(__file__).parent / "evidence" / "checkpoints.json"
 FLEET = json.loads(MANIFEST.read_text())
 
 
-def verify_directory(name, directory):
-    files = FLEET[name]["sha256"]
+def verify_directory(name, directory, *, manifest=FLEET):
+    files = manifest[name]["sha256"]
     if not directory.is_dir():
         raise ValueError(f"Missing local directory for {name}")
     extras = {p.name for p in directory.iterdir() if not p.name.startswith(".")} - files.keys()
