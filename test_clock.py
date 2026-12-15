@@ -15,6 +15,33 @@ ROOT = Path(__file__).resolve().parent
 
 class BrowserClockTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node is optional for testing the web demo")
+    def test_all_explanations_show_the_missing_service_day(self):
+        script = """
+        const explain = require('./docs/explain.js');
+        const clock = require('./docs/clock.js');
+        const {calls, rows, cases} = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+        const captions = rows.map(r => explain(cases.find(c => c.key === r.case), r, calls, clock));
+        process.stdout.write(JSON.stringify(captions));
+        """
+        recording = (ROOT / "docs/data.js").read_text().removeprefix("const nightline = ")
+        payload = recording.strip().removesuffix(";")
+        data = json.loads(payload)
+        results = subprocess.run(["node", "-e", script], cwd=ROOT, input=payload,
+                                 text=True, capture_output=True, check=True)
+        expected = {c.key: c.expected for c in CASES}
+        checked = 0
+        for row, caption in zip(data["rows"], json.loads(results.stdout), strict=True):
+            self.assertNotRegex(caption, r"undefined|null|NaN")
+            code = expected[row["case"]]
+            if row["mode"] == "calendar" and code != row["choice"]:
+                missed = next(c for c in CALLS if c.train == code)
+                self.assertNotIn(missed.service_day, row["events"][1]["service_days"])
+                for detail in (missed.service_day, missed.train, missed.clock):
+                    self.assertIn(detail, caption)
+                checked += 1
+        self.assertEqual(checked, 6)
+
+    @unittest.skipUnless(shutil.which("node"), "Node is optional for testing the web demo")
     def test_clock_parity(self):
         start = datetime(2026, 12, 17, 12)
         checks = [("PIER", start + timedelta(minutes=i)) for i in range(48 * 60)]
