@@ -16,6 +16,22 @@ STYLES = (
     "an indirect question", "a brief text message", "natural, friendly English",
     "a first-time passenger", "a local with a practical question", "an informal request",
 )
+# The initial writer exhausted a slot after 13 accepted questions. Keep the
+# first 72 attempts verbatim, then switch to more specific writing constraints.
+SCENES = (
+    "Write an indirect question that begins with a modal verb",
+    "Ask in the first person, mentioning that you are already at the station",
+    "Use the perspective of a tired commuter asking a fellow passenger",
+    "Include an expression of politeness in the middle of the question",
+    "Explain that the display is hard to read while asking",
+    "Ask someone who knows more about the railway than you",
+    "Put the station name near the beginning, then ask in conversational language",
+    "Ask as a tourist who has never traveled by rail here",
+    "Use a casual opening phrase and a contraction",
+    "Start a longer question with a word other than 'what', 'when' or 'how'",
+    "Put the station name before the subject and use a personal pronoun",
+    "Ask a stranger kindly for help at a ticket machine, without discussing the machine",
+)
 GOAL = {"NEXT": "the next train departure from this station right now",
         "FARE": "the price of one standard single ticket from this station"}
 NOUN = {"NEXT": "train", "FARE": "ticket"}
@@ -93,11 +109,16 @@ def write(directory, out):
             verb = ("NEXT", "FARE")[i % 2]
             station = tuple(TIMES)[(i // 2 + g) % 3]
             slot = (g + i // 2 + i % 2) % len(TIMES[station])
-            for attempt in range(40):
+            index = g * 12 + i
+            for attempt in range(80 if index == 13 else 40):
                 seed = 178900 + (12 * g + i) * 40 + attempt
                 style = STYLES[(i + 3 * g + attempt) % 12]
-                turns = [dict(role="system", content=SYSTEM),
-                         dict(role="user", content=brief(verb, station, style))]
+                prompt = brief(verb, station, style)
+                if index > 13 or (index == 13 and attempt >= 40):
+                    seed = 890010 + index * 100 + attempt
+                    scene = SCENES[(i + g + 5 * attempt) % len(SCENES)]
+                    prompt += " " + scene + ". Use a complete sentence of 12 to 22 words."
+                turns = [dict(role="system", content=SYSTEM), dict(role="user", content=prompt)]
                 ids = writer.tok.apply_chat_template(turns, tokenize=True, add_generation_prompt=True,
                                                      enable_thinking=False, return_dict=False)
                 mx.random.seed(seed)
@@ -107,6 +128,7 @@ def write(directory, out):
                 other = contrast(family, i, verb, station, q)
                 why = reject(q, other, station, NOUN[verb], used)
                 log.append(dict(seed=seed, family=family, index=i, style=style, question=q, reject=why))
+                (out / "writer.json").write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n")
                 if not why:
                     used.update([template(q), template(other)])
                     bank[family].append([verb, station, slot, q, other])
