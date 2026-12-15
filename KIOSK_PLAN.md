@@ -1,0 +1,14 @@
+# Publish the recommendation before waiting for the experiment
+
+Window two exposed a real failure mode. The first checkpoint took 246 seconds to finish 96 boards, compared with about 20 seconds for 93 boards in window one. The [window two input](https://github.com/xieluyao60-coder/nightline/actions/runs/49539869617) was committed before the first scheduled departure. The full model batch missed that deadline. Timing checks for the [original study](RAIL_PLAN.md) stay in place. Each pair requires the complete forecast commit before **both** actual and scheduled departures.
+
+A person waiting at the station cannot wait for eleven models. Starting with window three, publish the two-train kiosk's pick immediately after capturing the board. Then let the model comparisons run separately. This tests the same decision function the live board uses, on the study's input pairs. These are shadow decisions without people making trips on the recommendation.
+
+- Before windows three through six, apply the [client function](docs/arrivals.js) to every pair from the [original protocol](RAIL_PLAN.md). Use exactly those pairs, no additional sampling or weighting. The JavaScript code gets the board only. It compares the two posted arrival instants, falling back to scheduled times when needed. Display a caution when they differ by at most two minutes. Score those choices too.
+- [Write the picks and board digest](publish_board.cjs) alongside the input and push the two files to GitHub. Use the first successful Pages workflow with a matching commit as a public receipt, using its creation timestamp. Keep any late records. A late or unresolved choice gets zero, a genuine tied arrival credits either train.
+- Apply the identical [join and time checks](rail_score.py) to the two sets of receipts independently. The only difference is the publication time. Report the earlier kiosk separately. **No rescue points** for the models or their verifier, even if every choice is identical. This is the same railway sample and it cannot be added to the main denominator.
+- Measure time from receipt of the final source board to the public GitHub timestamp. That includes preparation and publication. A direct interactive lookup is a different operation. The live tab reads one origin and does no publishing, inference or telemetry. The model study remains diagnostic.
+
+Recompute one kiosk receipt with `node publish_board.cjs w3`. The [answer-format follow-up](ANSWER_PLAN.md) has its own protocol and still requires the full pre-departure forecast commit.
+
+Rail data © [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/railway-traffic/), API v1, 15 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected calls, paired candidates, clock conversion and later comparison. Provided as is, without warranty. [Terms and limitations](https://www.digitraffic.fi/en/terms-of-service/).
