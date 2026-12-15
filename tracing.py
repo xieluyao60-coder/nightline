@@ -48,7 +48,7 @@ class Memory(Transport):
             self.spans.extend(json.loads(item.get_bytes())["items"])
 
 
-def configure(send=False, *, transport=None, routing=False):
+def configure(send=False, *, transport=None, routing=False, pairs=False):
     """Give the SDK a class so it supplies project options to the transport."""
     if send:
         dsn = os.environ.get("NIGHTLINE_DSN", "")
@@ -60,12 +60,14 @@ def configure(send=False, *, transport=None, routing=False):
     else:
         dsn = "https://local@example.invalid/1"
     delivery = (transport or Http2Transport) if send else Memory
+    environment, version = ("routing", "2.0") if routing else ("synthetic", "1.0")
+    if pairs:
+        environment, version = "pairs", "3.0"
     sdk.init(
         dsn=dsn, transport=delivery, traces_sample_rate=1.0, default_integrations=False,
         before_send_span=scrub, before_send=lambda event, hint: None,
         auto_session_tracking=False, send_client_reports=False, server_name="local",
-        environment="routing" if routing else "synthetic",
-        release="nightline@2.0" if routing else "nightline@1.0", max_breadcrumbs=0,
+        environment=environment, release=f"nightline@{version}", max_breadcrumbs=0,
     )
     return None if send else sdk.get_client().transport
 
@@ -88,25 +90,29 @@ def turn(case, mode, batch):
             yield parent
 
 
-def model_call(model, system, dialog, stage, *, allowed=None):
+def model_call(model, system, dialog, stage, *, allowed=None, name=NAME):
     request = [{"role": "assistant" if i % 2 else "user", "content": s}
                for i, s in enumerate(dialog)]
     attrs = {
         "sentry.op": "gen_ai.chat", "gen_ai.operation.name": "chat",
         "gen_ai.agent.name": AGENT, "gen_ai.provider.name": "mlx",
-        "gen_ai.request.model": NAME, "gen_ai.request.temperature": 0.0,
+        "gen_ai.request.model": name, "gen_ai.request.temperature": 0.0,
         "gen_ai.request.max_tokens": 10,
-        "gen_ai.system_instructions": system, "gen_ai.input.messages": dump(request),
+        "gen_ai.input.messages": dump(request),
         "nightline.stage": stage,
     }
+    if system:
+        attrs["gen_ai.system_instructions"] = system
+    else:
+        attrs["nightline.instructions"] = "folded_into_first_user_message"
     if stage == "route":
         attrs["gen_ai.tool.definitions"] = dump(TOOLS)
     if allowed:
         attrs["nightline.allowed"] = dump(allowed)
-    with sdk.start_span(name=f"chat {NAME}", attributes=attrs) as span:
+    with sdk.start_span(name=f"chat {name}", attributes=attrs) as span:
         reply = model.chat(system, request, allowed=allowed) if allowed else model.chat(system, request)
         span.set_attributes({
-            "gen_ai.response.model": NAME,
+            "gen_ai.response.model": name,
             "gen_ai.response.finish_reasons": dump([reply["finish"]]),
             "gen_ai.usage.input_tokens": reply["input"],
             "gen_ai.usage.output_tokens": reply["output"],

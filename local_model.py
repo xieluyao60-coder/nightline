@@ -23,8 +23,9 @@ class LocalModel:
     def chat(self, system, messages, *, allowed=None):
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
+        context = [{"role": "system", "content": system}] if system else []
         ids = self.tok.apply_chat_template(
-            [{"role": "system", "content": system}, *messages],
+            [*context, *messages],
             tokenize=True, add_generation_prompt=True, enable_thinking=False, return_dict=False,
         )
         sampler = make_sampler(temp=0) if allowed is None else menu_sampler(self.tok, allowed)
