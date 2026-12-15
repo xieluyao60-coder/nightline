@@ -106,6 +106,8 @@ The forced policy sent **all 36** unknown or absent station requests to Pier. In
 
 **[Inside the decoder](DECODER.md)** · After the verb in the Quay example, the best unrestricted token was `␠QU`. The menu excluded it. With the verb held fixed, scoring the complete station name including the end token cut Pier choices from 36 to 18. All 36 questions still required clarification. Run `python3 decoder_probe.py --case unknown-N06` to see exactly where the two selection methods disagree.
 
+**[Three models, three favorite wrong stations](REPLICATION.md)** · On the same 36 questions, Qwen chose Pier 36 times. SmolLM2 135M favored Mill (26) and SmolLM2 360M favored Hill (24). Both additional models trailed a simple set of rules on the 72 fresh questions with Bound. `python3 replicate.py` checks this offline follow-up with the standard library.
+
 Bound can still mistake [a parking question](https://xieluyao60-coder.github.io/nightline/lab.html?case=limit-04-pier#inspect) for a rail fare. The interactive kiosk now displays a suggestion and waits for an explicit choice. A rider can pick a different station or service or cancel with no lookup. This interface change is outside the measured comparison. There is no assumed success rate for human review.
 
 ## Reproduce the run

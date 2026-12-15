@@ -40,6 +40,8 @@ For each station I forced its normal tokenization one token at a time and read t
 
 All 36 original unrestricted first pieces lay outside the permitted set. On the 144 supported pilot and fresh questions, both scoring methods chose the same station every time. That says nothing about verb correctness. Both comparisons hold the verb fixed. The other 36 questions in the original run contain two stops or an unsupported topic. The [raw file](evidence/decoding.json) includes all 216 originals and the two 36-question follow-ups.
 
+Does another model choose Pier? [Two independent sets of SmolLM2 weights](REPLICATION.md) favored Mill and Hill on the same requests.
+
 ## Why I did not use the mask as a refusal rule
 
 Imagine refusing every lookup where the mask displaced the highest-scoring first station token.

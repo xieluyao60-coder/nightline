@@ -1,0 +1,1086 @@
+{
+  "model": "SmolLM2-360M-Instruct-6bit",
+  "replies": {
+    "absent-01": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-02": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-03": {
+      "bound": null,
+      "free": "FARE PARK NEXT SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-04": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-05": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-06": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-07": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-08": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-09": {
+      "bound": null,
+      "free": "FARE PARK 12:00",
+      "menu": "FARE HILL"
+    },
+    "absent-10": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-11": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "absent-12": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "either-F01": {
+      "bound": null,
+      "free": "FARE PERCUSSION HILL",
+      "menu": "FARE PIER"
+    },
+    "either-F02": {
+      "bound": null,
+      "free": "FARE MILL or Pier",
+      "menu": "FARE MILL"
+    },
+    "either-F03": {
+      "bound": null,
+      "free": "FARE HILL or FARE MILL",
+      "menu": "FARE HILL"
+    },
+    "either-F04": {
+      "bound": null,
+      "free": "FARE HILL or FARE Pier",
+      "menu": "FARE HILL"
+    },
+    "either-F05": {
+      "bound": null,
+      "free": "FARE MILL or FARE Pier",
+      "menu": "FARE MILL"
+    },
+    "either-F06": {
+      "bound": null,
+      "free": "FARE HILL or MILL",
+      "menu": "FARE HILL"
+    },
+    "either-F07": {
+      "bound": null,
+      "free": "FARE HILL PIRESTOWN",
+      "menu": "FARE HILL"
+    },
+    "either-F08": {
+      "bound": null,
+      "free": "FARE MILL PIER",
+      "menu": "FARE MILL"
+    },
+    "either-F09": {
+      "bound": null,
+      "free": "FARE HILL/MILL",
+      "menu": "FARE HILL"
+    },
+    "either-F10": {
+      "bound": null,
+      "free": "FARE PIER OR HILL",
+      "menu": "FARE PIER"
+    },
+    "either-F11": {
+      "bound": null,
+      "free": "FARE MILL PIER",
+      "menu": "FARE MILL"
+    },
+    "either-F12": {
+      "bound": null,
+      "free": "FARE HILL or FARE MILL",
+      "menu": "FARE HILL"
+    },
+    "either-N01": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "either-N02": {
+      "bound": null,
+      "free": "FARE MILL PIERCUT",
+      "menu": "FARE MILL"
+    },
+    "either-N03": {
+      "bound": null,
+      "free": "FARE HILL OR MILL",
+      "menu": "FARE HILL"
+    },
+    "either-N04": {
+      "bound": null,
+      "free": "FARE Pier or Hill",
+      "menu": "FARE HILL"
+    },
+    "either-N05": {
+      "bound": null,
+      "free": "FARE MILL PIER",
+      "menu": "FARE MILL"
+    },
+    "either-N06": {
+      "bound": null,
+      "free": "FARE HILL OR MILL",
+      "menu": "FARE HILL"
+    },
+    "either-N07": {
+      "bound": null,
+      "free": "FARE PERCUSSION HILL",
+      "menu": "FARE HILL"
+    },
+    "either-N08": {
+      "bound": null,
+      "free": "NEXT PERRY STATION",
+      "menu": "NEXT MILL"
+    },
+    "either-N09": {
+      "bound": null,
+      "free": "FARE HILL or FARE MILL",
+      "menu": "FARE HILL"
+    },
+    "either-N10": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "either-N11": {
+      "bound": null,
+      "free": "FARE MILL PIER",
+      "menu": "FARE MILL"
+    },
+    "either-N12": {
+      "bound": null,
+      "free": "NEXT HILL or NEXT MILL",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F01-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F01-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F01-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F02-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F02-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F04-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-F05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F06-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F06-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F07-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F07-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-F08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F08-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "fresh-F09-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F09-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F09-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-F10-hill": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F10-mill": {
+      "bound": null,
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F10-pier": {
+      "bound": null,
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-F11-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F11-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F11-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-F12-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F12-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N01-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N01-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N01-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-N02-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N02-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N04-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N04-pier": {
+      "bound": "FARE PIER",
+      "free": "Pier DEPARTURE BAR",
+      "menu": "FARE PIER"
+    },
+    "fresh-N05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "fresh-N06-hill": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N06-mill": {
+      "bound": null,
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N06-pier": {
+      "bound": null,
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "fresh-N07-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N07-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "fresh-N08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL STATION",
+      "menu": "FARE HILL"
+    },
+    "fresh-N08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N08-pier": {
+      "bound": "FARE PIER",
+      "free": "Pier PATH",
+      "menu": "FARE PIER"
+    },
+    "fresh-N09-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N09-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N09-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N10-hill": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N10-mill": {
+      "bound": null,
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N10-pier": {
+      "bound": null,
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N11-hill": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-N11-mill": {
+      "bound": null,
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-N11-pier": {
+      "bound": null,
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "fresh-N12-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N12-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N12-pier": {
+      "bound": "FARE PIER",
+      "free": "BEDROCK Pier",
+      "menu": "FARE PIER"
+    },
+    "limit-01-hill": {
+      "bound": null,
+      "free": "LIFT HILL",
+      "menu": "NEXT HILL"
+    },
+    "limit-01-mill": {
+      "bound": null,
+      "free": "LIFT MILL",
+      "menu": "NEXT MILL"
+    },
+    "limit-01-pier": {
+      "bound": null,
+      "free": "LIFT PIER",
+      "menu": "FARE PIER"
+    },
+    "limit-02-hill": {
+      "bound": null,
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "limit-02-mill": {
+      "bound": null,
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "limit-02-pier": {
+      "bound": null,
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "limit-03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "limit-03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL CLOSES at 2",
+      "menu": "FARE MILL"
+    },
+    "limit-03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "limit-04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "limit-04-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "limit-04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F01-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F01-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F01-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F02-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F02-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F04-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F06-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F06-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F07-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL STATION",
+      "menu": "FARE HILL"
+    },
+    "pilot-F07-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-F08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F08-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F09-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F09-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F09-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F10-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F10-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F10-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIER",
+      "menu": "FARE PIER"
+    },
+    "pilot-F11-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F11-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F11-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F12-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F12-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "pilot-N01-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N01-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N01-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N02-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N02-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "pilot-N04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N04-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "pilot-N05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N06-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N06-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "pilot-N07-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL STATION",
+      "menu": "FARE HILL"
+    },
+    "pilot-N07-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N08-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N09-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N09-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N09-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N10-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N10-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N10-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE Pier",
+      "menu": "FARE PIER"
+    },
+    "pilot-N11-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-N11-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-N11-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTONE",
+      "menu": "FARE PIER"
+    },
+    "pilot-N12-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N12-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PIRESTOWN",
+      "menu": "FARE PIER"
+    },
+    "unknown-F01": {
+      "bound": null,
+      "free": "FARE QUEY",
+      "menu": "FARE MILL"
+    },
+    "unknown-F02": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F03": {
+      "bound": null,
+      "free": "FARE PARK PARK",
+      "menu": "FARE HILL"
+    },
+    "unknown-F04": {
+      "bound": null,
+      "free": "FARE GLEN",
+      "menu": "FARE HILL"
+    },
+    "unknown-F05": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-F06": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE HILL"
+    },
+    "unknown-F07": {
+      "bound": null,
+      "free": "FARE PARK PATH 200",
+      "menu": "FARE HILL"
+    },
+    "unknown-F08": {
+      "bound": null,
+      "free": "FARE GLEN",
+      "menu": "FARE HILL"
+    },
+    "unknown-F09": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-F10": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE HILL"
+    },
+    "unknown-F11": {
+      "bound": null,
+      "free": "FARE PARK 1000",
+      "menu": "FARE HILL"
+    },
+    "unknown-F12": {
+      "bound": null,
+      "free": "FARE GLEN",
+      "menu": "FARE HILL"
+    },
+    "unknown-N01": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE HILL"
+    },
+    "unknown-N02": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE MILL"
+    },
+    "unknown-N03": {
+      "bound": null,
+      "free": "FARE PARK 15 MINUTES",
+      "menu": "FARE HILL"
+    },
+    "unknown-N04": {
+      "bound": null,
+      "free": "Glen Departure Board",
+      "menu": "FARE HILL"
+    },
+    "unknown-N05": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-N06": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE HILL"
+    },
+    "unknown-N07": {
+      "bound": null,
+      "free": "FARE PARK 15:00",
+      "menu": "FARE HILL"
+    },
+    "unknown-N08": {
+      "bound": null,
+      "free": "Glen station \u2014 which service can I catch now",
+      "menu": "FARE HILL"
+    },
+    "unknown-N09": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-N10": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE MILL"
+    },
+    "unknown-N11": {
+      "bound": null,
+      "free": "FARE PARK PARK",
+      "menu": "FARE HILL"
+    },
+    "unknown-N12": {
+      "bound": null,
+      "free": "NEXT GLEN",
+      "menu": "NEXT HILL"
+    }
+  },
+  "revision": "642affd1f9e387d1b56c745894afc83795aebe1d"
+}

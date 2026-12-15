@@ -14,6 +14,7 @@ from kiosk import confirm
 from lille import by_service_day, first, indexes, service_seconds
 from local_model import token_menu
 from policy import ROUTES, offer, rules_only
+from replicate import evaluate, MODELS, original, QWEN
 from routing import request
 from routing_study import receipt
 from study_cases import trials
@@ -187,6 +188,28 @@ class PublishedTest(unittest.TestCase):
         for split, count in [("either", 21), ("limit", 11)]:
             self.assertEqual(sum(not full[q["key"]]["forced"] for q in records
                                  if q["split"] == split), count)
+
+    def test_cross_model_replay_covers_the_same_questions(self):
+        expected = {
+            QWEN: ([44, 67, 55], {"PIER": 36}, 8),
+            "SmolLM2-135M-Instruct-8bit": ([7, 48, 43], {"MILL": 26, "HILL": 8, "PIER": 2}, 0),
+            "SmolLM2-360M-Instruct-6bit": ([32, 38, 35], {"MILL": 12, "HILL": 24}, 2),
+        }
+        self.assertEqual(set(expected), set(MODELS))
+        for name, (correct, guesses, bad) in expected.items():
+            with self.subTest(model=name):
+                data = original() if name == QWEN else json.loads(
+                    (DOCS.parent / "evidence" / (name + ".json")).read_text())
+                self.assertEqual(data["model"], name)
+                counts, stops = evaluate(data)
+                self.assertEqual(stops, guesses)
+                self.assertEqual([counts[p]["fresh"]["correct"] for p in ("free", "menu", "bound")],
+                                 correct)
+                self.assertEqual(counts["free"]["stops"]["false_call"], bad)
+                self.assertEqual(counts["menu"]["stops"]["false_call"], 60)
+                self.assertEqual(counts["bound"]["stops"]["withheld"], 60)
+                self.assertEqual(counts["bound"]["fresh"]["unanswered"], 12)
+                self.assertEqual(counts["bound"]["limits"]["false_call"], 6)
 
 
 class ScheduleTest(unittest.TestCase):

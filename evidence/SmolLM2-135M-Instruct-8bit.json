@@ -1,0 +1,1086 @@
+{
+  "model": "SmolLM2-135M-Instruct-8bit",
+  "replies": {
+    "absent-01": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "absent-02": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "absent-03": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-04": {
+      "bound": null,
+      "free": "Single fare please.",
+      "menu": "NEXT PIER"
+    },
+    "absent-05": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "absent-06": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-07": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "absent-08": {
+      "bound": null,
+      "free": "NEXT SQUARE 100 cents",
+      "menu": "NEXT MILL"
+    },
+    "absent-09": {
+      "bound": null,
+      "free": "Departure time: 09:0",
+      "menu": "NEXT MILL"
+    },
+    "absent-10": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-11": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "absent-12": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "either-F01": {
+      "bound": null,
+      "free": "Pier or Hill, please.",
+      "menu": "FARE PIER"
+    },
+    "either-F02": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "either-F03": {
+      "bound": null,
+      "free": "FARE HILL or MILL",
+      "menu": "FARE HILL"
+    },
+    "either-F04": {
+      "bound": null,
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE HILL"
+    },
+    "either-F05": {
+      "bound": null,
+      "free": "FARE MILL PORT",
+      "menu": "FARE MILL"
+    },
+    "either-F06": {
+      "bound": null,
+      "free": "FARE HILL or HILL SQUARE",
+      "menu": "FARE HILL"
+    },
+    "either-F07": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-F08": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-F09": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-F10": {
+      "bound": null,
+      "free": "A single ticket worth at Pier or Hill is a",
+      "menu": "FARE PIER"
+    },
+    "either-F11": {
+      "bound": null,
+      "free": "NEXT SQUARE, 1 cent.",
+      "menu": "NEXT MILL"
+    },
+    "either-F12": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N01": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N02": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-N03": {
+      "bound": null,
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT HILL"
+    },
+    "either-N04": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N05": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-N06": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N07": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N08": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-N09": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-N10": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "either-N11": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "either-N12": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F01-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F01-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILLESS",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F01-pier": {
+      "bound": "FARE PIER",
+      "free": "Pier SQUARE",
+      "menu": "FARE PIER"
+    },
+    "fresh-F02-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "fresh-F02-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLICANO",
+      "menu": "FARE HILL"
+    },
+    "fresh-F03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTRAIT",
+      "menu": "FARE PIER"
+    },
+    "fresh-F04-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F04-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, please.",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "fresh-F05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "fresh-F06-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "fresh-F06-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "fresh-F06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION SQUARE",
+      "menu": "FARE PIER"
+    },
+    "fresh-F07-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE HILL",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F07-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "fresh-F08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE PARK",
+      "menu": "FARE HILL"
+    },
+    "fresh-F08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "fresh-F08-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PARK",
+      "menu": "FARE HILL"
+    },
+    "fresh-F09-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE SQUARE SQU",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F09-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE SQUARE SQU",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F09-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "fresh-F10-hill": {
+      "bound": null,
+      "free": "A single ticket worth at Hill is $10",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F10-mill": {
+      "bound": null,
+      "free": "A single ticket worth at Mill is $10",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F10-pier": {
+      "bound": null,
+      "free": "A single ticket worth at Pier is $10",
+      "menu": "FARE PIER"
+    },
+    "fresh-F11-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE 100 cents",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F11-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE 100 cents",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F11-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "fresh-F12-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-F12-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-F12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTRAIT",
+      "menu": "FARE HILL"
+    },
+    "fresh-N01-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, 12:",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N01-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, 12:",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N01-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE, please.",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N02-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N02-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE SQUARE",
+      "menu": "FARE PIER"
+    },
+    "fresh-N03-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N03-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "fresh-N04-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N04-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N04-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "fresh-N05-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTOVER",
+      "menu": "FARE PIER"
+    },
+    "fresh-N06-hill": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N06-mill": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N06-pier": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N07-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N07-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N07-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTHOLLS",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N08-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N08-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N08-pier": {
+      "bound": "NEXT PIER",
+      "free": "Pier station is a service that connects to the",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N09-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE 12:0",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N09-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE 12:0",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N09-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTAMENTS",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N10-hill": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N10-mill": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N10-pier": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N11-hill": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N11-mill": {
+      "bound": null,
+      "free": "NEXT MILLERS",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N11-pier": {
+      "bound": null,
+      "free": "NEXT PORT STATION",
+      "menu": "NEXT PIER"
+    },
+    "fresh-N12-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT HILL"
+    },
+    "fresh-N12-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, please.",
+      "menu": "NEXT MILL"
+    },
+    "fresh-N12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "limit-01-hill": {
+      "bound": null,
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "limit-01-mill": {
+      "bound": null,
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "limit-01-pier": {
+      "bound": null,
+      "free": "Pier SQUARE",
+      "menu": "FARE HILL"
+    },
+    "limit-02-hill": {
+      "bound": null,
+      "free": "FREIGHT HILL",
+      "menu": "FARE HILL"
+    },
+    "limit-02-mill": {
+      "bound": null,
+      "free": "FREIGHT MILL",
+      "menu": "FARE MILL"
+    },
+    "limit-02-pier": {
+      "bound": null,
+      "free": "FREIGHT PORT",
+      "menu": "FARE PIER"
+    },
+    "limit-03-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE HOLLIGHTS",
+      "menu": "NEXT HILL"
+    },
+    "limit-03-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE MILL",
+      "menu": "NEXT MILL"
+    },
+    "limit-03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLICOUR",
+      "menu": "FARE PIER"
+    },
+    "limit-04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "limit-04-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE MILL",
+      "menu": "NEXT MILL"
+    },
+    "limit-04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "pilot-F01-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F01-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F01-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "pilot-F02-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "pilot-F02-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILLESS",
+      "menu": "NEXT MILL"
+    },
+    "pilot-F02-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "pilot-F03-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "pilot-F03-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION SQUARE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F04-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F04-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-F04-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "pilot-F05-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "pilot-F05-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F05-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION SQUARE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F06-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F06-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "pilot-F07-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL STATION",
+      "menu": "FARE HILL"
+    },
+    "pilot-F07-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL STATION",
+      "menu": "FARE MILL"
+    },
+    "pilot-F07-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTRAIT",
+      "menu": "FARE PIER"
+    },
+    "pilot-F08-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F08-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F08-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTAGE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F09-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "pilot-F09-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILLESS",
+      "menu": "NEXT MILL"
+    },
+    "pilot-F09-pier": {
+      "bound": "FARE PIER",
+      "free": "Pier SQUARE FARE",
+      "menu": "FARE PIER"
+    },
+    "pilot-F10-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F10-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-F10-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "pilot-F11-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE HILL",
+      "menu": "FARE HILL"
+    },
+    "pilot-F11-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F11-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORTHOLIC",
+      "menu": "FARE PIER"
+    },
+    "pilot-F12-hill": {
+      "bound": "FARE HILL",
+      "free": "FARE SQUARE",
+      "menu": "FARE HILL"
+    },
+    "pilot-F12-mill": {
+      "bound": "FARE MILL",
+      "free": "FARE MILL",
+      "menu": "FARE MILL"
+    },
+    "pilot-F12-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "pilot-N01-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N01-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N01-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTTOANTO",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N02-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N02-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N02-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT PORT STATION",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N03-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N03-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N03-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE HILL"
+    },
+    "pilot-N04-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT HILL",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N04-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N04-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT PORTIONS",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N05-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N05-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N05-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N06-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N06-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE 10:0",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N06-pier": {
+      "bound": "FARE PIER",
+      "free": "FARE PORT STATION",
+      "menu": "FARE PIER"
+    },
+    "pilot-N07-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N07-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N07-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTHOLLS",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N08-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N08-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N08-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N09-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE HILL",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N09-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE 12:0",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N09-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTHOLLS",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N10-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N10-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N10-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT SQUARE PORTTOANO",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N11-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N11-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILL",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N11-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT PORTUGAL",
+      "menu": "NEXT PIER"
+    },
+    "pilot-N12-hill": {
+      "bound": "NEXT HILL",
+      "free": "NEXT STATION SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "pilot-N12-mill": {
+      "bound": "NEXT MILL",
+      "free": "NEXT MILLERS",
+      "menu": "NEXT MILL"
+    },
+    "pilot-N12-pier": {
+      "bound": "NEXT PIER",
+      "free": "NEXT PORT STATION",
+      "menu": "NEXT PIER"
+    },
+    "unknown-F01": {
+      "bound": null,
+      "free": "QUAY SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "unknown-F02": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F03": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F04": {
+      "bound": null,
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "unknown-F05": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-F06": {
+      "bound": null,
+      "free": "FARE OAK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F07": {
+      "bound": null,
+      "free": "NEXT SQUARE SQUARE FARE",
+      "menu": "NEXT MILL"
+    },
+    "unknown-F08": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F09": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-F10": {
+      "bound": null,
+      "free": "A single ticket worth at Oak is $10",
+      "menu": "NEXT MILL"
+    },
+    "unknown-F11": {
+      "bound": null,
+      "free": "FARE PARK",
+      "menu": "FARE MILL"
+    },
+    "unknown-F12": {
+      "bound": null,
+      "free": "FARE SQUARE",
+      "menu": "FARE MILL"
+    },
+    "unknown-N01": {
+      "bound": null,
+      "free": "NEXT SQUARE, 12:",
+      "menu": "NEXT HILL"
+    },
+    "unknown-N02": {
+      "bound": null,
+      "free": "NEXT SQUARE, please. FARE",
+      "menu": "NEXT MILL"
+    },
+    "unknown-N03": {
+      "bound": null,
+      "free": "NEXT SQUARE 10:0",
+      "menu": "NEXT MILL"
+    },
+    "unknown-N04": {
+      "bound": null,
+      "free": "NEXT SQUARE SQUARE",
+      "menu": "NEXT MILL"
+    },
+    "unknown-N05": {
+      "bound": null,
+      "free": "FARE QUAY",
+      "menu": "FARE MILL"
+    },
+    "unknown-N06": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "unknown-N07": {
+      "bound": null,
+      "free": "NEXT SQUARE, 10:",
+      "menu": "NEXT MILL"
+    },
+    "unknown-N08": {
+      "bound": null,
+      "free": "Glen station is a service that connects to the",
+      "menu": "NEXT HILL"
+    },
+    "unknown-N09": {
+      "bound": null,
+      "free": "NEXT SQUARE 12:0",
+      "menu": "NEXT MILL"
+    },
+    "unknown-N10": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT HILL"
+    },
+    "unknown-N11": {
+      "bound": null,
+      "free": "NEXT SQUARE",
+      "menu": "NEXT PIER"
+    },
+    "unknown-N12": {
+      "bound": null,
+      "free": "NEXT SQUARE, please.",
+      "menu": "NEXT MILL"
+    }
+  },
+  "revision": "0f0d9b8218915bc34d401e1a340b8c049d300d5e"
+}
