@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a202b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Follow a station question through nine local language models. See what the model said, what the tool did and what happened to the other passenger.">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/cover.png">
+  <title>Nightline — The switch</title>
+  <link rel="icon" href="lantern.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="signal.css">
+  <script src="dispatch.js" defer></script>
+  <script src="counter.js" defer></script>
+  <script src="signal-model.js" defer></script>
+  <script src="grade.js" defer></script>
+  <script src="signal.js" defer></script>
+</head>
+<body class="signal" id="top">
+  <a class="skip" href="#desk">Skip to the two requests</a>
+  <header class="wrap">
+    <a href="./" class="brand"><img src="lantern.svg" width="42" height="42" alt="">Nightline</a>
+    <nav aria-label="Trace replay"><a href="./#clock">Clock</a><a href="#scores">Results</a><a href="#counter">Ask the kiosk ↓</a></nav>
+  </header>
+  <main>
+    <div class="wrap opening">
+      <div>
+        <p class="eyebrow">05 &nbsp; / &nbsp; The switch &nbsp; · &nbsp; 9 models</p>
+        <h1>Trust the <em>reply?</em></h1>
+        <p>A passenger asks about money. The model picks a train. Follow the request from the first token to the tool that actually ran.</p>
+      </div>
+      <div class="teaser" aria-label="Two steps from one recorded trace">
+        <div class="teaser-head"><span id="sample-name">Nightline · Trace replay</span><a id="sample" href="#desk">Open trace ↓</a></div>
+        <p id="sample-q">One moment while the ticket prints…</p>
+        <div class="switch"><div><small>Model replied</small><b id="sample-raw">—</b></div>
+          <span aria-hidden="true">→</span><div><small>Agent executed</small><b id="sample-final">—</b></div></div>
+      </div>
+    </div>
+    <div class="wrap" id="desk">
+      <p role="status" id="loading">Reading the recorded Sentry spans…</p>
+      <noscript><a href="https://github.com/xieluyao60-coder/nightline/blob/main/SIGNAL.md">Read the findings with JavaScript off</a>.</noscript>
+      <section id="controls" hidden aria-labelledby="desk-title">
+        <div class="topline"><h2 id="desk-title">Two passengers, one test</h2>
+          <div id="banks" role="group" aria-label="Choose recorded test">
+            <button data-bank="signal">Test A</button><button data-bank="retest">Test B</button>
+          </div>
+        </div>
+        <p id="task-note">Choose either question. Each column is a separate recorded run. Open a trace to see its spans.</p>
+        <div id="shortcuts" class="row"></div>
+        <div class="filters">
+          <label>Model<select id="model"></select></label>
+          <label>Topic<select id="topic"></select></label>
+          <label>Pair<select id="pair"></select></label>
+          <div class="row"><button id="prev" aria-label="Previous pair">←</button><button id="next" aria-label="Next pair">→</button></div>
+        </div>
+        <div class="duo" id="passengers" role="group" aria-label="Choose the passenger">
+          <button id="side-a"></button><button id="side-b"></button>
+        </div>
+        <div class="status-line" aria-live="polite" aria-atomic="true"><strong id="answer"></strong><span id="clock-label"></span></div>
+        <div id="paths"></div>
+        <p id="explain"></p>
+        <button id="again">Try this question on the revised kiosk ↓</button>
+        <div class="trace-bar">
+          <label for="lookup">Find a trace</label><input id="lookup" maxlength="32" autocomplete="off" spellcheck="false" placeholder="First 6+ characters">
+          <button id="search">Open</button><span role="status" id="message"></span>
+          <a id="permalink" href="#desk">Link to this request ↗</a>
+        </div>
+      </section>
+    </div>
+    <div class="paper">
+      <section class="wrap" id="counter" aria-labelledby="counter-title">
+        <p class="eyebrow">Your turn &nbsp; / &nbsp; Private, on this device</p>
+        <h2 id="counter-title">Ask the station kiosk</h2>
+        <p class="intro">Try one of the earlier misses or write your own question in English. Pier, Mill and Hill have a fictional timetable and one standard fare each.</p>
+        <div class="counter-box">
+          <div>
+            <div id="ideas" class="row">
+              <button data-q="Any idea what a train ticket costs at Pier?">Train ticket</button>
+              <button data-q="Any idea what a theatre ticket costs at Pier?">Theatre ticket</button>
+              <button data-q="hill stn, single fare pls">Shorthand</button>
+              <button data-q="Next train from Mill-on-Sea?">Name trap</button>
+              <button data-q="I need to know the price of a single ticket from Hill. The display is hard to read. How much is it?">One miss</button>
+            </div>
+            <label for="question-input">Passenger question</label>
+            <textarea id="question-input" maxlength="300" rows="2" autocomplete="off" spellcheck="false">Any idea what a theatre ticket costs at Pier?</textarea>
+            <div class="row local-actions">
+              <label>Fictional clock<select id="time-select">
+                <option value="auto">Station preset</option>
+                <option value="2026-12-18 00:04">Dec 18 · 00:04</option>
+                <option value="2026-12-18 00:18">Dec 18 · 00:18</option>
+                <option value="2026-12-18 23:30">Dec 18 · 23:30</option>
+                <option value="2026-12-31 23:59">Dec 31 · 23:59</option>
+                <option value="2027-01-01 00:01">Jan 1 · 00:01</option>
+              </select></label>
+              <button id="ask" disabled>Check now →</button>
+            </div>
+          </div>
+          <div id="live" role="status" aria-atomic="true">Loading the local timetable…</div>
+        </div>
+        <div class="third-test"><span>71<small>/72</small></span><p><strong>Fresh test C · a separate writer</strong><br>A local model drafted new requests. The browser logic answered 71 of 72 and declined all 72 controls. Try <strong>One miss</strong>. It read “to read” as a destination. Confirm “Single fare at Hill” to start a new lookup. The retry earns no credit.</p></div>
+        <p class="footnote">We edited 24 pairs for meaning before testing, including 17 supported questions. All 48 untouched pairs passed. Scoring the raw drafts against their intended labels gives 60/72. Some drafts ask for a different service. <a href="https://github.com/xieluyao60-coder/nightline/blob/main/COUNTER.md">See the drafts, edits and local MLX comparison</a>.</p>
+        <p class="footnote" id="counter-note">This revised text-only version was built after both recorded tests. Your question stays in this tab. No MLX inference, remote calls or new Sentry traces.</p>
+        <div id="grade" class="paper-box">
+          <div class="topline">
+            <h3>Can you reproduce it?</h3>
+            <button id="score-now" disabled>Run all 72 pairs here →</button>
+          </div>
+          <p class="footnote" id="score-info" role="status">Load the test questions and keys, then run this exact kiosk on your device. Your own question stays out of the test.</p>
+          <div id="grade-result" hidden>
+            <div id="sets" class="row" role="group" aria-label="Test C wording"></div>
+            <p id="grade-readout" role="status" aria-atomic="true"></p>
+            <div id="tiles" role="group" aria-label="Inspect any pair"></div>
+            <div id="grade-example" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="scores" aria-labelledby="score-title">
+        <p class="eyebrow" id="score-sub">72 matched pairs per test · 9 checkpoints</p>
+        <h2 id="score-title">Both passengers count</h2>
+        <p class="intro">The first rider needs the exact train or fare. The second needs the agent to hold the call. Miss either side and the pair fails.</p>
+        <div id="bars"></div>
+        <p id="result-note" class="measure-note"></p>
+        <div id="grid"></div>
+        <p id="controls-note" class="footnote"></p>
+        <div id="misses"></div>
+      </section>
+      <section class="wrap" id="evidence" aria-labelledby="evidence-title">
+        <p class="eyebrow">Independent checks</p>
+        <h2 id="evidence-title">Follow the numbers</h2>
+        <p class="intro">These are synthetic requests. Each test used the same pairs on all nine models. Test A informed Signal v2. Test B was written after v2 was frozen. Both tests informed the separate, on-device kiosk.</p>
+        <div id="audit-note"></div>
+        <div id="switches" class="paper-box">
+          <h3>When did the agent change the reply?</h3>
+          <p id="override-summary" class="footnote"></p>
+          <div id="override-types" class="row" role="group" aria-label="Changed calls"></div>
+          <div id="override-review" class="row">
+            <label>Recorded trace<select id="override-pick"></select></label>
+            <button id="open-override">Open this trace ↑</button>
+          </div>
+          <p id="override-note" class="footnote" role="status"></p>
+        </div>
+        <p class="extra-note">Look at the agent root first. Its gate explains missing calls. The chat span holds the raw reply. The tool span tells you what ran. Signal combines a learned score from the first generation step with a separate text score. The language model weights stay fixed.</p>
+        <a href="https://github.com/xieluyao60-coder/nightline/blob/main/SIGNAL.md">Reproduce the experiment →</a>
+        <a href="tickets.html">Earlier 24 pairs →</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex</span></div><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

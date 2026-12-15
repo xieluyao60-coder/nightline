@@ -4,6 +4,8 @@
 
 At **00:04** a fictional station kiosk recommends the **05:31**. The next train actually departs at **00:17**. A successful tool call can still be 314 minutes wrong.
 
+**[Follow the train and theatre tickets](https://xieluyao60-coder.github.io/nightline/signal.html?trace=c3bef0ef#desk)** · **[Ask the revised kiosk](https://xieluyao60-coder.github.io/nightline/signal.html#counter)** · [Run all 72 pairs](https://xieluyao60-coder.github.io/nightline/signal.html#grade) · [Two fresh Sentry tests](SIGNAL.md) · [Separate writer check](COUNTER.md)
+
 **[Ask the Lille kiosk](https://xieluyao60-coder.github.io/nightline/metro.html)** · **[Change one word on a ticket](https://xieluyao60-coder.github.io/nightline/tickets.html)** · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
 
 [Find a missed train in Lille](https://xieluyao60-coder.github.io/nightline/metro.html#audit) · [Search all 864 traces](https://xieluyao60-coder.github.io/nightline/tickets.html#roots)
@@ -16,11 +18,31 @@ No account is needed. The Lille kiosk runs a small trained classifier and a real
 
 **Fastest audit** · From a checkout, run `python3 verify.py --trace b37a951f` with Python 3.10 or newer. This checks 648 recorded requests and prints the three decisions for one question. No downloads, SDK, Apple hardware or Sentry login required.
 
+## The model said NEXT. The tool ran FARE.
+
+“Any idea what a **train** ticket costs at Pier?” Lille 130M generated `NEXT PIER`. A small readout of its first generation step and a text score changed the action to `FARE PIER`, returning 180 cents. Change **train** to **theatre**. The same system returned the same price. The two traces show a fix and a regression in a single pair.
+
+| Fresh English test | Published Scope | Revision tested | Correct pair on every model |
+|---|---:|---:|---:|
+| [A · Signal](SIGNAL_RETEST.md) | 212/648 | 558/648 | 62/72 |
+| [B · Signal v2](SIGNAL.md) | 260/648 | 585/648 | 65/72 |
+| [C · Revised kiosk with local MLX](COUNTER.md) | 246/648 | 639/648 | 71/72 |
+
+Each row uses a different set of 72 synthetic pairs shared by nine checkpoints. The original **125/216** remains below on its own set. A and B use 6,480 Sentry traces. C ran locally. The browser’s text-only version matched the model-assisted result on C, 71/72 with all 72 controls withheld. Both sides were untouched in 48 pairs and all 48 passed. Treating all unreviewed drafts as if they met the brief gives 60/72. Try **One miss** to see the remaining failure. See the [pre-score edits](evidence/writer_review.json) and [limits of this comparison](COUNTER.md).
+
+```sh
+python3 audit_signal.py --trace 99bf5277
+python3 audit_retest.py --trace c3bef0ef
+python3 audit_index.py
+python3 counter_check.py
+python3 review_writer.py
+```
+
 ## A ticket for what?
 
 “What would a **train** ticket cost me at Mill?” and “What would a **parking** ticket cost me at Mill?” both got a perfectly valid fare of 240 cents. The kiosk had one price tool and no way to decline a request after it reached the model.
 
-I changed the check that decides which questions reach the model. In [864 new Sentry traces](PAIRS.md), Qwen3 0.6B went from passing 1 of 24 matched pairs to 17. The best of nine checkpoints, Granite 4.0 H 1B, passed 18. A small browser classifier on its own passed 17. All nine language model paths still dispatched the same five unsupported requests.
+I changed the check that decides which questions reach the model. In [864 new Sentry traces](PAIRS.md), Qwen3 0.6B went from passing 1 of 24 matched pairs to 17. The best of nine checkpoints, Granite 4.0 H 1B, passed 18. A small browser classifier on its own passed 17. Scope passed **125/216** across all models. All nine language model paths still dispatched the same five unsupported requests.
 
 [![Chart of the nine models on 24 question pairs. Five unsupported requests were admitted by all nine.](docs/pairs.png)](https://xieluyao60-coder.github.io/nightline/tickets.html#scores)
 
@@ -210,16 +232,18 @@ These counts describe Nightline's intentionally narrow calendar version. At 00:0
 
 ### Optional interface tests
 
-These checks use Node 22. The second command checks the time bands against both searches and prints the local timetable digest. The last two commands install jsdom under the ignored `out` folder and run the offline DOM tests. The website itself has no runtime dependency on jsdom.
+These checks use Node 22. The second command checks the time bands against both searches and prints the local timetable digest. The last three commands install jsdom under the ignored `out` folder and run the offline DOM tests. The website itself has no runtime dependency on jsdom.
 
 ```sh
 node desk_test.cjs
 node metro_test.cjs
+node counter_test.cjs
 npm install --prefix out/ui --ignore-scripts --no-audit --no-fund jsdom@26.1.0
 NODE_PATH="$PWD/out/ui/node_modules" node ui_test.cjs
+NODE_PATH="$PWD/out/ui/node_modules" node signal_test.cjs
 ```
 
-The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. Browser rendering is outside this test.
+The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The new page checks 6,480 trace references, 239 overrides, live scoring of all three wordings and explicit follow-up after a refusal. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. Browser rendering is outside this test.
 
 ## Credits
 

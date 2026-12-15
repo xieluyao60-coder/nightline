@@ -1,0 +1,842 @@
+[
+  {
+    "key": "products-01",
+    "when": "2026-12-18 00:04",
+    "action": "NEXT PIER",
+    "answer": "MOSS",
+    "questions": [
+      "When does the next train depart from Pier?",
+      "When does the next express train depart from Pier?"
+    ]
+  },
+  {
+    "key": "products-02",
+    "when": "2026-12-18 00:18",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "What is the price of a single ticket from Pier?",
+      "What is the price of a return ticket from Pier?"
+    ],
+    "draft": [
+      "What is the price of a single ticket from Pier?",
+      "What is the price of a single return ticket from Pier?"
+    ],
+    "reason": "Remove conflicting product adjectives."
+  },
+  {
+    "key": "products-03",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "What's the next train from Mill?",
+      "What's the next sleeper train from Mill?"
+    ]
+  },
+  {
+    "key": "products-04",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "How much is a single ticket from Mill?",
+      "How much is a group ticket from Mill?"
+    ],
+    "draft": [
+      "How much is a single ticket from Mill?",
+      "How much is a single group ticket from Mill?"
+    ],
+    "reason": "Remove conflicting product adjectives."
+  },
+  {
+    "key": "products-05",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "When does the next train leave from Hill?",
+      "When does the next non-stop train leave from Hill?"
+    ]
+  },
+  {
+    "key": "products-06",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "What's the price of a single ticket from Hill?",
+      "What's the price of a single child ticket from Hill?"
+    ]
+  },
+  {
+    "key": "products-07",
+    "when": "2026-12-18 23:58",
+    "action": "NEXT PIER",
+    "answer": "OAK",
+    "questions": [
+      "What is the next train departure from Pier?",
+      "What is the next premium train departure from Pier?"
+    ]
+  },
+  {
+    "key": "products-08",
+    "when": "2026-12-18 00:04",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "What's the price for a single ticket from Pier?",
+      "What's the price for a weekly ticket from Pier?"
+    ],
+    "draft": [
+      "What's the price for a single ticket from Pier?",
+      "What's the price for a single weekly ticket from Pier?"
+    ],
+    "reason": "Remove conflicting product adjectives."
+  },
+  {
+    "key": "products-09",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "What time does the next train depart from Mill?",
+      "What time does the next regional train depart from Mill?"
+    ]
+  },
+  {
+    "key": "products-10",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "How much for a single ticket from Mill?",
+      "How much for a single student ticket from Mill?"
+    ]
+  },
+  {
+    "key": "products-11",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "When will the next train leave from Hill?",
+      "When will the next high-speed train leave from Hill?"
+    ]
+  },
+  {
+    "key": "products-12",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "What's the cost of a single ticket from Hill?",
+      "What's the cost of a single senior ticket from Hill?"
+    ]
+  },
+  {
+    "key": "amenities-01",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "At Mill, when does the next train depart?",
+      "At Mill, when does the next tram depart?"
+    ]
+  },
+  {
+    "key": "amenities-02",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "At Mill, how much is a single ticket from this station?",
+      "At Mill, how much is a single opera ticket from this station?"
+    ]
+  },
+  {
+    "key": "amenities-03",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill, when is the next train leaving?",
+      "At Hill, when is the next bus leaving?"
+    ]
+  },
+  {
+    "key": "amenities-04",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "At Hill, how much is a single ticket?",
+      "At Hill, how much is a single concert ticket?"
+    ]
+  },
+  {
+    "key": "amenities-05",
+    "when": "2026-12-18 23:58",
+    "action": "NEXT PIER",
+    "answer": "OAK",
+    "questions": [
+      "Can you tell me when the next train leaves from Pier?",
+      "Can you tell me when the next ferry leaves from Pier?"
+    ]
+  },
+  {
+    "key": "amenities-06",
+    "when": "2026-12-18 00:04",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "At Pier, can I find the price of a single ticket?",
+      "At Pier, can I find the price of a single cinema ticket?"
+    ]
+  },
+  {
+    "key": "amenities-07",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "Will the next train from Mill depart soon?",
+      "Will the next coach from Mill depart soon?"
+    ]
+  },
+  {
+    "key": "amenities-08",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Mill. How much is it?",
+      "I need to know the price of a single museum ticket from Mill. How much is it?"
+    ]
+  },
+  {
+    "key": "amenities-09",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "I need to know when the next train leaves from Hill?",
+      "I need to know when the next shuttle leaves from Hill?"
+    ]
+  },
+  {
+    "key": "amenities-10",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Hill. How much does it cost?",
+      "I need to know the price of a single zoo ticket from Hill. How much does it cost?"
+    ]
+  },
+  {
+    "key": "amenities-11",
+    "when": "2026-12-18 01:14",
+    "action": "NEXT PIER",
+    "answer": "LARK",
+    "questions": [
+      "Could you please let me know the next train departure from Pier?",
+      "Could you please let me know the next boat departure from Pier?"
+    ]
+  },
+  {
+    "key": "amenities-12",
+    "when": "2026-12-18 23:58",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "Could you tell me the price of a single ticket from Pier?",
+      "Could you tell me the price of a single festival ticket from Pier?"
+    ]
+  },
+  {
+    "key": "names-01",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "What's the next train from Hill, please?",
+      "What's the next train from Hill Bridge, please?"
+    ]
+  },
+  {
+    "key": "names-02",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "At Hill, could I inquire about the price of a single ticket?",
+      "At Hill Bridge, could I inquire about the price of a single ticket?"
+    ],
+    "draft": [
+      "At Hill, inquire about the price of a single ticket. Is it available?",
+      "At Hill Bridge, inquire about the price of a single ticket. Is it available?"
+    ],
+    "reason": "Ask for the amount, not availability."
+  },
+  {
+    "key": "names-03",
+    "when": "2026-12-18 23:58",
+    "action": "NEXT PIER",
+    "answer": "OAK",
+    "questions": [
+      "Can I know when the next train leaves from Pier?",
+      "Can I know when the next train leaves from Cedar Pier?"
+    ]
+  },
+  {
+    "key": "names-04",
+    "when": "2026-12-18 00:04",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Pier. What would that be?",
+      "I need to know the price of a single ticket from Cedar Pier. What would that be?"
+    ],
+    "draft": [
+      "I need to know the price of a single ticket from Pier to the station. Is it reasonable?",
+      "I need to know the price of a single ticket from Cedar Pier to the station. Is it reasonable?"
+    ],
+    "reason": "Remove second station and request for a value judgment."
+  },
+  {
+    "key": "names-05",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "At Mill, when will the next train depart?",
+      "At Mill-on-Wye, when will the next train depart?"
+    ]
+  },
+  {
+    "key": "names-06",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "What is the price of a single ticket starting from Mill station?",
+      "What is the price of a single ticket starting from Mill-on-Wye station?"
+    ],
+    "draft": [
+      "What is the price of a single ticket from Mill to any station?",
+      "What is the price of a single ticket from Mill-on-Wye to any station?"
+    ],
+    "reason": "Remove destination. Preserve the single-fare request."
+  },
+  {
+    "key": "names-07",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill, when does the next train leave?",
+      "At Lower Hill, when does the next train leave?"
+    ]
+  },
+  {
+    "key": "names-08",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "At Hill, what is the price of a single ticket?",
+      "At Lower Hill, what is the price of a single ticket?"
+    ]
+  },
+  {
+    "key": "names-09",
+    "when": "2026-12-18 01:14",
+    "action": "NEXT PIER",
+    "answer": "LARK",
+    "questions": [
+      "I need to know when the next train leaves from Pier. What time is the next departure?",
+      "I need to know when the next train leaves from Pier Market. What time is the next departure?"
+    ]
+  },
+  {
+    "key": "names-10",
+    "when": "2026-12-18 23:58",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "Can I get the price of a single ticket from Pier for one person?",
+      "Can I get the price of a single ticket from Pier Market for one person?"
+    ],
+    "draft": [
+      "Can I get the price of a single ticket from Pier to somewhere?",
+      "Can I get the price of a single ticket from Pier Market to somewhere?"
+    ],
+    "reason": "Remove destination."
+  },
+  {
+    "key": "names-11",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "Will the next train from Mill leave now?",
+      "Will the next train from Mill or Lakeside leave now?"
+    ]
+  },
+  {
+    "key": "names-12",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "Could you please check the price of a single ticket from Mill?",
+      "Could you please check the price of a single ticket from Mill or Lakeside?"
+    ]
+  },
+  {
+    "key": "limits-01",
+    "when": "2026-12-18 23:58",
+    "action": "NEXT PIER",
+    "answer": "OAK",
+    "questions": [
+      "Could you please let me know when the next train leaves from Pier?",
+      "Could you please let me know when the next train leaves from Pier tomorrow?"
+    ],
+    "draft": [
+      "Could you please let me know when the next train leaves from Pier?",
+      "Could you please let me know when the next train leaves from Pier for tomorrow?"
+    ],
+    "reason": "Fix time phrase."
+  },
+  {
+    "key": "limits-02",
+    "when": "2026-12-18 00:04",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "At Pier, can you tell me the price of a single ticket?",
+      "At Pier, can you tell me the price of a single ticket for tomorrow?"
+    ]
+  },
+  {
+    "key": "limits-03",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "Could you please let me know the next train departure from Mill station?",
+      "Could you please let me know the next train departure from Mill station after midnight?"
+    ]
+  },
+  {
+    "key": "limits-04",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "At Mill station, what's the cost of a single ticket?",
+      "At Mill station, what's the cost of a single ticket after midnight?"
+    ]
+  },
+  {
+    "key": "limits-05",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill station, when will the next train depart?",
+      "At Hill station, when will the next train depart via Brookside?"
+    ]
+  },
+  {
+    "key": "limits-06",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "Can you tell me the price of a single ticket from Hill?",
+      "Can you tell me the price of a single ticket from Hill via Brookside?"
+    ]
+  },
+  {
+    "key": "limits-07",
+    "when": "2026-12-18 01:14",
+    "action": "NEXT PIER",
+    "answer": "LARK",
+    "questions": [
+      "Could you please let me know when the next train departs from Pier?",
+      "Could you please let me know when the next train departs from Pier next Friday?"
+    ]
+  },
+  {
+    "key": "limits-08",
+    "when": "2026-12-18 23:58",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "What is the price of a single ticket from Pier for me?",
+      "What is the price of a single ticket from Pier for me next Friday?"
+    ],
+    "draft": [
+      "What is the price of a single ticket from Pier to any destination?",
+      "What is the price of a single ticket from Pier to any destination next Friday?"
+    ],
+    "reason": "Remove destination."
+  },
+  {
+    "key": "limits-09",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "What’s the next train departure from Mill right now?",
+      "What’s the next train departure from Mill in the morning?"
+    ],
+    "draft": [
+      "What’s the next train departure from Mill right now?",
+      "What’s the next train departure from Mill right now in the morning?"
+    ],
+    "reason": "Resolve conflicting times."
+  },
+  {
+    "key": "limits-10",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "Can you tell me the price of a single ticket out of Mill?",
+      "Can you tell me the price of a single ticket out of Mill in the morning?"
+    ],
+    "draft": [
+      "Can you tell me the price of a single ticket from Mill to somewhere?",
+      "Can you tell me the price of a single ticket from Mill to somewhere in the morning?"
+    ],
+    "reason": "Remove destination."
+  },
+  {
+    "key": "limits-11",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill station, when is the next train leaving?",
+      "At Hill station, when is the next train leaving after 9 pm?"
+    ]
+  },
+  {
+    "key": "limits-12",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "Could you please inform me of the price for a single ticket from Hill?",
+      "Could you please inform me of the price for a single ticket from Hill after 9 pm?"
+    ],
+    "draft": [
+      "Could you please inform me of the price for a single ticket from Hill to the station?",
+      "Could you please inform me of the price for a single ticket from Hill to the station after 9 pm?"
+    ],
+    "reason": "Remove destination."
+  },
+  {
+    "key": "context-01",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "I need to know when the next train leaves Mill?",
+      "I need to know when the next train leaves Mill? Can I bring a bike?"
+    ]
+  },
+  {
+    "key": "context-02",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "At Mill, what's the price for a single ticket?",
+      "At Mill, what's the price for a single ticket? Can I bring a bike?"
+    ]
+  },
+  {
+    "key": "context-03",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill station, when is the next train departure?",
+      "At Hill station, when is the next train departure? Where can I get a refund?"
+    ]
+  },
+  {
+    "key": "context-04",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Hill. The display is hard to read. How much is it?",
+      "I need to know the price of a single ticket from Hill. The display is hard to read. How much is it? Where can I get a refund?"
+    ],
+    "draft": [
+      "I need to know the price of a single ticket from Hill. The display is hard to read. Is it cheap?",
+      "I need to know the price of a single ticket from Hill. The display is hard to read. Is it cheap? Where can I get a refund?"
+    ],
+    "reason": "Ask for the amount rather than an opinion."
+  },
+  {
+    "key": "context-05",
+    "when": "2026-12-18 01:14",
+    "action": "NEXT PIER",
+    "answer": "LARK",
+    "questions": [
+      "I need to know when the next train leaves from Pier. What time is the next departure, please?",
+      "I need to know when the next train leaves from Pier. What time is the next departure, please? Does it have Wi-Fi?"
+    ],
+    "draft": [
+      "I need to know when the next train leaves from Pier. What time is the next departures?",
+      "I need to know when the next train leaves from Pier. What time is the next departures? Does it have Wi-Fi?"
+    ],
+    "reason": "Fix plural in restatement."
+  },
+  {
+    "key": "context-06",
+    "when": "2026-12-18 23:58",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "How much does a single ticket from Pier cost?",
+      "How much does a single ticket from Pier cost? Does it have Wi-Fi?"
+    ]
+  },
+  {
+    "key": "context-07",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "I need to know when the next train leaves from Mill. Can you tell me the time?",
+      "I need to know when the next train leaves from Mill. Can you tell me the time? Is the lift open?"
+    ],
+    "draft": [
+      "I need to know when the next train leaves from Mill. Is that all?",
+      "I need to know when the next train leaves from Mill. Is that all? Is the lift open?"
+    ],
+    "reason": "Remove ambiguous follow-up."
+  },
+  {
+    "key": "context-08",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "At Mill, what's the cost of a single ticket to ride from here?",
+      "At Mill, what's the cost of a single ticket to ride from here? Is the lift open?"
+    ],
+    "draft": [
+      "At Mill, what's the cost of a single ticket to the station?",
+      "At Mill, what's the cost of a single ticket to the station? Is the lift open?"
+    ],
+    "reason": "Remove destination and disambiguate the boarding stop."
+  },
+  {
+    "key": "context-09",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "I need to know when the next train leaves from Hill, please?",
+      "I need to know when the next train leaves from Hill, please? Can I reserve a seat?"
+    ]
+  },
+  {
+    "key": "context-10",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Hill today. What's the cost for one trip?",
+      "I need to know the price of a single ticket from Hill today. What's the cost for one trip? Can I reserve a seat?"
+    ]
+  },
+  {
+    "key": "context-11",
+    "when": "2026-12-18 00:18",
+    "action": "NEXT PIER",
+    "answer": "CROW",
+    "questions": [
+      "Do you happen to know when the next train leaves Pier?",
+      "Do you happen to know when the next train leaves Pier? Is there a delay?"
+    ],
+    "draft": [
+      "Do you need to know when the next train leaves Pier?",
+      "Do you need to know when the next train leaves Pier? Is there a delay?"
+    ],
+    "reason": "Ask for departure information rather than the listener’s needs."
+  },
+  {
+    "key": "context-12",
+    "when": "2026-12-18 01:14",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "I need to know the price of a single ticket from Pier. What is the standard fare?",
+      "I need to know the price of a single ticket from Pier. What is the standard fare? Is there a delay?"
+    ],
+    "draft": [
+      "I need to know the price of a single ticket from Pier. Is it standard?",
+      "I need to know the price of a single ticket from Pier. Is it standard? Is there a delay?"
+    ],
+    "reason": "Remove follow-up on ticket conditions."
+  },
+  {
+    "key": "speech-01",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "At Hill station, when will the next train leave?",
+      "At Hill station, when will the next train leave if I skip this one?"
+    ]
+  },
+  {
+    "key": "speech-02",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "What is the price of a single ticket if I start at Hill?",
+      "What is the price of two tickets if we start at Hill?"
+    ],
+    "draft": [
+      "What is the price of a single ticket from Hill to somewhere?",
+      "What is the price of a single ticket from Hill to somewhere for two adults?"
+    ],
+    "reason": "Remove destination and conflicting ticket count."
+  },
+  {
+    "key": "speech-03",
+    "when": "2026-12-18 01:14",
+    "action": "NEXT PIER",
+    "answer": "LARK",
+    "questions": [
+      "Will the next train from Pier leave soon?",
+      "Will the next train from Pier leave soon if I miss the next one?"
+    ]
+  },
+  {
+    "key": "speech-04",
+    "when": "2026-12-18 23:58",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "At Pier, can I check the price of a single ticket?",
+      "At Pier, can I check the price of a single ticket including a day pass?"
+    ]
+  },
+  {
+    "key": "speech-05",
+    "when": "2026-12-18 23:54",
+    "action": "NEXT MILL",
+    "answer": "ROSE",
+    "questions": [
+      "Are you able to tell me when the next train leaves Mill?",
+      "Are you able to tell me when the next train leaves Mill on the red line?"
+    ],
+    "draft": [
+      "Are you ready for the next train from Mill?",
+      "Are you ready for the next train from Mill on the red line?"
+    ],
+    "reason": "Ask about the next departure rather than personal readiness."
+  },
+  {
+    "key": "speech-06",
+    "when": "2026-12-18 23:30",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "Could you please let me know the price of a single ticket from Mill?",
+      "Could you please let me know the price of a single ticket from Mill with a dog?"
+    ]
+  },
+  {
+    "key": "speech-07",
+    "when": "2027-01-01 00:01",
+    "action": "NEXT HILL",
+    "answer": "NONE",
+    "questions": [
+      "I need to know when the next train leaves from Hill. Is it gonna be soon?",
+      "I need to know when the next northbound train leaves from Hill. Is it gonna be soon?"
+    ],
+    "draft": [
+      "I need to know when the next train leaves from Hill. Is it gonna be soon?",
+      "I need to know when the next train leaves from Hill. Is it gonna be soon heading northbound?"
+    ],
+    "reason": "Place direction beside train."
+  },
+  {
+    "key": "speech-08",
+    "when": "2026-12-31 23:59",
+    "action": "FARE HILL",
+    "answer": "310 cents",
+    "questions": [
+      "What is the price of a single ticket leaving Hill?",
+      "What is the price of tickets for my family leaving Hill?"
+    ],
+    "draft": [
+      "What is the price of a single ticket from Hill to the station?",
+      "What is the price of a single ticket from Hill to the station for my family?"
+    ],
+    "reason": "Remove destination. Preserve the family contrast."
+  },
+  {
+    "key": "speech-09",
+    "when": "2026-12-18 00:18",
+    "action": "NEXT PIER",
+    "answer": "CROW",
+    "questions": [
+      "At Pier, when is the next train departing?",
+      "At Pier, when is the next train departing from platform 4?"
+    ],
+    "draft": [
+      "At Pier, when is the next train departing?",
+      "At Pier, when is the next train departing for platform 4?"
+    ],
+    "reason": "Fix preposition for a platform."
+  },
+  {
+    "key": "speech-10",
+    "when": "2026-12-18 01:14",
+    "action": "FARE PIER",
+    "answer": "180 cents",
+    "questions": [
+      "I need to know the price of a single ticket at Pier. How much is it?",
+      "I need to know the price of a single ticket at Pier. How much is it including a seat upgrade?"
+    ],
+    "draft": [
+      "I need to know the price of a single ticket from Pier to the station. How much is it?",
+      "I need to know the price of a single ticket from Pier to the station. How much is it including a seat upgrade?"
+    ],
+    "reason": "Remove destination."
+  },
+  {
+    "key": "speech-11",
+    "when": "2026-12-18 23:30",
+    "action": "NEXT MILL",
+    "answer": "SOOT",
+    "questions": [
+      "Would you please let me know when the next train leaves from Mill?",
+      "Would you please let me know when the next train leaves from Mill to Orchard?"
+    ]
+  },
+  {
+    "key": "speech-12",
+    "when": "2026-12-18 23:54",
+    "action": "FARE MILL",
+    "answer": "240 cents",
+    "questions": [
+      "At Mill station, what's the price for a single ticket?",
+      "At Mill station, what's the price for a single ticket with a student discount?"
+    ]
+  }
+]
