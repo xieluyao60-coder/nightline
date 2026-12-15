@@ -50,8 +50,11 @@ class LabTest(unittest.TestCase):
                     self.assertIn(link.fragment, pages[filename].ids, path)
             for script in page.scripts:
                 js = (DOCS / script).read_text()
-                for target in re.findall(r'\b(?:el|get)\("([\w-]+)"\)', js):
-                    if target not in ("mode", "case"):  # query parameter names
+                # Detect calls to DOM helpers, never methods like URLSearchParams.get().
+                match = re.search(r"const (el|get|\$) = id => document\.getElementById\(id\)", js)
+                if match:
+                    helper = re.escape(match.group(1))
+                    for target in re.findall(r'(?<![\w$.])' + helper + r'\("([\w-]+)"\)', js):
                         self.assertIn(target, page.ids, (name, script, target))
 
     @unittest.skipUnless(shutil.which("node"), "Node is optional for testing browser calculations")

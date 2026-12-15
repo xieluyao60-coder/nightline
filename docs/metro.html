@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a202b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Try Nightline on a week of real Lille metro timetables. Ask about departures or a single ticket. The classifier and schedule run on your device.">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/cover.png">
+  <title>Nightline — Ask the Lille metro kiosk</title>
+  <link rel="icon" href="lantern.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="metro.css">
+  <script src="dispatch.js" defer></script>
+  <script src="metro.js" defer></script>
+</head>
+<body class="metro" id="top">
+  <a class="skip" href="#question-box">Skip to the question</a>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="lantern.svg" alt="" width="42" height="42">Nightline</a>
+    <nav aria-label="Investigation">
+      <a href="./#clock">Clock</a><a href="tickets.html">9 models</a><a href="#method">How it works</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap desk" aria-labelledby="heading">
+      <div class="left">
+        <p class="eyebrow">Lille &nbsp; / &nbsp; 15–21 December 2026 &nbsp; · &nbsp; CET</p>
+        <h1 id="heading">Ask the <em>kiosk.</em></h1>
+        <p class="lead">Type a question in English or French. Try the next metro or a single fare. This is a timetable snapshot for a debugging exercise.</p>
+        <form id="kiosk" autocomplete="off">
+          <fieldset id="fields" disabled>
+            <legend class="assist">Metro question</legend>
+            <div class="pickers">
+              <label class="place" for="station">Boarding station
+                <select id="station" aria-describedby="coverage"></select>
+              </label>
+              <label for="date">Local date<select id="date"></select></label>
+              <label for="local-clock">Time<input id="local-clock" type="time" value="00:00" step="60" required></label>
+            </div>
+            <label for="question-box">Your question</label>
+            <div class="inputbar">
+              <textarea id="question-box" maxlength="200" rows="2" spellcheck="false" autocomplete="off" aria-describedby="privacy" required>When is the next train?</textarea>
+              <button type="submit" id="ask">Ask <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="presets" aria-label="Try a question">
+              <button type="button" data-example="midnight">Midnight</button>
+              <button type="button" data-example="fare">Ticket price</button>
+              <button type="button" data-example="parking">Parking?</button>
+              <button type="button" data-example="french" lang="fr">En français</button>
+              <button type="button" data-example="wrong">Two stops</button>
+            </div>
+          </fieldset>
+        </form>
+        <p id="privacy">On-device text model · No account, key or prompt upload. Changing the date, time or station reruns the question.</p>
+        <p id="coverage">60 stations on M1 and M2. Type a station to override the selector.</p>
+      </div>
+      <div class="ticket-frame">
+        <div class="paper-ticket" id="output" role="region" aria-label="Kiosk answer" tabindex="-1">
+          <div class="brandline"><strong><span class="stamp" aria-hidden="true">N</span> NIGHTLINE</strong><span>ILÉVIA &nbsp;/&nbsp; GTFS</span></div>
+          <div id="ticket">
+            <h2>Opening the timetable…</h2>
+            <p id="loading" role="status">Reading the model and the schedule into this tab.</p>
+            <noscript>Enable JavaScript to run the kiosk or <a href="./#lille">read the study</a>.</noscript>
+          </div>
+          <div class="tear"></div>
+          <div class="stub" id="stub"><span>HISTORICAL SCHEDULE</span><span>DEMO ONLY</span></div>
+        </div>
+        <p id="feedback" class="assist" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="decision" aria-labelledby="decision-title">
+      <div class="wrap">
+        <p class="eyebrow">On this device &nbsp; / &nbsp; Calculation</p>
+        <h2 id="decision-title">How the kiosk answered</h2>
+        <div class="steps" id="steps"></div>
+        <div class="pair-link"><span>What happens when a language model picks the tool?</span><a href="tickets.html">Change one word in a Sentry trace →</a></div>
+      </div>
+    </section>
+    <section id="method" class="wrap notes" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">What runs here</p>
+        <h2 id="method-title">One question. <br>Two tools.</h2>
+      </div>
+      <div class="copy">
+        <p>A small text classifier learns from 184 examples. It can propose a departure, a single ticket or a request for clarification. The browser checks names against the metro list and declines unfamiliar qualifiers. A proposal can be wrong. You can correct a stop or choose a service manually.</p>
+        <p>The schedule shows the earliest regular boarding in each direction within six hours, including short turns. Look at the train’s actual destination. Times are local to Lille. The price comes from the feed’s <span lang="fr">TRAJET UNITAIRE</span> record. This demo has no delays, trip planning, transfers, add-ons or ticket sales.</p>
+        <p>Visitors run the <a href="https://github.com/xieluyao60-coder/nightline/blob/main/scope_gate.py">portable classifier</a> and a local timetable. The nine MLX models and their <a href="tickets.html">recorded Sentry traces</a> are a separate test on fictional stations. Nothing you type is sent to Sentry.</p>
+        <p>Data adapted from <a href="https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr">Métropole Européenne de Lille, réseau Ilévia</a>, 14 December 2026, under <a href="https://ia.numerique.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. <a href="https://github.com/xieluyao60-coder/nightline/blob/main/metro_check.py">Verify the week against the archive</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex</span></div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

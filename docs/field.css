@@ -55,3 +55,4 @@
  footer {gap:10px}
 }
 @media(max-width:380px){header nav {gap:9px;font-size:12px}.nextstop a {font-size:15px}}
+@media(max-width:640px){header nav .prior-link {display:none}}

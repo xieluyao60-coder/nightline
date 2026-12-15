@@ -1,0 +1,110 @@
+/* A night desk and one printed receipt, with a separate explanation below. */
+.metro [hidden] {display:none!important}
+.desk,.notes {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(36px,6vw,96px);align-items:center;padding-block:60px 74px}
+.metro h1 {white-space:normal;font-size:clamp(48px,5.5vw,78px)}
+.lead {max-width:36em;margin:17px 0 25px;color:#cee0e2;font-size:18px}
+fieldset {padding:0;margin:0;border:none;min-width:0}
+fieldset:disabled {opacity:.56}
+.pickers {display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.45fr);gap:12px 15px;margin-bottom:14px}
+.place {grid-column:1/-1}
+.metro label {font-size:14px;color:#c5dedf;font-weight:590;display:block;min-width:0}
+.metro select,.metro input,.inputbar {display:block;background:#143340;color:var(--paper);border:1px solid #577883;border-radius:9px;width:100%;min-width:0;margin-top:5px}
+.metro select,.metro input {color-scheme:dark;padding:10px 12px;min-height:47px;font-size:16px;font-weight:510}
+.inputbar {display:flex;align-items:stretch;gap:7px;background:#fffefa;border-color:#fffefa;padding:6px}
+.inputbar:focus-within {outline:3px solid #e99862;outline-offset:3px}
+textarea {font-family:inherit;font-size:18px;font-weight:500;line-height:1.38;resize:vertical;min-height:61px;width:100%;padding:6px 9px;border:none;background:transparent;color:var(--ink)}
+textarea:focus {outline:0}
+#ask {padding:0 18px;border:none;border-radius:6px;background:var(--gold);color:var(--ink);font:inherit;font-weight:690;white-space:nowrap}
+#ask:hover {background:#ffc36b}
+.presets {margin:15px 0 19px;display:flex;gap:7px;flex-wrap:wrap}
+.presets button,.manual button {font-size:13px;font-weight:630;padding:8px 11px;min-height:40px;line-height:1.2;border-color:#50727b}
+.presets button:hover,.presets button[aria-pressed=true] {background:#204652;color:var(--mint);border-color:#78baad}
+#privacy,#coverage {font-size:13px;color:#afcbd1;margin:5px 0}
+.ticket-frame {position:relative;isolation:isolate;min-width:0}
+.ticket-frame::before {content:"";display:block;background:#041318;box-shadow:0 1px 0 #52717d,0 -5px 0 #183945;border-radius:8px;height:13px;width:100%;position:absolute;top:-5px;z-index:-1}
+.paper-ticket {border-radius:1px 1px 10px 10px;background:var(--paper);color:var(--ink);margin:0 14px;padding:26px 30px 22px;box-shadow:0 24px 35px #0005;overflow-wrap:anywhere}
+.brandline,.stub,.direction,.compare-time,.ticket-row,.manual,.pair-link {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brandline,.stub,.ticket-kicker,.stamp,.route-code {font:600 12px/1.3 var(--mono);letter-spacing:.05em}
+.brandline strong {display:flex;align-items:center;gap:8px;font-size:16px}
+.stamp {color:var(--paper);background:var(--ink);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:16px}
+#ticket {border-top:1px solid #b9c6c2;margin-top:19px;padding-block:21px 7px}
+#ticket h2 {font-size:clamp(23px,2.3vw,32px);letter-spacing:-.035em}
+#ticket p {font-size:15px;color:var(--body);margin-block:10px}
+#ticket .ticket-kicker {font-size:12px;text-transform:uppercase;color:var(--green);margin:0 0 9px}
+#ticket .bigtime {display:block;font:690 clamp(46px,5.7vw,82px)/1.16 var(--mono);letter-spacing:-.07em;margin:15px 0 7px}
+.direction {justify-content:start;font-size:15px;font-weight:630;gap:8px}
+.route-code {display:inline-block;padding:5px 7px;background:#fdc41f;border-radius:5px;color:#0a202b;font-weight:800}
+.route-code.m2 {background:#c21d27;color:white}
+.ticket-row {border-top:1px solid #c9d3cd;margin-top:12px;padding-top:11px;text-decoration:none;width:100%;text-align:left}
+button.ticket-row {border-radius:0;border-width:1px 0 0;padding:13px 0}
+button.ticket-row:hover {color:var(--green);text-decoration:underline}
+.ticket-row strong {font:650 22px/1.2 var(--mono);white-space:nowrap;letter-spacing:-.045em}
+#ticket .difference {margin-top:18px;padding:16px;background:#e3eee4;border:1px solid #c7dece;border-radius:9px}
+.difference strong {color:var(--green);font-size:18px;letter-spacing:-.02em}
+#ticket .difference p {margin:5px 0 0;font-size:14px;line-height:1.48}
+.diff-label {display:block;font:580 12px/1.4 var(--mono);color:var(--body)}
+.compare-time {margin-top:12px}
+.compare-time b {font:660 24px/1.2 var(--mono);letter-spacing:-.04em}
+.compare-time .old-time {color:var(--red)}
+#ticket .change,.manual button {color:var(--green);font-weight:650;font-size:14px}
+#ticket .change {padding:10px 0;border:0;text-decoration:underline}
+.manual {margin-top:9px;flex-wrap:wrap;justify-content:start}
+.manual button:hover {background:#d9ebdf}
+.tear {position:relative;margin:16px -30px 17px;border-top:2px dashed #bcc9c1}
+.tear::before,.tear::after {position:absolute;top:-11px;width:10px;height:20px;content:"";background:var(--ink)}
+.tear::before {border-radius:0 10px 10px 0;left:0}
+.tear::after {border-radius:10px 0 0 10px;right:0}
+.stub {color:#52666c;font-size:11px}
+.decision {background:#11323f;border-block:1px solid #395760;padding-block:52px}
+.metro h2 {font-size:clamp(32px,3.7vw,50px)}
+.steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:29px 0}
+.steps article {border-top:2px solid #4c7078;position:relative;padding:20px 4px 3px 0}
+.steps article::before {content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--gold);border-radius:50%;outline:4px solid #11323f}
+.steps h3 {font-size:20px;letter-spacing:-.025em;line-height:1.24}
+.steps p,.pair-link {font-size:15px;color:#c7dadd;padding-top:8px}
+.steps b {color:var(--mint);font:580 13px/1.4 var(--mono)}
+.pair-link {padding-top:16px;border-top:1px solid #395760;flex-wrap:wrap}
+.pair-link a {color:var(--gold)}
+.notes {grid-template-columns:.8fr 1.25fr;align-items:start}
+.copy {color:#c8dcdf;font-size:16px}
+.copy p+p {margin-top:17px}
+.copy a {color:var(--mint)}
+.metro footer {border-top:1px solid #395760}
+@media(max-width:1020px){
+  .desk {gap:30px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .paper-ticket {margin-inline:10px;padding:20px}
+  .tear {margin-inline:-20px}
+  .brandline,.stub {letter-spacing:0}
+  .lead {font-size:16px}
+}
+@media(max-width:810px){
+  .desk,.notes {grid-template-columns:minmax(0,1fr);gap:40px;padding-block:38px}
+  .desk,.decision .wrap,.notes {max-width:580px}
+  .steps {grid-template-columns:1fr;gap:16px}
+  .steps article {padding-top:14px}
+  .decision {padding-block:36px}
+  .notes {gap:16px}
+  .notes br {display:none}
+  .left {min-width:0}
+}
+@media(max-width:490px){
+  .metro h1 {font-size:46px}
+  .desk .eyebrow {font-size:10px;letter-spacing:.045em}
+  .inputbar textarea {font-size:16px;padding:6px}
+  #ask {padding:0 12px}
+  .presets {gap:6px}
+  .presets button {padding:8px 10px;font-size:12px}
+  .paper-ticket {margin-inline:8px;padding:17px 16px}
+  .tear {margin-inline:-16px}
+  .brandline {font-size:10px}
+  .brandline strong {font-size:14px}
+  .ticket-row strong {font-size:18px}
+  .direction {font-size:14px}
+  .compare-time b {font-size:21px}
+  .stub {font-size:10px}
+  #ticket .difference {padding:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .printed #ticket {animation:print .32s ease-out}
+  @keyframes print {from {opacity:.55;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)}}
+}

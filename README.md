@@ -4,13 +4,31 @@
 
 At **00:04** a fictional station kiosk recommends the **05:31**. The next train actually departs at **00:17**. A successful tool call can still be 314 minutes wrong.
 
+**[Ask the Lille kiosk](https://xieluyao60-coder.github.io/nightline/metro.html)** · **[Change one word on a ticket](https://xieluyao60-coder.github.io/nightline/tickets.html)** · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
+
 **[Turn the station clock](https://xieluyao60-coder.github.io/nightline/#clock)** · [Watch the 38-second run](https://xieluyao60-coder.github.io/nightline/#film) · [Inspect the New Year failure](https://xieluyao60-coder.github.io/nightline/?case=new-year&mode=merged#traces) · [See four Sentry captures](https://xieluyao60-coder.github.io/nightline/#evidence)
 
-**[Find the missing 14](https://xieluyao60-coder.github.io/nightline/lab.html)** · [Replay the Quay trace](https://xieluyao60-coder.github.io/nightline/lab.html?case=unknown-N01#inspect) · [Check the Lille metro schedule](https://xieluyao60-coder.github.io/nightline/#lille) · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
+**[Find the missing 14](https://xieluyao60-coder.github.io/nightline/lab.html)** · [Replay the Quay trace](https://xieluyao60-coder.github.io/nightline/lab.html?case=unknown-N01#inspect) · [Check the Lille metro schedule](https://xieluyao60-coder.github.io/nightline/#lille)
 
-No account is needed. The model calls are recordings. The clock and the review counter run the fictional timetable in your browser. The silent film renders the actual timed CLI output at one-eighth speed with callouts. [Plain text transcript](docs/run.txt).
+No account is needed. The Lille kiosk runs a small trained classifier and a real schedule snapshot in your browser. The trace viewers replay recorded language model decisions. The station clock and review counter use a fictional timetable. The silent film renders the actual timed CLI output at one-eighth speed with callouts. [Plain text transcript](docs/run.txt).
 
 **Fastest audit** · From a checkout, run `python3 verify.py --trace b37a951f` with Python 3.10 or newer. This checks 648 recorded requests and prints the three decisions for one question. No downloads, SDK, Apple hardware or Sentry login required.
+
+## A ticket for what?
+
+“What would a **train** ticket cost me at Mill?” and “What would a **parking** ticket cost me at Mill?” both got a perfectly valid fare of 240 cents. The kiosk had one price tool and no way to decline a request after it reached the model.
+
+I changed the check that decides which questions reach the model. In [864 new Sentry traces](PAIRS.md), Qwen3 0.6B went from passing 1 of 24 matched pairs to 17. The best of nine checkpoints, Granite 4.0 H 1B, passed 18. A small browser classifier on its own passed 17. All nine language model paths still dispatched the same five unsupported requests.
+
+[![Chart of the nine models on 24 question pairs. Five unsupported requests were admitted by all nine.](docs/pairs.png)](https://xieluyao60-coder.github.io/nightline/tickets.html#scores)
+
+```sh
+python3 audit_pairs.py --trace 9b0fd734
+```
+
+This local check needs Python 3.10+ and no dependencies. It reruns every tool result and prints four traces for the two tickets. [Inspect a recovered departure](https://xieluyao60-coder.github.io/nightline/tickets.html?trace=2d92244f#inspect) or [see where the new check lost a correct answer](https://xieluyao60-coder.github.io/nightline/tickets.html?trace=90a6f076#inspect).
+
+To type your own question, [try the Lille metro](https://xieluyao60-coder.github.io/nightline/metro.html). Use English or French and choose one of 60 boarding stations. [Verify all 1,209,600 station-minute lookups or run the optional MLX agent](METRO.md). All visitor inputs stay local.
 
 ## Follow the first bad value
 
@@ -161,7 +179,7 @@ Visit [localhost](http://127.0.0.1:8000/). No build step. If Node.js is present,
 
 ## Check the Lille schedule
 
-Source · Métropole Européenne de Lille, réseau Ilévia, [GTFS published on 14 December 2026](https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr), [Open Licence 2.0](https://ia.numerique.gouv.fr/licence-ouverte-open-licence/). The pinned archive stays local. Only [minute aggregates and one schedule example](docs/lille.json) are included here. No model calls or Sentry events.
+Source · Métropole Européenne de Lille, réseau Ilévia, [GTFS published on 14 December 2026](https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr), [Open Licence 2.0](https://ia.numerique.gouv.fr/licence-ouverte-open-licence/). The pinned archive stays local. The original benchmark uses [minute aggregates and a schedule example](docs/lille.json). The [interactive Lille kiosk](METRO.md) also ships an attributed [metro subset](docs/metro.json) with direction, stop name, next departures and the standard single fare. The benchmark compares lookups without model calls. No real stop or visitor question is sent to Sentry.
 
 ```sh
 mkdir -p out
@@ -184,4 +202,4 @@ These counts describe Nightline's intentionally narrow calendar version. At 00:0
 
 ## Credits
 
-A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex designed, implemented, tested, illustrated and documented Nightline and ran the experiments. Qwen produced the recorded model decisions on local hardware. All agent questions, stops, train names, schedules and fares are fictional. The separate lookup benchmark uses the attributed public schedule above.
+A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex designed, implemented, tested, illustrated and documented Nightline and ran the experiments. Nine local MLX checkpoints produced the [paired results](PAIRS.md). All customer inputs, station data and prices in the Sentry project are fictional. The Lille demo and offline language model integration use the attributed public schedule above.

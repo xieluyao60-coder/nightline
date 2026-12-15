@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a202b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Change a train ticket to a parking ticket. Follow the same question through nine local models, two gates and 864 Sentry traces.">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/pairs.png">
+  <title>Nightline — A ticket for what?</title>
+  <link rel="icon" href="lantern.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tickets.css">
+  <script src="dispatch.js" defer></script>
+  <script src="tickets.js" defer></script>
+</head>
+<body id="top" class="tickets">
+  <a class="skip" href="#inspect">Skip to trace comparison</a>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="lantern.svg" alt="" width="42" height="42">Nightline</a>
+    <nav aria-label="Ticket study"><a href="./#clock">Clock</a><a href="#scores">Results</a><a href="metro.html">Try Lille →</a></nav>
+  </header>
+  <main>
+    <div class="wrap opening">
+      <div>
+        <p class="eyebrow">03 &nbsp; / &nbsp; 864 Sentry traces &nbsp; · &nbsp; 9 models</p>
+        <h1>A ticket for <em>what?</em></h1>
+        <p>One passenger wants to ride a train. Another wants to park a car. The original agent quotes both of them the same rail fare.</p>
+      </div>
+      <div class="flip" id="flip">
+        <div class="ticket-line"><b>Mill &nbsp; · &nbsp; 23:54</b><span>Change one word</span></div>
+        <p>What would a
+          <span class="word-switch" role="group" aria-label="Change the ticket type">
+            <button type="button" data-side="a" aria-pressed="false">train</button>
+            <button type="button" data-side="b" aria-pressed="true">parking</button>
+          </span> ticket cost me at Mill?</p>
+        <div class="ticket-line"><span>Question pair 02</span><a href="#inspect">Follow the request ↓</a></div>
+      </div>
+    </div>
+    <section class="wrap trace-desk" id="inspect" aria-labelledby="inspect-title">
+      <div class="headrow">
+        <h2 id="inspect-title">Follow the request</h2>
+        <label>Model <select id="model" disabled></select></label>
+      </div>
+      <p id="status" role="status">Reading the recorded Sentry spans…</p>
+      <noscript>Enable JavaScript for comparison or <a href="https://github.com/xieluyao60-coder/nightline/blob/main/PAIRS.md">read the findings</a>.</noscript>
+      <div id="trace-ready" hidden>
+        <div id="stories" class="chip-row" aria-label="Shortcuts to selected comparisons">
+          <button data-case="p02b">Parking ticket</button>
+          <button data-case="p09a">Recovered train</button>
+          <button data-case="p20a">Regression</button>
+          <button data-case="p15b">Both fail</button>
+          <button data-case="p23a">Model decides</button>
+        </div>
+        <div class="questions" id="questions" role="group" aria-label="Pick either half of this question pair"></div>
+        <div class="compare" id="comparison"></div>
+        <p class="explain" id="explain" aria-live="polite"></p>
+        <div class="trace-extra">
+          <details>
+            <summary>See the span IDs, durations and token counts</summary>
+            <div id="wire"></div>
+            <p>Wall time includes the local check, tracing, model and tools. The SDK records slightly shorter spans. The gate is an attribute of the agent root. This view uses recorded calls and scores from an answer key applied after execution.</p>
+          </details>
+          <a id="permalink" href="#inspect">Link to this case ↗</a>
+        </div>
+        <div class="navigation">
+          <button id="prior" type="button">← Previous pair</button><span id="pager"></span><button id="next" type="button">Next pair →</button>
+        </div>
+      </div>
+    </section>
+    <div class="paper">
+      <section class="wrap" id="scores" aria-labelledby="scores-title">
+        <p class="eyebrow">The same 24 pairs on each model</p>
+        <h2 id="scores-title">Could changing the model fix it?</h2>
+        <p class="intro">A pair passes only if the kiosk answers one passenger correctly and stops before an unwarranted lookup for the other. Click a model, then a pair, to inspect the evidence.</p>
+        <div class="score-layout">
+          <div class="matrix">
+            <table aria-label="Completed pairs before and after changing the check">
+              <thead><tr><th>Local model</th><th>Before</th><th>After</th><th>Median¹</th></tr></thead>
+              <tbody id="scoreboard"></tbody>
+            </table>
+            <p class="footnote">¹ After, across 48 questions including skipped calls. One warm run per model on an M4 Pro. Checkpoint size, quantization and template differ.</p>
+          </div>
+          <div class="seat-panel">
+            <p class="eyebrow" id="selected-name">Select a model</p>
+            <div class="seg" role="group" aria-label="Display policy">
+              <button data-policy="bound" aria-pressed="false">Before</button>
+              <button data-policy="scope" aria-pressed="true">After</button>
+            </div>
+            <div id="map" class="pair-grid" aria-label="Inspect one of 24 pairs"></div>
+            <div class="legend"><span>✓ Both right</span><span>× Bad call</span><span>– Missed answer</span></div>
+            <p id="tally" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="question-note">
+          <b>The browser classifier alone passed 17 of 24.</b>
+          <p>Only Granite exceeded it, by one pair. Each language model still made the same five out-of-scope calls after the change. Once the check lets a request through, the menu offers just two tools. Neither can decline it.</p>
+          <a href="metro.html">Try the small classifier on a real schedule →</a>
+        </div>
+      </section>
+      <section class="wrap account" aria-labelledby="account-title">
+        <div>
+          <p class="eyebrow">432 comparisons across two policies</p>
+          <h2 id="account-title">Follow the missing spans.</h2>
+          <p class="intro">I changed one check before model inference. A request blocked there has a root span and no children. The recorded paths show both the benefits and the bill.</p>
+          <a class="source" href="https://github.com/xieluyao60-coder/nightline/blob/main/PAIRS.md">Reproduce the Sentry investigation ↗</a>
+        </div>
+        <div class="ledger">
+          <article><strong>216</strong><p>Both checks let the request through. The model’s exact reply agreed in every comparison.</p></article>
+          <article><strong>135</strong><p>The new check stopped a call. It prevented <b>126</b> out-of-scope lookups, lost <b>7</b> correct answers and stopped <b>2</b> wrong ones.</p></article>
+          <article><strong>36</strong><p>The new check opened a path. The model answered <b>27</b> correctly and called the wrong tool <b>9</b> times.</p></article>
+          <article><strong>45</strong><p>Both versions declined. All 45 requests needed clarification or a service outside this kiosk.</p></article>
+        </div>
+      </section>
+    </div>
+    <section class="wrap provenance">
+      <p>Bound checked for a known station and a keyword. Scope uses name checks, explicit exclusions and a classifier trained on earlier examples. Within each model, the two policies kept the same prompt and the same two choices for a given station. All stations and passenger requests in this experiment are fictional.</p>
+      <p><a href="./#evidence">Original Sentry captures</a> · <a href="pairs.json">864 receipts</a> · <a href="pairs.png">Full results chart</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/PAIR_PLAN.md">Test design</a> · <a href="lab.html">Earlier routing lab</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex</span></div><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

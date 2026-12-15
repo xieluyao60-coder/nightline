@@ -1,0 +1,75 @@
+{
+  "initial": {
+    "model": "Qwen3-0.6B-4bit",
+    "stations": 60,
+    "questions": 3,
+    "runs": 180,
+    "outcomes": {
+      "directions": 120,
+      "NEXT_correct": 60,
+      "FARE_miss": 60,
+      "ASK_correct": 60
+    },
+    "local_spans": {
+      "chat": 120,
+      "execute_tool": 60,
+      "invoke_agent": 180
+    },
+    "tokens": 14640,
+    "median_ms": 35.224,
+    "by_action_ms": {
+      "ASK": 17.062,
+      "NEXT": 35.62
+    }
+  },
+  "selected": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct-4bit",
+      "stations": 60,
+      "questions": 3,
+      "runs": 180,
+      "outcomes": {
+        "directions": 120,
+        "NEXT_correct": 60,
+        "FARE_correct": 60,
+        "ASK_correct": 60
+      },
+      "local_spans": {
+        "chat": 120,
+        "execute_tool": 120,
+        "invoke_agent": 180
+      },
+      "tokens": 14220,
+      "median_ms": 29.63,
+      "by_action_ms": {
+        "ASK": 0.133,
+        "FARE": 31.557,
+        "NEXT": 29.63
+      }
+    },
+    {
+      "model": "Qwen2.5-0.5B-Instruct-4bit",
+      "stations": 60,
+      "questions": 3,
+      "runs": 180,
+      "outcomes": {
+        "directions": 120,
+        "NEXT_correct": 60,
+        "FARE_correct": 60,
+        "ASK_correct": 60
+      },
+      "local_spans": {
+        "chat": 120,
+        "execute_tool": 120,
+        "invoke_agent": 180
+      },
+      "tokens": 14220,
+      "median_ms": 29.636,
+      "by_action_ms": {
+        "ASK": 0.131,
+        "FARE": 31.429,
+        "NEXT": 29.636
+      }
+    }
+  ]
+}
