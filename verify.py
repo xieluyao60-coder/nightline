@@ -133,10 +133,31 @@ def inspect(rows, prefix):
         print("  ", " · ".join(f"{op} {sid}" for op, sid in r["spans"].items()))
 
 
+def unanswered_pilot(rows):
+    """Reconstruct the no-tool query from span presence, before inspecting the grades."""
+    selected = [(q["key"], q["turns"]["free"]) for q in rows if q["split"] == "pilot"
+                and "execute_tool" not in q["turns"]["free"]["spans"]]
+    return sorted(selected, key=lambda item: item[1]["trace"])
+
+
+def show_misses(rows):
+    grouped = Counter((bool(r["spans"].get("execute_tool")), r["outcome"])
+                      for q in rows for r in q["turns"].values())
+    for (called, outcome), count in sorted(grouped.items()):
+        print("called" if called else "no call", outcome, count, sep="  ")
+    missed = unanswered_pilot(rows)
+    for key, row in missed:
+        print(row["trace"], key, repr(row["reply"]), row["input"] + row["output"], "tokens")
+    print("Free pilot", len(missed), "unanswered,",
+          sum(r["input"] + r["output"] for _, r in missed), "tokens")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, default=RECORDING, help="A local routing study JSON")
-    parser.add_argument("--trace", help="Show one request and its sibling policies by trace prefix")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--trace", help="Show one request and its sibling policies by trace prefix")
+    view.add_argument("--misses", action="store_true", help="Print the 14 unanswered pilot receipts")
     args = parser.parse_args()
     if args.file.resolve() == RECORDING.resolve():
         for filename, expected in HASHES.items():
@@ -146,6 +167,8 @@ def main():
     print("Checked batch", data["batch"], dict(audit(data)))
     if args.trace:
         inspect(data["records"], args.trace)
+    elif args.misses:
+        show_misses(data["records"])
     else:
         report(data["records"])
 

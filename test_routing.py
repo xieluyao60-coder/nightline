@@ -17,7 +17,7 @@ from routing import request
 from routing_study import receipt
 from study_cases import trials
 from tracing import configure, validate
-from verify import audit, DOCS, HASHES, RECORDING
+from verify import audit, DOCS, HASHES, RECORDING, unanswered_pilot
 
 QUESTIONS = {t.case.key: t for t in trials()}
 
@@ -136,6 +136,19 @@ class PublishedTest(unittest.TestCase):
             data["records"][0]["turns"]["free"][field] = invalid
             with self.assertRaises(ValueError):
                 audit(data)
+
+    def test_sentry_grouping_and_unanswered_token_total(self):
+        records = self.data["records"]
+        grouped = Counter(("execute_tool" in r["spans"], r["outcome"])
+                          for q in records for r in q["turns"].values())
+        self.assertEqual(grouped, {(True, "correct"): 368, (True, "wrong"): 12,
+                                   (True, "false_call"): 89, (False, "withheld"): 127,
+                                   (False, "unanswered"): 52})
+        rows = [r for _, r in unanswered_pilot(records)]
+        self.assertEqual(len(rows), 14)
+        self.assertEqual(sum(r["input"] for r in rows), 1303)
+        self.assertEqual(sum(r["output"] for r in rows), 46)
+        self.assertTrue(all(set(r["spans"]) == {"invoke_agent", "chat"} for r in rows))
 
     def test_exploratory_run_matches_frozen_menu(self):
         examples = json.loads((DOCS / "examples.json").read_text())

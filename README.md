@@ -37,7 +37,7 @@ These fictional fixtures target date boundaries, empty windows and a fare contro
 
 ## The missing 14
 
-Try the [two views of the pilot](https://xieluyao60-coder.github.io/nightline/lab.html). Looking only at the free router's tool calls gives **58/58** correct. Starting from agent roots gives **58/72**. The remaining 14 requests stopped after the model spoke. The other 14 roots are the evidence.
+Try the [two views of the pilot](https://xieluyao60-coder.github.io/nightline/lab.html). Looking only at the free router's tool calls gives **58/58** correct. Starting from agent roots gives **58/72**. The remaining 14 requests stopped after the model spoke. Their 1,303 input and 46 output tokens accounted for **19.4%** of the pilot's token budget.
 
 For [trace e14d8c62](https://xieluyao60-coder.github.io/nightline/lab.html?case=pilot-F01-pier#inspect), the question is “How much is a ticket at Pier?” Qwen returned `PIER`. The exact-match validator needs both a verb and a station. In twelve fare templates the model got Pier right twice and Mill right twelve times. The pilot informed the design.
 
@@ -75,6 +75,30 @@ In Sentry's **Explore → Agents**, the `routing` environment showed **648 agent
 The [public receipts](docs/receipts.json) are selected local measurements checked against the outgoing SDK spans, with trace IDs and span IDs. They omit credentials, transport headers, personal data and raw envelopes. They are separate from the [four Sentry screenshots of the original experiment](https://xieluyao60-coder.github.io/nightline/#evidence). The [verification script](verify.py) checks file hashes, the frozen question bank, trace and span uniqueness, allowed operations, dispatched inputs and recomputed outcomes. It cannot attest to server-side delivery. IDs and wall times change on reruns.
 
 For your own agent, put the root around the **request** before any guard returns. Record a call flag even on rejection. In the labeled harness, score after dispatch. Filter `gen_ai.invoke_agent` by `nightline.batch`, `nightline.variant` and `nightline.split`. Count roots where `nightline.called` is false and inspect `nightline.outcome`. The two cases worth separating are an unanswered supported question and a correctly withheld lookup. [routing.py](routing.py) shows both paths.
+
+### Reproduce the Sentry query
+
+In **Explore → Traces**, select the `routing` environment and a time range containing the run. In **Aggregates**, count spans and group by `nightline.called` and `nightline.outcome`. Use the first line below to count the agent roots. If you have more than one batch, also filter by your own printed `nightline.batch`.
+
+```text
+gen_ai.operation.type:agent gen_ai.agent.name:Nightline
+```
+
+| Tool ran | Outcome | Roots |
+|---|---|---:|
+| true | correct | 368 |
+| true | wrong | 12 |
+| true | false_call | 89 |
+| false | withheld | 127 |
+| false | unanswered | 52 |
+
+In this project, typing `nightline.called:false` matched zero rows. Using **Actions → Add to filter** on the false group produced a typed boolean filter and returned all 179 no-call roots. To isolate the 14 missed pilot questions, the full query in the address bar was
+
+```text
+gen_ai.operation.type:agent gen_ai.agent.name:Nightline tags[nightline.called,boolean]:false nightline.split:pilot nightline.variant:free
+```
+
+**Trace Samples** showed 14 distinct traces, each with two spans. Their combined Sentry root duration was 509.62 ms. The corresponding local wrappers totaled 511.29 ms and included setup and teardown. Run `python3 verify.py --misses` to reproduce the grouping and print those IDs and token counts from the SDK receipts. After the data retention window you can still check the recording locally.
 
 ### A menu cannot decline
 
