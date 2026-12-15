@@ -2,8 +2,8 @@
 from answer_policy import MODEL, prompt, resolve
 from rail_policy import SYSTEM, VIEWS, decode, request
 
-# Helsinki winter time, public windows begin at 18:00 and 18:30.
-EVENING = {"e1": "2026-12-15T16:00:00Z", "e2": "2026-12-15T16:30:00Z"}
+# Helsinki winter time, public windows begin at 19:00 and 19:30.
+EVENING = {"e1": "2026-12-15T17:00:00Z", "e2": "2026-12-15T17:30:00Z"}
 TASKS = ("original", "earlier", "later")
 
 
