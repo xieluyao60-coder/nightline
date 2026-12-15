@@ -1,0 +1,57 @@
+.lab-link {color:var(--mint)}
+#clock {margin-bottom:22px}
+.nextstop {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:64px}
+.nextstop a {border:1px solid #3a5662;border-radius:13px;text-decoration:none;font-size:19px;font-weight:620;letter-spacing:-.02em;padding:19px 25px;line-height:1.35}
+.nextstop a:hover {background:var(--ink2);border-color:var(--mint)}
+.nextstop span {display:block;color:var(--mint);text-transform:uppercase;letter-spacing:.055em;font:600 12px/1.4 var(--mono);margin-bottom:4px}
+.nextstop b {float:right;color:var(--gold)}
+.field {padding:32px 36px;background:var(--ink2);border-radius:var(--round);color:var(--paper)}
+.field-head,.minute-values,#minutes,.onward {display:flex;justify-content:space-between;align-items:center;gap:16px}
+.field .eyebrow {color:var(--mint);margin-bottom:7px}
+.field h3 {line-height:1.2}
+.hour-result,#field-status {font:600 16px/1.5 var(--mono);margin-top:21px;color:var(--gold)}
+.plot {display:flex;gap:3px;height:184px;align-items:stretch;margin:21px 0 5px;border-block:1px solid #a0b6bc}
+.plot div {flex:1;cursor:pointer}
+.plot i {display:block}
+.plot .selected,.plot div:hover {outline:2px solid white;outline-offset:1px}
+.plot .right,.ontime span::before {background:#48b092}
+.plot .missing,.empty span::before {background:#ff835e}
+.plot .later,.later span::before {background:var(--gold)}
+#minutes {font:13px var(--mono);color:var(--faint)}
+.minute-values {background:var(--ink);border-radius:11px;justify-content:space-around;padding:17px 12px;margin-top:18px;font-size:15px;line-height:1.4}
+.minute-values span {color:#d5e9e7}
+.minute-values div:not(:first-child) span::before {display:inline-block;content:"";width:10px;height:10px;border-radius:2px;margin-right:6px}
+.minute-values strong {font:600 25px/1.4 var(--mono);display:block;margin-top:2px}
+#field-note {margin-top:15px;font-size:16px;color:#d5e9e7}
+.onward {background:#e1eee5;padding:26px 30px;border-radius:12px;margin-top:28px;font-size:16px}
+.onward strong {font-size:20px;letter-spacing:-.025em}
+.onward a {text-decoration:none;background:var(--ink);color:var(--paper);box-shadow:none;font-size:16px;font-weight:640}
+.onward a:hover {background:var(--green)}
+@media(max-width:940px){
+ .nextstop a {font-size:16px;padding:16px 18px}
+ .nextstop {gap:12px;margin-bottom:44px}
+ .nextstop span {font-size:11px}
+ .field-head {flex-wrap:wrap}
+ .field {padding:26px}
+ .onward {flex-wrap:wrap}
+}
+@media(max-width:680px){
+ .field {padding:21px 14px}
+ .nextstop {grid-template-columns:1fr;gap:10px;margin-bottom:32px}
+ .nextstop a {padding:14px 16px}
+ #clock {margin-bottom:14px}
+ .field .eyebrow {font-size:10px;letter-spacing:.045em}
+ .field h3 {font-size:22px}
+ #field-note,.onward {font-size:15px}
+ .hour-result {font-size:14px;margin-top:15px}
+ .plot {gap:1px;height:128px}
+ .plot .selected {outline-width:2px;outline-offset:0}
+ #minutes {gap:0;font-size:11px}
+ .minute-values {display:grid;grid-template-columns:repeat(2,1fr);padding:15px 10px 12px;gap:13px;font-size:13px}
+ .minute-values strong {font-size:20px}
+ .onward {padding:18px}
+ .onward strong {font-size:18px}
+ .onward a {font-size:15px}
+ footer {gap:10px}
+}
+@media(max-width:380px){header nav {gap:9px;font-size:12px}.nextstop a {font-size:15px}}

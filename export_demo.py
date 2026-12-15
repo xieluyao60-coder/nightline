@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from timetable import CASES, MODES, CALLS, run_tool, selector_input
+from timetable import CASES, MODES, CALLS, FARES, run_tool, selector_input
 from local_model import ROUTE, SELECT, EXAMPLES
 
 HERE = Path(__file__).resolve().parent
@@ -52,7 +52,7 @@ def package(rows):
             item["events"].append(data)
         public.append(item)
     return {"cases": [vars(c) for c in CASES], "rows": public,
-            "calls": [vars(c) for c in CALLS],
+            "calls": [vars(c) for c in CALLS], "fares": FARES,
             "prompts": {"route": ROUTE, "select": SELECT, "examples": EXAMPLES}}
 
 

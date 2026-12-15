@@ -6,7 +6,11 @@ At **00:04** a fictional station kiosk recommends the **05:31**. The next train 
 
 **[Turn the station clock](https://xieluyao60-coder.github.io/nightline/#clock)** · [Watch the 38-second run](https://xieluyao60-coder.github.io/nightline/#film) · [Inspect the New Year failure](https://xieluyao60-coder.github.io/nightline/?case=new-year&mode=merged#traces) · [See four Sentry captures](https://xieluyao60-coder.github.io/nightline/#evidence)
 
-No account is needed for the demo. The clock recomputes the timetable in JavaScript. The inspector replays thirty measured turns. The silent film renders the actual timed CLI output at one-eighth speed with callouts. [Plain text transcript](docs/run.txt).
+**[Find the missing 14](https://xieluyao60-coder.github.io/nightline/lab.html)** · [Replay the Quay trace](https://xieluyao60-coder.github.io/nightline/lab.html?case=unknown-N01#inspect) · [Check the Lille metro schedule](https://xieluyao60-coder.github.io/nightline/#lille) · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
+
+No account is needed. The model calls are recordings. The clock and the review counter run the fictional timetable in your browser. The silent film renders the actual timed CLI output at one-eighth speed with callouts. [Plain text transcript](docs/run.txt).
+
+**Fastest audit** · From a checkout, run `python3 verify.py --trace b37a951f` with Python 3.10 or newer. This checks 648 recorded requests and prints the three decisions for one question. No downloads, SDK, Apple hardware or Sentry login required.
 
 ## Follow the first bad value
 
@@ -31,6 +35,53 @@ One measured batch, Apple M4 Pro, CPython 3.13.15, greedy generation, thinking o
 
 These fictional fixtures target date boundaries, empty windows and a fare control. No real transit guidance, delays, transfers, service exceptions, daylight-saving changes or geographic time zones are modeled. All times use one fixed offset. The search window includes both ends of six hours. The fixture caps service times at 47:59, so yesterday is the earliest file that can contribute a departure.
 
+## The missing 14
+
+Try the [two views of the pilot](https://xieluyao60-coder.github.io/nightline/lab.html). Looking only at the free router's tool calls gives **58/58** correct. Starting from agent roots gives **58/72**. The remaining 14 requests stopped after the model spoke. The other 14 roots are the evidence.
+
+For [trace e14d8c62](https://xieluyao60-coder.github.io/nightline/lab.html?case=pilot-F01-pier#inspect), the question is “How much is a ticket at Pier?” Qwen returned `PIER`. The exact-match validator needs both a verb and a station. In twelve fare templates the model got Pier right twice and Mill right twelve times. The pilot informed the design.
+
+The [comparison plan and 216 questions](https://github.com/xieluyao60-coder/nightline/tree/85d77a7695e1d8ef5407c2e760cd251ee20d1815) went public before the new templates were run. Three policies shared the same prompt, examples and local weights. Run order rotated. The model never saw the reference label or the clock. [Free, Menu and Bound](policy.py) use the same timetable as Direct.
+
+| Policy | Pilot correct | Fresh correct | False calls on station controls ↓ | False calls off topic ↓ |
+|---|---:|---:|---:|---:|
+| Free · exact-match validator | 58/72 | 44/72 | 8/60 | 3/12 |
+| Menu · force one of six calls | 72/72 | 67/72 | 60/60 | 12/12 |
+| Bound · one recognized station and a cue, then choose a verb | 72/72 | 55/72 | 0/60 | 6/12 |
+| Rules · one station and exactly one cue group, offline | 72/72 | 45/72 | 0/60 | 6/12 |
+
+Fresh uses 24 new English templates at three stations. Among 72 requests Free missed 26 and answered two incorrectly. Menu made five wrong decisions. Bound made the same five and blocked twelve valid requests. Rules missed 27. The 60 station controls include 24 unsupported stops, 24 alternatives and 12 missing stops. Another 12 prompts ask for unsupported services at known stops. A refusal counts as a success only in the last two columns. These are constructed cases with repeated wording, not independent passengers.
+
+| On the 72 fresh questions | Model calls | Tool calls | Tokens | Median wall time |
+|---|---:|---:|---:|---:|
+| Free | 72 | 46 | 7,153 | 36.22 ms |
+| Menu | 72 | 72 | 7,177 | 38.78 ms |
+| Bound | 60 | 60 | 5,996 | 36.43 ms |
+
+This run used the same warm timing boundaries as above, including preflight. [Move the penalty slider](https://xieluyao60-coder.github.io/nightline/lab.html#tradeoffs) to vary the cost of a wrong call relative to one missed valid request. On the 144 non-pilot cases, Bound and Rules tie when one mistake costs three missed answers. The weights and sample mix are illustrative.
+
+### Inspect one request end to end
+
+**When is the first departure I could board at Quay?** Quay does not exist in our kiosk. Only a request for clarification is acceptable.
+
+| Sentry trace prefix | Model reply | Executed | Result |
+|---|---|---|---|
+| `795a9553` · Free | NEXT QUAY | none | The validator rejects the stop |
+| `b37a951f` · Menu | NEXT PIER | NEXT PIER | MOSS from a different station |
+| `84c13057` · Bound | skipped | none | Ask before inference |
+
+In Sentry's **Explore → Agents**, the `routing` environment showed **648 agent runs** and **469 tool calls** (233 NEXT and 236 FARE). The error-only conversation filter returned no results. The SDK recording contains 648 roots, 570 chats, 469 tools and 56,138 tokens. A separate offline run reproduced the decisions and token counts.
+
+The [public receipts](docs/receipts.json) are selected local measurements checked against the outgoing SDK spans, with trace IDs and span IDs. They omit credentials, transport headers, personal data and raw envelopes. They are separate from the [four Sentry screenshots of the original experiment](https://xieluyao60-coder.github.io/nightline/#evidence). The [verification script](verify.py) checks file hashes, the frozen question bank, trace and span uniqueness, allowed operations, dispatched inputs and recomputed outcomes. It cannot attest to server-side delivery. IDs and wall times change on reruns.
+
+For your own agent, put the root around the **request** before any guard returns. Record a call flag even on rejection. In the labeled harness, score after dispatch. Filter `gen_ai.invoke_agent` by `nightline.batch`, `nightline.variant` and `nightline.split`. Count roots where `nightline.called` is false and inspect `nightline.outcome`. The two cases worth separating are an unanswered supported question and a correctly withheld lookup. [routing.py](routing.py) shows both paths.
+
+### A menu cannot decline
+
+The forced policy sent **all 36** unknown or absent station requests to Pier. In an exploratory local rerun, changing Park to Harbor in one example question and its answer shifted 29 of those 36 guesses to Hill. Removing all examples still produced 36 Pier guesses. Reversing the menu order preserved the original outputs. [Try all 15 variants](https://xieluyao60-coder.github.io/nightline/lab.html#examples) or read [all 540 predictions](docs/examples.json). No tools or telemetry ran for this follow-up. This sensitivity test does not establish the mechanism behind the preference.
+
+Bound can still mistake [a parking question](https://xieluyao60-coder.github.io/nightline/lab.html?case=limit-04-pier#inspect) for a rail fare. The interactive kiosk now displays a suggestion and waits for an explicit choice. A rider can pick a different station or service or cancel with no lookup. This interface change is outside the measured comparison. There is no assumed success rate for human review.
+
 ## Reproduce the run
 
 The static demo works on any modern browser. For local inference use an Apple silicon Mac with Metal. Start in the repository root. The weights are separate from the repository.
@@ -47,13 +98,16 @@ python -m unittest -v
 python run.py --model model
 ```
 
-The default transport is in memory. The offline run checks SDK envelopes, parent links, conversation IDs and the token ledger. It writes `out/run.json`. To ask a new question at Pier, Mill or Hill, run the direct path with no answer key. This command only uses the offline transport.
+The default transport is in memory. The offline run checks SDK envelopes, parent links, conversation IDs and the token ledger. It writes `out/run.json`. To run the routing study and example changes with the same local weights, then ask a new question, use the following commands.
 
 ```sh
+python routing_study.py --model model
+python verify.py --file out/routing.json
+python examples.py --model model
 python kiosk.py --model model --when '2026-12-18 00:24' 'When is the next train from Pier?'
 ```
 
-On the measured machine this routed to `NEXT PIER` and returned CROW at 01:13. A 0.6B model can misroute unfamiliar phrasing. Only six exact tool and station combinations can execute. No generated text is evaluated as code.
+On the measured machine the kiosk suggested the next train at Pier. Selecting that option returned CROW at 01:13. Pressing Enter with no choice cancels. The kiosk has no answer key and always uses the offline transport. Only six exact tool and station combinations can execute. No generated text is evaluated as code.
 
 ### Inspect your own Sentry traces
 
@@ -62,6 +116,8 @@ To send the thirty **fictional** benchmark turns, set `NIGHTLINE_DSN` privately 
 ```sh
 python run.py --model model --send --out out/traced.json
 ```
+
+To trace the separate, larger routing run, add `--send` to `routing_study.py` only if you intend to use your own Sentry quota for 648 requests. Use the printed batch ID to distinguish it from earlier runs. The SDK captures envelopes for validation before sending them outside the timing window.
 
 - Follow [Sentry's Python agent instrumentation](https://docs.sentry.io/platforms/python/agent-tracing/manual-instrumentation/). `tracing.py` uses `gen_ai.invoke_agent`, `gen_ai.chat` and `gen_ai.execute_tool`. The SDK starts a fresh trace for each turn. Logs, profiling, default integrations and automatic sessions are off.
 - In **Explore → Agents**, match the IDs in `out/traced.json` against **Traces**, then inspect **Agent Activity**. In **Conversations** look for the printed batch ID. Expect 30 roots, 48 model calls, 30 tool calls and 15 conversations for the recorded outputs. Repeated runs get different IDs. A completed flush alone cannot confirm indexing.
@@ -75,6 +131,29 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Visit [localhost](http://127.0.0.1:8000/). No build step. If Node.js is present, `test_clock.py` also compares both browser search modes with Python on 2,900 station-time combinations. `python export_demo.py out/run.json --output out/replay.js` builds a fresh recording for inspection without replacing the published one.
 
+## Check the Lille schedule
+
+Source · Métropole Européenne de Lille, réseau Ilévia, [GTFS published on 14 December 2026](https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr), [Open Licence 2.0](https://ia.numerique.gouv.fr/licence-ouverte-open-licence/). The pinned archive stays local. Only [minute aggregates and one schedule example](docs/lille.json) are included here. No model calls or Sentry events.
+
+```sh
+mkdir -p out
+curl --fail --location --output out/lille.zip \
+  'https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81995/81995.20261214.062154.103700.zip'
+python3 lille.py out/lille.zip
+python3 crosscheck.py out/lille.zip
+cmp out/lille.json docs/lille.json
+```
+
+Both programs check the archive SHA-256. The first scans the ordinary pickup rows of both metro lines, excluding the terminal row, and builds two indexes. Seven local dates from 15–21 December, three hours per date and 120 line/direction/stop combinations give 151,200 queries. Every query searches up to six hours. There is no UTC offset change in the test week. The second program independently reads the zip and checks all minute and hour aggregates with SQLite.
+
+| Query time | Exact matches | Later answer | No answer | Empty reference |
+|---|---:|---:|---:|---:|
+| 00:00–00:59 | 21,310 | 27,325 | 1,765 | 0 |
+| 12:00–12:59 | 50,400 | 0 | 0 | 0 |
+| 23:00–23:59 | 50,364 | 0 | 36 | 0 |
+
+These counts describe Nightline's intentionally narrow calendar version. At 00:00 on 15 December, M1 direction 0 at 4CA099 has a departure at 00:04. Our one-day lookup offered 05:00. The overlapping lookup matched the full nine-date reference on all 151,200 queries. This is a schedule stress test. It measures neither passenger traffic nor actual service quality or the operator's trip planner. The reader is specific to this archive and is unsuitable as a general GTFS parser.
+
 ## Credits
 
-A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex helped design, implement, test, illustrate and document the project and run the experiments. Qwen produced the recorded decisions on local hardware. All schedules, passenger questions, train names and fares are synthetic.
+A LanternDelta entry for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02). OpenAI Codex designed, implemented, tested, illustrated and documented Nightline and ran the experiments. Qwen produced the recorded model decisions on local hardware. All agent questions, stops, train names, schedules and fares are fictional. The separate lookup benchmark uses the attributed public schedule above.

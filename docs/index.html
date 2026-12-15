@@ -12,24 +12,26 @@
   <title>Nightline — The 24:17 train</title>
   <link rel="icon" href="lantern.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="field.css">
   <script defer src="data.js"></script>
   <script defer src="clock.js"></script>
   <script defer src="explain.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="field.js"></script>
 </head>
 <body id="top">
   <a href="#clock" class="skip">Skip to the station clock</a>
   <header class="wrap">
     <a class="brand" href="#top" aria-label="Nightline home"><img src="lantern.svg" alt="" width="42" height="42">Nightline</a>
     <nav aria-label="On this page">
-      <a href="#clock">Clock</a><a href="#traces">Traces</a><a href="#film">Film</a>
-      <a href="https://github.com/xieluyao60-coder/nightline">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#clock">Clock</a><a href="#traces">Traces</a><a href="#lille">Lille</a>
+      <a href="lab.html" class="lab-link">Routing lab <span aria-hidden="true">→</span></a>
     </nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="hero-heading">
       <div>
-        <p class="eyebrow">A railway mystery in 30 traces</p>
+        <p class="eyebrow">01 &nbsp; / &nbsp; A railway mystery in 30 traces</p>
         <h1 id="hero-heading">The <em>24:17</em> train</h1>
         <p>It’s four minutes past midnight. A station kiosk says to wait until <strong>05:31</strong>. The next train leaves in <strong>13 minutes</strong>.</p>
         <div class="actions">
@@ -80,6 +82,10 @@
       </div>
     </section>
 
+    <aside class="wrap nextstop" aria-label="Follow the investigation">
+      <a href="#lille"><span>Real timetables · 151,200 checks</span>Does this happen in Lille? <b aria-hidden="true">↓</b></a>
+      <a href="lab.html"><span>Routing lab · 648 traces</span>Find 14 unanswered questions <b aria-hidden="true">→</b></a>
+    </aside>
     <div class="paper">
       <section class="wrap explore" id="traces" aria-labelledby="trace-heading">
         <p class="eyebrow">01 / Recorded experiment</p>
@@ -146,11 +152,45 @@
         </div>
         <p class="footnote">One warm batch on Apple M4 Pro with local MLX Qwen3-0.6B-4bit. “Calls” counts model calls. Each version also ran ten tools. No metered inference API. Timings exclude model loading, warm-up and the final network flush. These ten invented cases measure specific failure modes.</p>
       </section>
+      <section class="wrap" id="lille" aria-labelledby="lille-heading">
+        <p class="eyebrow">04 &nbsp; / &nbsp; An open timetable</p>
+        <h2 id="lille-heading">What if the tracks were real?</h2>
+        <p class="intro">At midnight on 15 December, a Lille metro stop has a train in four minutes. Our one-file lookup finds a train at 05:00. Try moving the clock through both lines, seven dates and 120 combinations of line, direction and stop.</p>
+        <div class="field">
+          <div class="field-head">
+            <div><p class="eyebrow">Calendar-only lookup · Lille</p><h3 id="field-title">How often is the next train missed?</h3></div>
+            <div class="quick" aria-label="Test hour">
+              <button data-hour="0" aria-pressed="true">00<span>Midnight</span></button>
+              <button data-hour="12" aria-pressed="false">12<span>Noon</span></button>
+              <button data-hour="23" aria-pressed="false">23<span>Late</span></button>
+            </div>
+          </div>
+          <p id="field-status" role="status">Reading the published schedule check…</p>
+          <div id="field-results" hidden>
+            <p class="hour-result" id="hour-result"></p>
+            <div class="plot" id="plot" aria-hidden="true"></div>
+            <label class="assist" for="minute-slider">Choose a minute in the selected hour</label>
+            <input id="minute-slider" type="range" min="0" max="59" step="1" value="0">
+            <div id="minutes" aria-hidden="true"></div>
+            <div class="minute-values" aria-live="polite" aria-atomic="true">
+              <div><span>Local time</span><strong id="chosen-time"></strong></div>
+              <div class="ontime"><span>Same time</span><strong id="same-time"></strong></div>
+              <div class="later"><span>Later train</span><strong id="too-late"></strong></div>
+              <div class="empty"><span>No result</span><strong id="no-result"></strong></div>
+            </div>
+            <p id="field-note"></p>
+          </div>
+        </div>
+        <p class="takeaway">The overlapping-date search matched the next departure on all 151,200 checks. A second implementation in SQLite independently verified the totals for each minute. These results describe our code on scheduled departures. They say nothing about actual delays or the operator’s journey planner.</p>
+        <p class="footnote">Source · Métropole Européenne de Lille, réseau Ilévia, <a href="https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr">GTFS published 14 December 2026</a>, <a href="https://ia.numerique.gouv.fr/licence-ouverte-open-licence/">Open Licence 2.0</a>. Seven days from 15 to 21 December. Each minute covers 840 lookups with a six-hour horizon, regular pickup and no terminal rows. Example above is M1, direction 0, stop 4CA099. This check has no model calls. <a href="lille.json" download>Minute counts</a> · <a href="https://github.com/xieluyao60-coder/nightline#check-the-lille-schedule">Reproduce both implementations</a>.</p>
+        <div class="onward"><p><strong>The clock now works. Does the agent?</strong><br>Follow one question that never reached the tool.</p><a class="cta" href="lab.html">Open the routing lab <span aria-hidden="true">→</span></a></div>
+      </section>
     </div>
   </main>
   <footer class="wrap">
     <div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex for the <a href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing Challenge</a>.</span></div>
-    <a href="#top">Back to top ↑</a>
+    <a href="https://github.com/xieluyao60-coder/nightline">GitHub ↗</a>
+    <a href="#top">Top ↑</a>
   </footer>
 </body>
 </html>

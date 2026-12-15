@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a202b">
+  <meta name="description" content="Every tool call was right. Fourteen questions still went unanswered. Explore 648 real agent runs and decide what a station kiosk should do.">
+  <meta property="og:title" content="Nightline — The missing 14">
+  <meta property="og:image" content="https://xieluyao60-coder.github.io/nightline/cover.png">
+  <title>Nightline — The missing 14</title>
+  <link rel="icon" href="lantern.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="data.js"></script>
+  <script defer src="clock.js"></script>
+  <script defer src="metrics.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body id="top" class="lab">
+  <a href="#inspect" class="skip">Skip to the trace inspector</a>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Nightline home"><img src="lantern.svg" alt="" width="42" height="42">Nightline</a>
+    <nav aria-label="Trace lab">
+      <a href="./#clock">Clock</a><a href="#inspect">Cases</a><a href="#tradeoffs">Scores</a><a href="#examples">Prompts</a>
+    </nav>
+  </header>
+  <main>
+    <noscript><p class="wrap">Enable JavaScript for the interactive replay. The <a href="https://github.com/xieluyao60-coder/nightline#the-missing-14">text results and source</a> work without it.</p></noscript>
+    <p id="load-status" class="wrap" role="status">Reading the local Qwen recording…</p>
+    <section class="wrap opening" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">02 &nbsp; / &nbsp; Routing lab &nbsp; · &nbsp; 648 recorded runs</p>
+        <h1 id="headline">The missing <em>14.</em></h1>
+        <p>Our train agent got every lookup right in a pilot. How many questions did it actually answer?</p>
+        <div class="lens" role="group" aria-label="Which requests to count">
+          <button id="tools-only" aria-pressed="true">Tool calls</button>
+          <button id="all-turns" aria-pressed="false">All requests</button>
+        </div>
+        <p class="instruction" id="lens-detail">Switch to <strong>All requests</strong> to count the turns that stopped early.</p>
+      </div>
+      <div class="coach">
+        <div class="coach-title" aria-live="polite" aria-atomic="true">
+          <div><span id="count-label">Correct lookups</span><strong id="fraction">58 / 58</strong></div>
+          <b id="rate">100%</b>
+        </div>
+        <div id="seats" aria-label="Pilot requests in order. Select a seat to see its trace."></div>
+        <p class="key"><span><i></i>Answered</span><span><i class="missing"></i><span id="unseen">Outside this view</span></span></p>
+        <div class="coach-note"><span id="seat-note">Each seat is a question.</span> <a id="seat-link" href="?case=pilot-F01-pier#inspect">Open a missed fare ↓</a></div>
+      </div>
+    </section>
+    <div class="paper">
+      <section class="wrap" id="inspect" aria-labelledby="ins-heading">
+        <p class="eyebrow">01 &nbsp; / &nbsp; Compare three routes</p>
+        <h2 id="ins-heading">Where did the request go?</h2>
+        <p class="intro">Same question, prompt and local model. Only the permitted outputs change. Open a receipt to see its Sentry IDs. All 216 questions are fictional.</p>
+        <div class="stops" role="group" aria-label="Key cases">
+          <button data-key="unknown-N01">Unknown stop</button><button data-key="pilot-F01-pier">Missed fare</button>
+          <button data-key="fresh-F02-pier">Wrong service</button><button data-key="fresh-N10-hill">Too strict</button>
+          <button data-key="limit-04-pier">Parking</button>
+        </div>
+        <div class="finder">
+          <label for="pick">Question</label><select id="pick" aria-label="Choose a recorded question"></select>
+          <form id="find"><label for="trace-input" class="assist">Trace ID or case key</label>
+            <input id="trace-input" placeholder="Trace ID or case" maxlength="40" autocomplete="off" spellcheck="false">
+            <button type="submit">Find</button>
+          </form>
+        </div>
+        <p id="find-status" role="status"></p>
+        <div class="journey">
+          <div class="query" aria-live="polite" aria-atomic="true">
+            <div class="query-meta"><span id="case-id"></span><a href="#inspect" id="permanent">Link to this case ↗</a></div>
+            <h3 id="passenger">Loading question…</h3>
+            <p id="answer-key"></p>
+          </div>
+          <div id="tickets"></div>
+          <p class="diagnosis" id="diagnosis"></p>
+        </div>
+        <aside id="review" aria-labelledby="review-heading">
+          <div>
+            <h3 id="review-heading">Your turn at the kiosk</h3>
+            <p>Bound can suggest the wrong service. Choose the actual lookup yourself or cancel. This runs the fictional tools in your browser using the clock above. Your choices stay here.</p>
+          </div>
+          <div>
+            <div class="review-controls">
+              <label for="station" class="assist">Station</label>
+              <select id="station"><option value="">Choose a stop</option><option value="PIER">Pier</option><option value="MILL">Mill</option><option value="HILL">Hill</option></select>
+              <button data-verb="NEXT">Next train</button><button data-verb="FARE">Rail fare</button><button id="cancel">Cancel</button>
+            </div>
+            <output id="manual" for="station" aria-live="polite"></output>
+          </div>
+        </aside>
+        <p class="footnote">These receipts show measured SDK fields and end-to-end request timings. The kiosk exercise above is separate from every score. <a href="receipts.json" download>Download all 648 receipts</a> · <a href="https://github.com/xieluyao60-coder/nightline/blob/main/verify.py">Check them with Python</a></p>
+      </section>
+
+      <section class="wrap" id="tradeoffs" aria-labelledby="trade-heading">
+        <p class="eyebrow">02 &nbsp; / &nbsp; Beyond the pilot</p>
+        <h2 id="trade-heading">What would you ship?</h2>
+        <p class="intro">Free accepts exact tool calls. Menu forces one of six. Bound requires one recognized station and a time or price cue before choosing between two tools. Rules uses the same cues without a model.</p>
+        <div id="comparison">
+          <div class="tablebox">
+            <table id="matrix">
+              <caption class="assist">Correct answers on supported questions and false calls on controls</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col">Pilot<br>right ↑</th><th scope="col">Fresh<br>right ↑</th><th scope="col">Stop errors<br>calls ↓</th><th scope="col">Off topic<br>calls ↓</th></tr></thead>
+              <tbody id="scoreRows"></tbody>
+            </table>
+          </div>
+          <p class="footnote">The pilot informed the design. Fresh uses 24 new English templates at three stops each. Stop controls have an unknown, missing or ambiguous station. Off-topic questions name a real kiosk stop but ask for unsupported help. Lower is better for the last two columns.</p>
+        </div>
+
+        <div class="costs">
+          <div>
+            <p class="eyebrow">A decision, not a benchmark score</p>
+            <h3>How bad is a wrong call?</h3>
+            <p>Charge one point for each missed answer and <strong id="weight-label">1 point</strong> for a wrong or unwarranted lookup. Give correct answers and justified refusals zero. Lower totals win.</p>
+            <label class="assist" for="weight">Penalty for a wrong call</label>
+            <input type="range" min="0" max="6" step="0.1" value="1" id="weight">
+            <div class="axis"><span>0 · free</span><span>3</span><span>6 · costly</span></div>
+          </div>
+          <div><div id="bars"></div><p id="winner" aria-live="polite"></p></div>
+        </div>
+        <p class="footnote">This thought experiment uses the 144 non-pilot questions once each. The mix and weights are illustrative. The rules baseline ran offline. No model tokens are charged to it.</p>
+        <details class="methods">
+          <summary>Model calls, tool calls, tokens and latency by group</summary>
+          <div class="tablebox"><table id="breakdown"><caption class="assist">Recorded request metrics including the cost of rejected replies</caption>
+            <thead><tr><th scope="col">Set · policy</th><th scope="col">Chats</th><th scope="col">Tools</th><th scope="col">Tokens</th><th scope="col">Median</th></tr></thead>
+            <tbody id="metricRows"></tbody>
+          </table></div>
+          <p class="footnote">One warmed run on Apple M4 Pro, greedy MLX Qwen3-0.6B-4bit. Wall time includes preflight, validation and SDK instrumentation. Loading, warm-up and final network delivery are excluded. Local inference had no metered API fee.</p>
+        </details>
+      </section>
+
+      <section class="wrap" id="examples" aria-labelledby="examples-heading">
+        <p class="eyebrow">03 &nbsp; / &nbsp; Exploratory · offline only</p>
+        <h2 id="examples-heading">36 questions. Always Pier.</h2>
+        <p class="intro">The forced menu sent every unknown or missing stop to Pier. Try changing the station in the fare example from Park to Harbor. The passengers’ questions stay exactly the same.</p>
+        <div class="examples-body">
+          <div>
+            <label for="example">Prompt variant</label>
+            <select id="example"></select>
+            <div class="stops" role="group" aria-label="Example presets">
+              <button data-example="Park">Park</button><button data-example="Harbor">Harbor</button><button data-example="no examples">No examples</button>
+            </div>
+            <div id="dialogue"></div>
+          </div>
+          <div class="destinations"><p id="dest-text" aria-live="polite"></p><div id="dest-grid"></div>
+            <p class="footnote">P = Pier &nbsp; · &nbsp; H = Hill &nbsp; · &nbsp; M = Mill<br>Select a letter to inspect the original question.</p></div>
+        </div>
+        <p class="footnote">Each switch replays local model outputs. The first 24 questions name unsupported stops. The last 12 omit the stop. No tools were run or traces sent for these 15 follow-up variants. Changing an example moves some guesses but cannot make any stop correct here. <a href="examples.json" download>Download 540 decisions</a>.</p>
+        <div class="endlinks"><a href="./#lille">Try the real timetable check →</a><a href="https://github.com/xieluyao60-coder/nightline/blob/85d77a7695e1d8ef5407c2e760cd251ee20d1815/PROTOCOL.md">Read the frozen protocol ↗</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <div><strong>Nightline</strong> by LanternDelta <span>Built with OpenAI Codex · <a href="./#evidence">Original Sentry screenshots</a></span></div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
