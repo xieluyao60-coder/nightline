@@ -12,6 +12,14 @@ Only static files load from the site. Your question stays in this tab. Typed req
 
 The weekday and date selector covers **15–21 December 2026**. The input feed is the [Métropole Européenne de Lille, réseau Ilévia, GTFS snapshot dated 14 December 2026](https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs?locale=fr), under [Licence Ouverte 2.0](https://ia.numerique.gouv.fr/licence-ouverte-open-licence/). The browser uses [an adapted subset](docs/metro.json) of both metro lines. Ilévia and the city have no affiliation with this experiment. Schedules can change. Do not use this snapshot for current travel.
 
+## Find a miss at your station
+
+[Try the second clock](https://xieluyao60-coder.github.io/nightline/metro.html#audit). It compares the next departure from two date searches at each of the 1,440 local minutes in a day. At 4 Cantons on 15 December the single-date search gives a later result for 17 minutes, from 00:00 through 00:16. Try moving the slider across that boundary. The destination updates too, including short turns.
+
+Choose **Find a missed train** or **Find agreement** to jump to a contrasting example. All 120 boarding points have at least one example of each during the week. In seven of the 840 combinations of boarding point and date, the two searches agreed all day. In those cases the comparison clock moves to a different day at the same point. **Back to my query** restores the original minute and direction. The ticket above never changes during this exploration.
+
+For typed questions the browser also normalizes a few English and French constructions, such as “At what time” and “d’un ticket”. This only affects the Lille kiosk. The trained weights and the fictional evaluation are fixed. The link below a decision opens a related fictional Sentry recording. All timing and comparison work on the real timetable stays local.
+
 ## Rebuild and check a week
 
 Download the pinned zip as described in [the original schedule check](README.md#check-the-lille-schedule). Python 3.10+ and Node 22 are sufficient. No package installation is required for these checks.

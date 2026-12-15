@@ -122,8 +122,20 @@
     "actuellement waiting currently today closest lets tell really only minute bonsoir svp merci " +
     "salut au aux moi pouvez indique metropole aujourd hui et ma te titre prochainement").split(" "));
 
+  // Kiosk-only spelling and courtesy forms. The frozen fictional study uses
+  // classify() unchanged. Never remove place names, services or time limits.
+  function phrasing(text) {
+    return text.replace(/^at what time\b/, "what time")
+      .replace(/^what is the (?=next (?:metro|train|departure)(?: from| at)?$)/, "")
+      .replace(/^quand est ce que\b/, "quand")
+      .replace(/^je (?:voudrais|veux|souhaite) (?:connaitre|savoir) /, "")
+      .replace(/^pouvez vous me (?:dire|donner) /, "")
+      .replace(/\bd un (?=ticket\b|billet\b)/g, "du ");
+  }
+
   function metro(model, aliases, question, selected) {
-    const {matches, text} = stationMatch(aliases, question);
+    const parsed = stationMatch(aliases, question);
+    const matches = parsed.matches, text = phrasing(parsed.text);
     if (matches.length > 1) return {label: "ASK", reason: "several_stations"};
     // Never infer a named station from a failed match. A selected station is a context
     // for station-less requests only. Respect an explicit station in the question.
@@ -132,7 +144,7 @@
     if (/\d{1,2}[:h]\d{2}|\b(?:am|pm|noon|o'clock|midi|minuit)\b/i.test(question)) {
       return {label: "ASK", reason: "set_clock", station};
     }
-    const focused = stationMatch(aliases, focus(model, question)).text;
+    const focused = phrasing(stationMatch(aliases, focus(model, question)).text);
     const answer = classify(model, focused);
     if (answer.label === "ASK") return {...answer, station};
     const namesPlace = /\b(?:from|at|near|via|towards?|depuis|vers|entre|de la gare|a la gare)\b/;
@@ -150,7 +162,29 @@
     return {...answer, station};
   }
 
-  const api = {classify, fictional, normalize, next, stations, metro, stationMatch};
+  // Compare both lookups at the same station, direction and minute. An
+  // empty window on both sides is agreement, not a recovered departure.
+  function compareMinute(data, board, day, minute) {
+    const old = next(data, board, day, minute, true);
+    const best = next(data, board, day, minute);
+    const state = old?.at === best?.at ? "agree" : old ? "later" : "missing";
+    return {board, best, old, state};
+  }
+
+  function auditDay(data, board, day) {
+    const counts = {agree: 0, later: 0, missing: 0};
+    const ranges = [];
+    for (let minute = 0; minute < 1440; minute++) {
+      const {state} = compareMinute(data, board, day, minute);
+      counts[state]++;
+      const last = ranges[ranges.length - 1];
+      if (last?.state === state) last.end++;
+      else ranges.push({start: minute, end: minute + 1, state});
+    }
+    return {day, counts, ranges};
+  }
+
+  const api = {classify, fictional, normalize, next, stations, metro, stationMatch, compareMinute, auditDay};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NightlineDesk = api;
 })(globalThis);

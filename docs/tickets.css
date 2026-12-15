@@ -55,9 +55,9 @@
 .outcome {padding:5px 9px;border-radius:5px;color:#0e5d48;background:#d8ebdf}
 .outcome.bad {background:#f4ded1;color:#893117}
 .explain {border-left:3px solid var(--gold);background:#133440;font-size:17px;line-height:1.55;padding:15px 20px;margin-top:18px;color:#e0edee}
-.trace-extra {align-items:flex-start;color:#c0dcdf;padding-top:9px;font-size:14px}
+.trace-extra {flex-wrap:wrap;align-items:flex-start;color:#c0dcdf;padding-top:9px;font-size:14px}
 .trace-extra>a {white-space:nowrap;padding-block:14px}
-.trace-extra details {flex:1;min-width:0}
+.trace-extra details {flex:1 1 350px;min-width:0}
 .trace-extra summary {display:flex;gap:9px;color:var(--mint);padding:12px 1px}
 .trace-extra summary::before {color:inherit}
 .trace-extra summary:hover {background:none;color:var(--gold)}
@@ -84,6 +84,7 @@
 .pair-grid button:focus-visible {outline:3px solid #df703d;outline-offset:2px}
 .pass {color:#0d5841;background:#cfeade}
 .fail {color:#8e3515;background:#f4d6c4}
+.wrong {color:#553476;background:#e5ddf5}
 .miss {color:#5d5115;background:#f8eabc}
 .legend {justify-content:space-between;color:var(--body);font-size:13px;font-weight:550;flex-wrap:wrap;gap:7px}
 #tally {font-size:15px;border-top:1px solid var(--rule);margin-top:18px;padding-top:14px}
@@ -98,6 +99,44 @@
 .provenance {padding-block:38px;color:#c9dcdf;font-size:15px;max-width:1160px}
 .provenance p+p {margin-top:16px;color:var(--mint)}
 .tickets footer {border-top:1px solid #365361}
+.root-grid {display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);align-items:start;gap:clamp(20px, 4vw, 64px);margin:27px 0}
+#roots .intro a,#roots .footnote a {color:var(--green)}
+#roots table {white-space:normal;margin:13px 0}
+#roots th,#roots td {font-size:15px;padding:7px 3px;vertical-align:middle}
+#roots tbody th {line-height:1.2}
+#roots td {width:21%}
+#counts code {display:block;color:#48616a;font:12px/1.2 var(--mono);margin-top:3px}
+#roots .count {width:100%;min-height:44px;border:1px solid #9dbbb0;font:650 18px/1.3 var(--mono);color:var(--green);background:#fffdf6}
+#roots .count:not(:disabled):hover,.trace-hit:hover {border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+#roots .count[aria-pressed=true] {color:white;background:var(--green)}
+#roots button:disabled {opacity:.46;cursor:default}
+#run-stats {color:var(--green);font-size:15px;font-weight:640}
+#query {display:block;background:#e0ebe4;padding:12px 15px;color:#1b453d;overflow-wrap:anywhere;border-radius:7px;font:13px/1.6 var(--mono);user-select:all;margin-top:9px}
+.matches {border:1px solid #c3d3cc;padding:20px 24px 15px;background:#fffef8;border-radius:15px}
+.matches label {font-weight:640;font-size:16px}
+#find-trace {display:block;background:white;border:1px solid #98aba8;border-radius:8px;padding:11px 12px;min-height:44px;margin-top:6px;width:100%;min-width:0;font:16px/1.2 var(--mono);cursor:text}
+.hits-nav {display:flex;gap:9px;justify-content:space-between;align-items:center;margin:12px 0 7px;font-size:14px;color:var(--body)}
+.hits-nav button {font-size:14px;font-weight:620;color:var(--green);border:1px solid #9fb7af;min-height:37px;padding:6px 12px;flex:none}
+.hits-nav button:not(:disabled):hover {background:#e4efe6}
+.trace-hit {display:block;width:100%;border:1px solid #c5d6ce;border-radius:8px;padding:10px 14px;color:var(--ink);background:#fcf9f1;margin:10px 0;text-align:left;line-height:1.4}
+.trace-hit b,.trace-hit small {display:block;font:600 12px/1.5 var(--mono);color:var(--green)}
+.trace-hit span {display:block;font-size:15px;margin-block:2px}
+.trace-hit small {color:#4a6065;font-weight:520}
+#roots button:focus-visible,#find-trace:focus-visible {outline:3px solid #0e624d;outline-offset:2px}
+@media(max-width:850px){
+  .root-grid {grid-template-columns:minmax(0,1fr)}
+  .trace-extra>a {display:inline-block;margin-right:10px}
+}
+@media(max-width:535px){
+  #roots .seg button {font-size:13px;padding:9px}
+  #roots th,#roots td {font-size:13px}
+  #roots .count {font-size:16px}
+  .matches {padding:16px 12px 12px}
+  .hits-nav {font-size:13px}
+  .hits-nav button {font-size:13px;padding:7px}
+  .trace-hit {padding:10px}
+  .path-end .outcome {overflow-wrap:anywhere;max-width:100%}
+}
 @media(max-width:990px){
   .score-layout {grid-template-columns:1fr 1fr;gap:20px}
   .matrix th,.matrix td,.score-pick {font-size:13px}

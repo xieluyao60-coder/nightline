@@ -24,7 +24,7 @@
   <main>
     <div class="wrap opening">
       <div>
-        <p class="eyebrow">03 &nbsp; / &nbsp; 864 Sentry traces &nbsp; · &nbsp; 9 models</p>
+        <p class="eyebrow">03 &nbsp; / &nbsp; <a href="#roots">864 Sentry traces</a> &nbsp; · &nbsp; 9 models</p>
         <h1>A ticket for <em>what?</em></h1>
         <p>One passenger wants to ride a train. Another wants to park a car. The original agent quotes both of them the same rail fare.</p>
       </div>
@@ -62,6 +62,7 @@
             <div id="wire"></div>
             <p>Wall time includes the local check, tracing, model and tools. The SDK records slightly shorter spans. The gate is an attribute of the agent root. This view uses recorded calls and scores from an answer key applied after execution.</p>
           </details>
+          <a href="#roots">Browse all traces ↓</a>
           <a id="permalink" href="#inspect">Link to this case ↗</a>
         </div>
         <div class="navigation">
@@ -89,7 +90,8 @@
               <button data-policy="scope" aria-pressed="true">After</button>
             </div>
             <div id="map" class="pair-grid" aria-label="Inspect one of 24 pairs"></div>
-            <div class="legend"><span>✓ Both right</span><span>× Bad call</span><span>– Missed answer</span></div>
+            <div class="legend"><span>✓ Both right</span><span>× Unwarranted call</span><span>◇ Wrong tool</span><span>– Missed answer</span></div>
+            <p class="footnote">If both sides failed, the cell opens the unwarranted call. Select the other question above the trace to see its result.</p>
             <p id="tally" aria-live="polite"></p>
           </div>
         </div>
@@ -98,6 +100,39 @@
           <p>Only Granite exceeded it, by one pair. Each language model still made the same five out-of-scope calls after the change. Once the check lets a request through, the menu offers just two tools. Neither can decline it.</p>
           <a href="metro.html">Try the small classifier on a real schedule →</a>
         </div>
+      </section>
+      <section class="wrap" id="roots" aria-labelledby="root-title" hidden>
+        <p class="eyebrow">Recorded Sentry spans &nbsp; / &nbsp; Local search</p>
+        <h2 id="root-title">Follow a count to a trace.</h2>
+        <p class="intro">Choose a number from the groups in the <a href="https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj">Sentry screenshot</a>. Try <b>No tool</b> to separate missed answers from correct stops. Open a result to see its before and after spans.</p>
+        <div class="root-grid">
+          <div>
+            <div class="seg" role="group" aria-label="Filter agent runs">
+              <button data-tool="any" aria-pressed="true">All runs</button>
+              <button data-tool="yes" aria-pressed="false">Used tool</button>
+              <button data-tool="no" aria-pressed="false">No tool</button>
+            </div>
+            <table aria-label="Root counts grouped by nightline.variant and nightline.outcome">
+              <thead><tr><th>Outcome</th><th>Bound</th><th>Scope</th></tr></thead>
+              <tbody id="counts"></tbody>
+            </table>
+            <p id="run-stats"></p>
+            <p class="footnote">Sentry → Explore → Traces · group by <code>nightline.variant</code> and <code>nightline.outcome</code>. Use your batch ID for a new run.</p>
+            <code id="query"></code>
+          </div>
+          <div class="matches">
+            <label for="find-trace">Look up any of the 864 trace IDs</label>
+            <input id="find-trace" type="search" maxlength="32" placeholder="Try 9b0fd734" autocomplete="off" spellcheck="false" autocapitalize="none">
+            <div class="hits-nav"><strong id="found" role="status"></strong><button id="clear-filter">Reset</button></div>
+            <div id="hits"></div>
+            <div class="hits-nav">
+              <button id="earlier">← Previous</button>
+              <span id="showing"></span>
+              <button id="later">Next →</button>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">The search runs in this tab. This view counts the <a href="pairs.json">saved SDK records</a> from batch <code>78caa0cd7d</code>. The Sentry project is private. <a href="https://github.com/xieluyao60-coder/nightline/blob/main/PAIRS.md">Check the grouping offline ↗</a></p>
       </section>
       <section class="wrap account" aria-labelledby="account-title">
         <div>

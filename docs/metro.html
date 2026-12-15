@@ -64,6 +64,8 @@
             <p id="loading" role="status">Reading the model and the schedule into this tab.</p>
             <noscript>Enable JavaScript to run the kiosk or <a href="./#lille">read the study</a>.</noscript>
           </div>
+          <p id="stale" hidden>Previous answer · Press Ask to refresh.</p>
+          <a class="audit-link" id="to-audit" href="#audit" hidden>Find a missed train ↓</a>
           <div class="tear"></div>
           <div class="stub" id="stub"><span>HISTORICAL SCHEDULE</span><span>DEMO ONLY</span></div>
         </div>
@@ -75,7 +77,44 @@
         <p class="eyebrow">On this device &nbsp; / &nbsp; Calculation</p>
         <h2 id="decision-title">How the kiosk answered</h2>
         <div class="steps" id="steps"></div>
-        <div class="pair-link"><span>What happens when a language model picks the tool?</span><a href="tickets.html">Change one word in a Sentry trace →</a></div>
+        <section id="audit" class="audit" aria-labelledby="audit-title" tabindex="-1" hidden>
+          <div class="audit-head">
+            <div>
+              <p class="eyebrow">Local timetable check</p>
+              <h3 id="audit-title">Where does the train disappear?</h3>
+            </div>
+            <button type="button" id="return-probe">Back to my query</button>
+          </div>
+          <p id="probe-stop"></p>
+          <div class="probe-fields">
+            <label>Boarding point<select id="probe-board"></select></label>
+            <label>Day<select id="probe-day"></select></label>
+          </div>
+          <div class="probe-times">
+            <div><span>Ask at</span><b id="probe-clock"></b></div>
+            <div><span>One file</span><b id="probe-old"></b></div>
+            <div><span>All dates</span><b id="probe-fixed"></b></div>
+          </div>
+          <label for="probe-minute" class="assist">Local minute. Use left and right arrows to change by one minute.</label>
+          <div class="scrub">
+            <svg id="bands" aria-hidden="true" viewBox="0 0 1440 1" preserveAspectRatio="none"></svg>
+            <input id="probe-minute" type="range" min="0" max="1439" step="1">
+          </div>
+          <div class="scale" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span></div>
+          <div class="band-key">
+            <span class="agree">Agree <b id="sum-agree"></b></span>
+            <span class="later">Later train <b id="sum-later"></b></span>
+            <span class="missing">No result <b id="sum-missing"></b></span>
+          </div>
+          <div class="probe-foot">
+            <p id="probe-proof" aria-live="polite"></p>
+            <button id="seek" type="button">Find a missed train</button>
+          </div>
+        </section>
+        <div class="pair-link" id="fixture" hidden>
+          <span>Related Sentry recording · fictional stations</span>
+          <a id="fixture-link" href="tickets.html">Inspect a recorded case →</a>
+        </div>
       </div>
     </section>
     <section id="method" class="wrap notes" aria-labelledby="method-title">

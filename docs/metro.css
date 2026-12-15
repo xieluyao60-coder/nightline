@@ -104,6 +104,72 @@ button.ticket-row:hover {color:var(--green);text-decoration:underline}
   .stub {font-size:10px}
   #ticket .difference {padding:12px}
 }
+/* The exploratory clock is separate from the original receipt. */
+.audit-link {display:inline-block;color:var(--green);font-size:14px;font-weight:650;padding-block:5px}
+#stale {color:#913d1d;font-size:14px;margin:8px 0}
+.audit {border:1px solid #4a6870;border-radius:15px;padding:27px 32px;margin:30px 0 34px;background:var(--ink)}
+.audit-head,.probe-foot,.scale,.band-key,.band-key span {display:flex;align-items:center;gap:12px}
+.audit-head,.probe-foot,.scale {justify-content:space-between}
+.audit-head h3 {font-size:clamp(24px, 2.2vw, 35px);letter-spacing:-.03em;line-height:1.18}
+.audit-head .eyebrow {margin-bottom:7px}
+.audit button {font-size:14px;line-height:1.2;padding:11px 14px;font-weight:650;min-height:44px;flex:none}
+#return-probe {border-color:#62818b;color:#d3e9e8}
+#return-probe:disabled {opacity:.62;cursor:default}
+#return-probe:not(:disabled):hover {border-color:var(--mint);color:var(--mint)}
+#probe-stop {font-size:15px;color:#c7dbdf;line-height:1.52;margin:13px 0 21px}
+.probe-fields {display:grid;grid-template-columns:minmax(0, 1fr) minmax(150px, .36fr);gap:16px}
+.probe-times {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}
+.probe-times>div {display:grid;gap:3px;align-content:start;padding-left:16px;border-left:1px solid #42636d}
+.probe-times>div:first-child {border:none;padding-left:0}
+.probe-times span {font-size:14px;color:#c4dbde}
+.probe-times b {font:630 clamp(26px, 3vw, 41px)/1.15 var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere}
+.agree {color:var(--mint)}
+.later {color:#ffd08a}
+.missing {color:#ff947c}
+#probe-fixed {color:var(--mint)}
+#probe-clock {color:#fffdf6}
+.scrub {position:relative;margin-top:8px}
+#bands {height:13px;border-radius:4px;position:absolute;left:12px;top:17px;width:calc(100% - 24px);pointer-events:none}
+#bands rect {fill:currentColor}
+#probe-minute {position:relative;display:block;padding:0;border:none;margin:0;width:100%;height:47px;background:transparent;appearance:none;cursor:ew-resize}
+#probe-minute::-webkit-slider-runnable-track {height:5px;background:transparent}
+#probe-minute::-moz-range-track {height:5px;background:transparent}
+#probe-minute::-moz-range-progress {background:transparent}
+#probe-minute::-webkit-slider-thumb {background:#fff;border:5px solid #12313d;box-shadow:0 0 0 2px white}
+#probe-minute::-moz-range-thumb {background:white;border:4px solid #12313d;width:17px;height:17px;border-radius:50%;box-shadow:0 0 0 2px white}
+#probe-minute:focus-visible,.audit:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.scale {padding-inline:5px;color:#bdd0d4;font:12px/1.1 var(--mono)}
+.band-key {gap:10px 25px;flex-wrap:wrap;margin:22px 0 15px;font-size:14px}
+.band-key span {gap:7px}
+.band-key span::before {display:inline-block;content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+.band-key b {font-weight:590;color:var(--paper)}
+.probe-foot {margin-top:18px;padding-top:17px;border-top:1px solid #385a63}
+#probe-proof {max-width:65ch;color:#cfdee0;font-size:16px;line-height:1.52}
+#seek {border:none;background:var(--gold);color:var(--ink)}
+#seek:hover {background:#ffbf69}
+@media(max-width:810px){
+  .audit {padding:21px 18px}
+  .audit-head,.probe-foot {align-items:start;flex-direction:column}
+  .probe-fields {grid-template-columns:minmax(0,1fr) 145px}
+  .probe-times>div {padding-left:10px}
+  .probe-times b {font-size:clamp(17px, 4.8vw, 26px)}
+  .band-key {font-size:13px;gap:7px 17px}
+  #probe-proof {font-size:15px}
+}
+@media(max-width:535px){
+  .probe-fields {grid-template-columns:minmax(0,1fr);gap:8px}
+  .probe-times {gap:6px}
+  .probe-times span {font-size:12px}
+  .probe-times b {font-size:clamp(14px, 4vw, 22px)}
+  .probe-times>div {padding-left:6px}
+  .scale {font-size:10px;gap:3px}
+  .band-key {display:grid}
+  #seek {width:100%}
+}
+@media(forced-colors:active){
+  #probe-minute {appearance:auto}
+  #bands {display:none}
+}
 @media(prefers-reduced-motion:no-preference) {
   .printed #ticket {animation:print .32s ease-out}
   @keyframes print {from {opacity:.55;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)}}

@@ -23,6 +23,12 @@ The first command prints the four traces for the ticket pair. The second shows a
 
 The parking trace in Sentry shrank from three spans to one. The old run took 37.170 ms on the local wrapper clock. The new check saw the excluded word `parking` and stopped in 0.151 ms. It spent zero inference tokens. A search restricted to tool spans would miss the fix.
 
+## Explore without a project login
+
+The [root explorer](https://xieluyao60-coder.github.io/nightline/tickets.html#roots) groups saved SDK records using the same two fields as the Sentry screenshot. Choose a count to list its trace IDs, questions, checkpoints, token use and times. Open a row to compare both paths. For example, the 45 unwarranted Scope calls correspond to just five questions repeated across nine models.
+
+**No tool** shows 261 roots with no children. Of the 45 missed answers in that group, 36 belong to Bound and nine to Scope. Search for `90a6f076` to inspect one regression. Entering a trace prefix starts a search across all 864 runs. The filters under the table show how to inspect the matching group in Sentry after re-running with your own batch ID.
+
 ## Reading the Sentry data
 
 The [experiment plan](https://github.com/xieluyao60-coder/nightline/blob/793296a/PAIR_PLAN.md) came first. I committed [the classifier and all training material](https://github.com/xieluyao60-coder/nightline/tree/248b880) before [the 24 pairs](https://github.com/xieluyao60-coder/nightline/blob/2a49c8d/pairs.py). I published [the pinned checkpoints and runner](https://github.com/xieluyao60-coder/nightline/tree/cc062aa) before inference. This is a small, author-designed test. All passengers, stations and service results sent to Sentry are fictional.

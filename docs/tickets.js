@@ -15,7 +15,7 @@
     "h2o-danube2-1.8b-chat-4bit":"Danube2 1.8B",
     "Qwen3-1.7B-4bit":"Qwen3 1.7B"
   };
-  const labels = {correct:"Right answer", withheld:"Right to stop", false_call:"Bad call",
+  const labels = {correct:"Right answer", withheld:"Right to stop", false_call:"Unwarranted call",
     wrong:"Wrong tool", unanswered:"Missed answer"};
   const gates = {one_station:"One station and a keyword", in_scope:"Passed scope check",
     outside_service:"Service excluded", several_stations:"Multiple stations",
@@ -153,11 +153,10 @@
     for (const b of els("[data-policy]")) press(b, b.dataset.policy === policy);
     const cells = index.map(i => {
       const [yes, no] = runs(i, model, policy);
-      const pass = ok(yes) && ok(no);
-      const miss = yes.outcome === "unanswered" && ok(no);
-      const tag = pass ? "pass" : miss ? "miss" : "fail";
-      const b = btn(String(i+1).padStart(2, "0") + (pass ? " ✓" : miss ? " –" : " ×"), tag, () => {
-        openCase(pair(i)[!ok(yes) ? 0 : 1].key, true);
+      const [tag, mark] = !ok(no) ? ["fail", "×"] : yes.outcome === "wrong" ?
+        ["wrong", "◇"] : ok(yes) ? ["pass", "✓"] : ["miss", "–"];
+      const b = btn(String(i+1).padStart(2, "0") + " " + mark, tag, () => {
+        openCase(pair(i)[ok(no) ? 0 : 1].key, true);
       });
       b.title = "Pair " + (i+1) + " · A " + labels[yes.outcome] + " · B " + labels[no.outcome];
       b.setAttribute("aria-label", b.title);
@@ -173,12 +172,108 @@
       sum.toLocaleString("en-US") + " tokens. " + countPairs(model,policy) + " complete pairs.";
   }
 
-  function render() {
+  function rootExplorer() {
+    const rows = data.records.flatMap(q => data.models.flatMap(m =>
+      arms.map(arm => ({q, m, arm, t:q.runs[m][arm]}))));
+    const outcomes = ["false_call", "wrong", "unanswered", "correct", "withheld"];
+    const input = $("find-trace"), size = 4;
+    let tool = "any", picked = null, page = 0, matches = [];
+
+    function showPage() {
+      const offset = page * size;
+      $("earlier").disabled = page === 0;
+      $("later").disabled = offset + size >= matches.length;
+      const group = matches.slice(offset, offset + size);
+      $("showing").textContent = group.length ? (offset + 1) + "–" + (offset + group.length) : "0";
+      $("found").textContent = matches.length + (matches.length === 1 ? " trace" : " traces") +
+        (picked ? " · " + labels[picked.outcome] : "");
+      $("hits").replaceChildren(...group.map(({q, m, arm, t}) => {
+        const hit = btn(null, "trace-hit", () => {
+          model = m;
+          policy = arm;
+          openCase(q.key, true);
+        });
+        hit.append(node("b", t.trace.slice(0,8) + " · " + names[m] + " · " + arm),
+          node("span", q.question), node("small", labels[t.outcome] + " · " +
+            (t.input + t.output) + " tokens · " + clock(t.ms) + " ms ↗"));
+        return hit;
+      }));
+      if (!group.length) $("hits").append(node("p", "No matching ID. Try the first eight hexadecimal characters of a trace from this batch."));
+    }
+
+    function refresh() {
+      page = 0;
+      const prefix = input.value.trim().toLowerCase();
+      const eligible = rows.filter(({t}) =>
+        (tool === "any" || Boolean(t.action) === (tool === "yes")) && t.trace.startsWith(prefix));
+      const filter = ({arm, t}) => !picked || arm === picked.arm && t.outcome === picked.outcome;
+      matches = eligible.filter(filter);
+      for (const b of els("[data-tool]")) press(b, tool === b.dataset.tool);
+      for (const b of els("#counts button")) {
+        const {arm, outcome} = b.dataset;
+        const n = eligible.filter(r => r.arm === arm && r.t.outcome === outcome).length;
+        b.textContent = String(n);
+        b.disabled = n === 0;
+        b.setAttribute("aria-label", arm + " · " + labels[outcome] + " · " + n + " runs");
+        press(b, !!picked && picked.arm === arm && picked.outcome === outcome);
+      }
+      const tokens = matches.reduce((n, {t}) => n + t.input + t.output, 0);
+      const used = matches.filter(({t}) => t.action).length;
+      $("run-stats").textContent = used + (used === 1 ? " call · " : " calls · ") +
+        (matches.length-used) + " without a tool · " + tokens.toLocaleString("en-US") + " tokens";
+      let query = "nightline.batch:" + data.batch;
+      if (tool !== "any") query += " tags[nightline.called,boolean]:" + String(tool === "yes");
+      if (picked) query += " nightline.variant:" + picked.arm + " nightline.outcome:" + picked.outcome;
+      // Only fields from the saved record can enter the generated search.
+      if (prefix && matches.length === 1) {
+        const {q, m, arm} = matches[0];
+        query += " nightline.case:" + q.key + " nightline.model:" + m;
+        if (!picked) query += " nightline.variant:" + arm;
+      }
+      $("query").textContent = prefix && matches.length !== 1 ?
+        "ID prefixes are searched locally. Enter a unique ID to see its Sentry filters." : query;
+      showPage();
+    }
+
+    for (const outcome of outcomes) {
+      const tr = node("tr"), th = node("th", labels[outcome]);
+      th.scope = "row";
+      th.append(node("code", outcome));
+      tr.append(th);
+      for (const arm of arms) {
+        const td = node("td");
+        const b = btn("", "count", () => {
+          picked = picked?.outcome === outcome && picked.arm === arm ? null : {outcome,arm};
+          refresh();
+        });
+        b.dataset.arm = arm;
+        b.dataset.outcome = outcome;
+        td.append(b);
+        tr.append(td);
+      }
+      $("counts").append(tr);
+    }
+    function choose(which) {
+      tool = which;
+      picked = null;
+      input.value = "";
+      refresh();
+    }
+    input.addEventListener("input", () => {picked = null; tool = "any"; refresh();});
+    for (const b of els("[data-tool]")) b.addEventListener("click", () => choose(b.dataset.tool));
+    $("clear-filter").addEventListener("click", () => choose("any"));
+    $("earlier").addEventListener("click", () => {page--; showPage();});
+    $("later").addEventListener("click", () => {page++; showPage();});
+    refresh();
+    $("roots").hidden = false;
+  }
+
+  function render(jump = false) {
     traceView();
     scoreView();
     if (location.protocol.startsWith("http")) {
       const url = new URL($("permalink").href);
-      history.replaceState(null, "", url.search + location.hash);
+      history.replaceState(null, "", url.search + (jump ? url.hash : location.hash));
     }
   }
 
@@ -186,7 +281,7 @@
     const n = data.records.findIndex(q => q.key === key);
     active = n < 0 ? 1 : Math.floor(n/2);
     side = n < 0 ? 1 : n%2;
-    render();
+    render(jump);
     if (jump) {
       $("inspect-title").tabIndex = -1;
       $("inspect-title").focus({preventScroll:true});
@@ -233,8 +328,9 @@
     for (const [name,delta] of [["prior",-1],["next",1]]) {
       $(name).addEventListener("click", () => openCase(pair((active + delta + 24)%24)[side].key,true));
     }
+    rootExplorer();
     openCase(which,false);
-    if (["#inspect","#scores"].includes(location.hash)) {
+    if (["#inspect","#scores","#roots"].includes(location.hash)) {
       requestAnimationFrame(() => $(location.hash.slice(1)).scrollIntoView({block:"start"}));
     }
   }

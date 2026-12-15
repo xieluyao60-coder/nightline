@@ -19,7 +19,7 @@
     product: "I can look up the next regular metro and the price of one standard ticket. Please check the service you need.",
     outside_service: "This request falls outside the two services on this kiosk.",
     other_intent: "I could not identify a request for a departure or a standard single ticket.",
-    several_stations: "You named multiple stops. I can show a departure board at one station, not plan a journey.",
+    several_stations: "You named multiple stops. Choose one station to see its departure board.",
     clarify: "Choose one service at a time.",
     no_station: "Choose a station before running a lookup.",
     set_clock: "Use the date and time controls to set the moment you are asking from.",
@@ -107,6 +107,123 @@
     return row.board.line + " · GTFS " + row.board.id;
   }
 
+  // A second clock explores the timetable without changing the passenger's
+  // original question, selected time or receipt. No typed text enters a URL.
+  const probeDay = $("probe-day"), probeBoard = $("probe-board"), minuteRange = $("probe-minute");
+  let original, point, audit, boardingPoints;
+  function resetProbe() {
+    probeDay.value = original.day;
+    probeBoard.value = original.board;
+    minuteRange.value = original.minute;
+    renderDay();
+  }
+
+  function setProbe(rows, boardID, day, minute) {
+    $("audit").hidden = $("to-audit").hidden = !rows.length;
+    $("stale").hidden = true;
+    if (!rows.length) return;
+    const row = rows.find(r => r.board.id === boardID) ||
+      rows.find(r => r.state !== "agree") || rows[0];
+    original = {day, minute, board: row.board.id};
+    $("probe-stop").textContent = row.board.name +
+      " · Drag the clock to test all 1,440 minutes. Your original answer stays above.";
+    boardingPoints = rows.map(r => r.board);
+    probeBoard.replaceChildren(...boardingPoints.map(p => new Option(p.id, p.id)));
+    $("to-audit").textContent = row.state === "agree" ?
+      "Find a missed departure here ↓" : "See when the two searches agree ↓";
+    resetProbe();
+  }
+
+  function renderDay() {
+    point = boardingPoints[probeBoard.selectedIndex];
+    audit = desk.auditDay(data, point, Number(probeDay.value));
+    $("bands").replaceChildren(...audit.ranges.map(({state, start, end}) => {
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      for (const [k,v] of Object.entries({x:start, width:end-start, height:1, class:state})) {
+        rect.setAttribute(k, v);
+      }
+      return rect;
+    }));
+    for (const [k,v] of Object.entries(audit.counts)) $("sum-" + k).textContent = v + " min";
+    renderMinute();
+  }
+
+  function renderMinute() {
+    const minute = Number(minuteRange.value);
+    const {best, old, state} = desk.compareMinute(data, point, audit.day, minute);
+    const display = hit => !hit ? "None" : time(hit) +
+      (hit.at >= (audit.day+1)*86400 ? " +1d" : "");
+    // A train may turn back early. Its destination can change as the clock moves.
+    boardingPoints.forEach((p, i) => {
+      const hit = p === point ? best : desk.next(data, p, audit.day, minute);
+      const caption = p.line + " · " + p.id + (hit ? " → " + hit.to : "");
+      if (probeBoard.options[i].text !== caption) probeBoard.options[i].text = caption;
+    });
+    $("probe-clock").textContent = hm(minute * 60);
+    $("probe-old").textContent = display(old);
+    $("probe-old").className = state;
+    $("probe-fixed").textContent = display(best);
+    const delta = state === "agree" ? "The searches agree." :
+      !old ? "The one-file lookup finds nothing." :
+      "The one-file lookup adds " + ((old.at - best.at) / 60).toFixed(1).replace(/\.0$/, "") + " min.";
+    const why = best ? " The train to " + best.to + " is listed at " + hm(best.sec) +
+      " on " + dateTag(best.service) + ". It departs at " + time(best) + " on " +
+      dateTag(Math.floor(best.at / 86400)) + "." : " No train in the next six hours.";
+    const differentHead = old && best && old.head !== best.head ?
+      " The later train goes to " + old.to + "." : "";
+    $("probe-proof").textContent = delta + why + differentHead;
+    minuteRange.setAttribute("aria-valuetext", dateTag(audit.day) + " " + hm(minute*60) + ". " + delta);
+    $("return-probe").disabled = audit.day === original.day && minute === original.minute &&
+      point.id === original.board;
+    $("seek").textContent = state === "agree" ? "Find a missed train →" : "Find agreement →";
+  }
+
+  // Some entire days agree. Search the rest of the week as well, wrapping
+  // the seven-day snapshot exactly once and testing only on deliberate clicks.
+  $("seek").addEventListener("click", () => {
+    const now = Number(minuteRange.value);
+    const wantMiss = desk.compareMinute(data, point, audit.day, now).state === "agree";
+    const target = r => (r.state !== "agree") === wantMiss;
+    for (let offset = 0; offset < 7; offset++) {
+      const sample = offset ? desk.auditDay(data, point, (audit.day+offset)%7) : audit;
+      const range = sample.ranges.find(r => r.start > now && target(r)) || sample.ranges.find(target);
+      if (!range) continue;
+      probeDay.value = sample.day;
+      minuteRange.value = range.start;
+      renderDay();
+      return;
+    }
+    $("probe-proof").textContent = "No contrasting minute found this week at this boarding point.";
+  });
+  $("return-probe").addEventListener("click", resetProbe);
+  minuteRange.addEventListener("input", renderMinute);
+  for (const field of [probeBoard, probeDay]) field.addEventListener("change", renderDay);
+
+  function reference(decision) {
+    const link = $("fixture-link");
+    let id = "f8af2868", label = "Where an unsupported service stops";
+    if (decision.label === "NEXT") {
+      id = "3e90896a";
+      label = "How the service date hid a train";
+    } else if (decision.label === "FARE") {
+      id = "3b19c2d3";
+      label = "Why one ticket gets a fare";
+    } else if (decision.reason === "several_stations") {
+      id = "f662fd5b";
+      label = "When two stations need clarification";
+    } else if (decision.reason === "unknown") {
+      id = "6120c7f7";
+      label = "How an incomplete name fooled the agent";
+    } else if (["uncertain","other_intent"].includes(decision.reason)) {
+      id = "90a6f076";
+      label = "How a check lost a correct answer";
+    }
+    link.href = id === "3e90896a" ? "./?case=after-midnight&mode=calendar#traces" :
+      "tickets.html?trace=" + id + "#inspect";
+    link.textContent = label + " · " + id + " →";
+    $("fixture").hidden = false;
+  }
+
   function run({jump = false, board, manual = false} = {}) {
     if (!data || !model || !clock.value) return;
     const started = performance.now();
@@ -116,9 +233,8 @@
     const decision = desk.metro(model, aliases, q, station.value);
     const stop = decision.station;
     if (stop) station.value = stop;
-    const rows = decision.label === "NEXT" ? data.platforms.filter(p => p.name === stop).map(p => ({
-      board: p, best: desk.next(data, p, day, minute), old: desk.next(data, p, day, minute, true)
-    })).filter(r => r.best).sort((a, b) => a.best.at - b.best.at) : [];
+    const rows = decision.label === "NEXT" ? data.platforms.filter(p => p.name === stop)
+      .map(p => desk.compareMinute(data, p, day, minute)).filter(r => r.best).sort((a, b) => a.best.at - b.best.at) : [];
     const localMs = performance.now() - started;
     ticket.replaceChildren();
     $("steps").replaceChildren();
@@ -166,11 +282,13 @@
     step("01 · Station", stop || "No single boarding point was resolved.",
       named.length === 1 && stop ? "FROM TEXT" : stop ? "FROM SELECTOR" : "CHECK NAME");
     const score = decision.scores ? "Highest class score " + Math.round(Math.max(...decision.scores)*100) +
-      "%. This measures model preference, not the chance of being right." :
+      "%. This score describes model preference. Accuracy can differ." :
       "An input check requested clarification.";
     step("02 · Intent", score, decision.label + " / " + decision.reason.replaceAll("_"," ").toUpperCase());
     step("03 · " + final, detail, "LOCAL DECISION + LOOKUP · " +
       (localMs < .01 ? "<0.01" : localMs.toFixed(2)) + " ms");
+    setProbe(rows, board, day, minute);
+    reference(decision);
     $("feedback").textContent = ticket.innerText;
     output.classList.remove("printed");
     requestAnimationFrame(() => output.classList.add("printed"));
@@ -205,6 +323,7 @@
   });
   question.addEventListener("input", () => {
     selectPreset();
+    $("stale").hidden = false;
     $("feedback").textContent = "Press Ask to update the previous result.";
   });
   for (const el of [date, clock, station]) {
@@ -231,9 +350,13 @@
     for (const name of names) station.add(new Option(name, name));
     const days = ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon"];
     days.forEach((name, i) => date.add(new Option(name + " " + dateTag(i), String(i))));
+    for (const opt of date.options) probeDay.add(new Option(opt.text, opt.value));
     $("fields").disabled = false;
     const which = new URLSearchParams(location.search).get("example");
     example(Object.hasOwn(starters, which) ? which : "midnight", false);
+    if (location.hash === "#audit" && !$("audit").hidden) {
+      requestAnimationFrame(() => $("audit").scrollIntoView({block:"start"}));
+    }
   }
   start().catch(() => {
     $("fields").disabled = true;

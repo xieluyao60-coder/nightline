@@ -6,6 +6,8 @@ At **00:04** a fictional station kiosk recommends the **05:31**. The next train 
 
 **[Ask the Lille kiosk](https://xieluyao60-coder.github.io/nightline/metro.html)** · **[Change one word on a ticket](https://xieluyao60-coder.github.io/nightline/tickets.html)** · [Read the DEV submission](https://dev.to/lanterndelta/my-ai-agent-missed-a-train-by-314-minutes-every-call-succeeded-2jpj)
 
+[Find a missed train in Lille](https://xieluyao60-coder.github.io/nightline/metro.html#audit) · [Search all 864 traces](https://xieluyao60-coder.github.io/nightline/tickets.html#roots)
+
 **[Turn the station clock](https://xieluyao60-coder.github.io/nightline/#clock)** · [Watch the 38-second run](https://xieluyao60-coder.github.io/nightline/#film) · [Inspect the New Year failure](https://xieluyao60-coder.github.io/nightline/?case=new-year&mode=merged#traces) · [See four Sentry captures](https://xieluyao60-coder.github.io/nightline/#evidence)
 
 **[Find the missing 14](https://xieluyao60-coder.github.io/nightline/lab.html)** · [Replay the Quay trace](https://xieluyao60-coder.github.io/nightline/lab.html?case=unknown-N01#inspect) · [Check the Lille metro schedule](https://xieluyao60-coder.github.io/nightline/#lille)
@@ -169,6 +171,12 @@ To trace the separate, larger routing run, add `--send` to `routing_study.py` on
 - In **Explore → Agents**, match the IDs in `out/traced.json` against **Traces**, then inspect **Agent Activity**. In **Conversations** look for the printed batch ID. Expect 30 roots, 48 model calls, 30 tool calls and 15 conversations for the recorded outputs. Repeated runs get different IDs. A completed flush alone cannot confirm indexing.
 - `nightline.expected`, `nightline.choice` and `nightline.correct` are written after inference. A valid HTTP response and a completed span can accompany a wrong answer. The benchmark sends synthetic prompts, tool arguments, results and model outputs. Keep real passenger data out of it.
 
+### Follow a count to a trace
+
+[Open the local root explorer](https://xieluyao60-coder.github.io/nightline/tickets.html#roots). Choose **No tool**. The two columns contain 261 runs. Of those, 216 stopped correctly and 45 missed answers. Choose **9** in the Scope column on the missed-answer row. All nine stopped on the same supported request. Seven had answered it correctly before the change. Open one trace to see how far it got in both versions. The search accepts an eight-character trace prefix like `9b0fd734` and shows the corresponding Sentry filters.
+
+On the [Lille clock](https://xieluyao60-coder.github.io/nightline/metro.html#audit), drag from 00:16 to 00:17. At 4 Cantons on 15 December, the two searches start agreeing at that minute. Choose any boarding point. **Find a missed train** and **Find agreement** locate a contrasting minute while the original receipt stays in place. Links to Sentry evidence use earlier fictional examples. No visitor query becomes a shared trace.
+
 ### Inspect the demo locally
 
 ```sh
@@ -199,6 +207,19 @@ Both programs check the archive SHA-256. The first scans the ordinary pickup row
 | 23:00–23:59 | 50,364 | 0 | 36 | 0 |
 
 These counts describe Nightline's intentionally narrow calendar version. At 00:00 on 15 December, M1 direction 0 at 4CA099 has a departure at 00:04. Our one-day lookup offered 05:00. The overlapping lookup matched the full nine-date reference on all 151,200 queries. This is a schedule stress test. It measures neither passenger traffic nor actual service quality or the operator's trip planner. The reader is specific to this archive and is unsuitable as a general GTFS parser.
+
+### Optional interface tests
+
+These checks use Node 22. The second command checks the time bands against both searches and prints the local timetable digest. The last two commands install jsdom under the ignored `out` folder and run the offline DOM tests. The website itself has no runtime dependency on jsdom.
+
+```sh
+node desk_test.cjs
+node metro_test.cjs
+npm install --prefix out/ui --ignore-scripts --no-audit --no-fund jsdom@26.1.0
+NODE_PATH="$PWD/out/ui/node_modules" node ui_test.cjs
+```
+
+The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. Browser rendering is outside this test.
 
 ## Credits
 

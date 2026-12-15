@@ -18,7 +18,17 @@ const examples = [
   ["Quand passe le prochain métro à $ ?", "NEXT"],
   ["How much for a ticket from $ to Paris?", "ASK"],
   ["When does the next train leave $?", "NEXT"],
-  ["Next train from $ or Quay?", "ASK"]
+  ["Next train from $ or Quay?", "ASK"],
+  ["What is the next metro from $?", "NEXT"],
+  ["At what time is the next train from $?", "NEXT"],
+  ["What is the next train at $?", "NEXT"],
+  ["Quel est le prix d’un ticket à $ ?", "FARE"],
+  ["Quel est le prix d'un billet à $ ?", "FARE"],
+  ["Je voudrais connaître l’heure du prochain métro à $ ?", "NEXT"],
+  ["Quand est-ce que le prochain métro passe à $ ?", "NEXT"],
+  ["Pouvez-vous me donner le prix d'un ticket à $ ?", "FARE"],
+  ["What is the next metro from $ to Paris?", "ASK"],
+  ["Quel est le prix d'un ticket de bus à $ ?", "ASK"]
 ];
 for (const name of names) for (const [template, label] of examples) {
   const question = template.replace("$", name);
@@ -29,6 +39,8 @@ for (const name of names) for (const [template, label] of examples) {
 for (const request of ["Next train from Tokyo?", "Next train to Wazemmes?", "Train from Rihour to Lille Flandres?",
   "Next train from Lille to Paris?", "When is the next train from Rihour at 11:45?",
   "What does a train ticket for two cost?", "Next train at 4 Cantons Gardens?", "Next train from Quay?",
+  "What is the next metro from London?", "Quel est le prix d'un ticket à Paris ?",
+  "At what time is the last train?", "What is the next metro at Rihour Gardens?",
   "Where is the next bus?", "Is there a refund at Rihour?", "", "Rihour", "<script>Next train</script>"]) {
   assert.equal(desk.metro(small, aliases, request, "Rihour").label, "ASK", request);
 }
@@ -44,4 +56,4 @@ assert(desk.next(data, board, 0, 5).at > 240);
 assert.equal(desk.next(data, board, 0, 0).service, -1);
 assert.throws(() => desk.next(data, board, 7, 1));
 assert.throws(() => desk.next(data, board, 1, 1440));
-console.log("600 station checks, 48 classifier comparisons and schedule edges passed.");
+console.log(names.size * examples.length, "station checks, 48 classifier comparisons and schedule edges passed.");
