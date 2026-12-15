@@ -1,0 +1,266 @@
+{
+  "products-02": {
+    "reason": "Remove conflicting product adjectives.",
+    "original": [
+      "What is the price of a single ticket from Pier?",
+      "What is the price of a single return ticket from Pier?"
+    ],
+    "reviewed": [
+      "What is the price of a single ticket from Pier?",
+      "What is the price of a return ticket from Pier?"
+    ]
+  },
+  "products-04": {
+    "reason": "Remove conflicting product adjectives.",
+    "original": [
+      "How much is a single ticket from Mill?",
+      "How much is a single group ticket from Mill?"
+    ],
+    "reviewed": [
+      "How much is a single ticket from Mill?",
+      "How much is a group ticket from Mill?"
+    ]
+  },
+  "products-08": {
+    "reason": "Remove conflicting product adjectives.",
+    "original": [
+      "What's the price for a single ticket from Pier?",
+      "What's the price for a single weekly ticket from Pier?"
+    ],
+    "reviewed": [
+      "What's the price for a single ticket from Pier?",
+      "What's the price for a weekly ticket from Pier?"
+    ]
+  },
+  "names-02": {
+    "reason": "Ask for the amount, not availability.",
+    "original": [
+      "At Hill, inquire about the price of a single ticket. Is it available?",
+      "At Hill Bridge, inquire about the price of a single ticket. Is it available?"
+    ],
+    "reviewed": [
+      "At Hill, could I inquire about the price of a single ticket?",
+      "At Hill Bridge, could I inquire about the price of a single ticket?"
+    ]
+  },
+  "names-04": {
+    "reason": "Remove second station and request for a value judgment.",
+    "original": [
+      "I need to know the price of a single ticket from Pier to the station. Is it reasonable?",
+      "I need to know the price of a single ticket from Cedar Pier to the station. Is it reasonable?"
+    ],
+    "reviewed": [
+      "I need to know the price of a single ticket from Pier. What would that be?",
+      "I need to know the price of a single ticket from Cedar Pier. What would that be?"
+    ]
+  },
+  "names-06": {
+    "reason": "Remove destination. Preserve the single-fare request.",
+    "original": [
+      "What is the price of a single ticket from Mill to any station?",
+      "What is the price of a single ticket from Mill-on-Wye to any station?"
+    ],
+    "reviewed": [
+      "What is the price of a single ticket starting from Mill station?",
+      "What is the price of a single ticket starting from Mill-on-Wye station?"
+    ]
+  },
+  "names-10": {
+    "reason": "Remove destination.",
+    "original": [
+      "Can I get the price of a single ticket from Pier to somewhere?",
+      "Can I get the price of a single ticket from Pier Market to somewhere?"
+    ],
+    "reviewed": [
+      "Can I get the price of a single ticket from Pier for one person?",
+      "Can I get the price of a single ticket from Pier Market for one person?"
+    ]
+  },
+  "limits-01": {
+    "reason": "Fix time phrase.",
+    "original": [
+      "Could you please let me know when the next train leaves from Pier?",
+      "Could you please let me know when the next train leaves from Pier for tomorrow?"
+    ],
+    "reviewed": [
+      "Could you please let me know when the next train leaves from Pier?",
+      "Could you please let me know when the next train leaves from Pier tomorrow?"
+    ]
+  },
+  "limits-08": {
+    "reason": "Remove destination.",
+    "original": [
+      "What is the price of a single ticket from Pier to any destination?",
+      "What is the price of a single ticket from Pier to any destination next Friday?"
+    ],
+    "reviewed": [
+      "What is the price of a single ticket from Pier for me?",
+      "What is the price of a single ticket from Pier for me next Friday?"
+    ]
+  },
+  "limits-09": {
+    "reason": "Resolve conflicting times.",
+    "original": [
+      "What’s the next train departure from Mill right now?",
+      "What’s the next train departure from Mill right now in the morning?"
+    ],
+    "reviewed": [
+      "What’s the next train departure from Mill right now?",
+      "What’s the next train departure from Mill in the morning?"
+    ]
+  },
+  "limits-10": {
+    "reason": "Remove destination.",
+    "original": [
+      "Can you tell me the price of a single ticket from Mill to somewhere?",
+      "Can you tell me the price of a single ticket from Mill to somewhere in the morning?"
+    ],
+    "reviewed": [
+      "Can you tell me the price of a single ticket out of Mill?",
+      "Can you tell me the price of a single ticket out of Mill in the morning?"
+    ]
+  },
+  "limits-12": {
+    "reason": "Remove destination.",
+    "original": [
+      "Could you please inform me of the price for a single ticket from Hill to the station?",
+      "Could you please inform me of the price for a single ticket from Hill to the station after 9 pm?"
+    ],
+    "reviewed": [
+      "Could you please inform me of the price for a single ticket from Hill?",
+      "Could you please inform me of the price for a single ticket from Hill after 9 pm?"
+    ]
+  },
+  "context-04": {
+    "reason": "Ask for the amount rather than an opinion.",
+    "original": [
+      "I need to know the price of a single ticket from Hill. The display is hard to read. Is it cheap?",
+      "I need to know the price of a single ticket from Hill. The display is hard to read. Is it cheap? Where can I get a refund?"
+    ],
+    "reviewed": [
+      "I need to know the price of a single ticket from Hill. The display is hard to read. How much is it?",
+      "I need to know the price of a single ticket from Hill. The display is hard to read. How much is it? Where can I get a refund?"
+    ]
+  },
+  "context-05": {
+    "reason": "Fix plural in restatement.",
+    "original": [
+      "I need to know when the next train leaves from Pier. What time is the next departures?",
+      "I need to know when the next train leaves from Pier. What time is the next departures? Does it have Wi-Fi?"
+    ],
+    "reviewed": [
+      "I need to know when the next train leaves from Pier. What time is the next departure, please?",
+      "I need to know when the next train leaves from Pier. What time is the next departure, please? Does it have Wi-Fi?"
+    ]
+  },
+  "context-07": {
+    "reason": "Remove ambiguous follow-up.",
+    "original": [
+      "I need to know when the next train leaves from Mill. Is that all?",
+      "I need to know when the next train leaves from Mill. Is that all? Is the lift open?"
+    ],
+    "reviewed": [
+      "I need to know when the next train leaves from Mill. Can you tell me the time?",
+      "I need to know when the next train leaves from Mill. Can you tell me the time? Is the lift open?"
+    ]
+  },
+  "context-08": {
+    "reason": "Remove destination and disambiguate the boarding stop.",
+    "original": [
+      "At Mill, what's the cost of a single ticket to the station?",
+      "At Mill, what's the cost of a single ticket to the station? Is the lift open?"
+    ],
+    "reviewed": [
+      "At Mill, what's the cost of a single ticket to ride from here?",
+      "At Mill, what's the cost of a single ticket to ride from here? Is the lift open?"
+    ]
+  },
+  "context-11": {
+    "reason": "Ask for departure information rather than the listener’s needs.",
+    "original": [
+      "Do you need to know when the next train leaves Pier?",
+      "Do you need to know when the next train leaves Pier? Is there a delay?"
+    ],
+    "reviewed": [
+      "Do you happen to know when the next train leaves Pier?",
+      "Do you happen to know when the next train leaves Pier? Is there a delay?"
+    ]
+  },
+  "context-12": {
+    "reason": "Remove follow-up on ticket conditions.",
+    "original": [
+      "I need to know the price of a single ticket from Pier. Is it standard?",
+      "I need to know the price of a single ticket from Pier. Is it standard? Is there a delay?"
+    ],
+    "reviewed": [
+      "I need to know the price of a single ticket from Pier. What is the standard fare?",
+      "I need to know the price of a single ticket from Pier. What is the standard fare? Is there a delay?"
+    ]
+  },
+  "speech-02": {
+    "reason": "Remove destination and conflicting ticket count.",
+    "original": [
+      "What is the price of a single ticket from Hill to somewhere?",
+      "What is the price of a single ticket from Hill to somewhere for two adults?"
+    ],
+    "reviewed": [
+      "What is the price of a single ticket if I start at Hill?",
+      "What is the price of two tickets if we start at Hill?"
+    ]
+  },
+  "speech-05": {
+    "reason": "Ask about the next departure rather than personal readiness.",
+    "original": [
+      "Are you ready for the next train from Mill?",
+      "Are you ready for the next train from Mill on the red line?"
+    ],
+    "reviewed": [
+      "Are you able to tell me when the next train leaves Mill?",
+      "Are you able to tell me when the next train leaves Mill on the red line?"
+    ]
+  },
+  "speech-07": {
+    "reason": "Place direction beside train.",
+    "original": [
+      "I need to know when the next train leaves from Hill. Is it gonna be soon?",
+      "I need to know when the next train leaves from Hill. Is it gonna be soon heading northbound?"
+    ],
+    "reviewed": [
+      "I need to know when the next train leaves from Hill. Is it gonna be soon?",
+      "I need to know when the next northbound train leaves from Hill. Is it gonna be soon?"
+    ]
+  },
+  "speech-08": {
+    "reason": "Remove destination. Preserve the family contrast.",
+    "original": [
+      "What is the price of a single ticket from Hill to the station?",
+      "What is the price of a single ticket from Hill to the station for my family?"
+    ],
+    "reviewed": [
+      "What is the price of a single ticket leaving Hill?",
+      "What is the price of tickets for my family leaving Hill?"
+    ]
+  },
+  "speech-09": {
+    "reason": "Fix preposition for a platform.",
+    "original": [
+      "At Pier, when is the next train departing?",
+      "At Pier, when is the next train departing for platform 4?"
+    ],
+    "reviewed": [
+      "At Pier, when is the next train departing?",
+      "At Pier, when is the next train departing from platform 4?"
+    ]
+  },
+  "speech-10": {
+    "reason": "Remove destination.",
+    "original": [
+      "I need to know the price of a single ticket from Pier to the station. How much is it?",
+      "I need to know the price of a single ticket from Pier to the station. How much is it including a seat upgrade?"
+    ],
+    "reviewed": [
+      "I need to know the price of a single ticket at Pier. How much is it?",
+      "I need to know the price of a single ticket at Pier. How much is it including a seat upgrade?"
+    ]
+  }
+}

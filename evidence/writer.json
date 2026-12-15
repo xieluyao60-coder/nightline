@@ -1,0 +1,3482 @@
+[
+  {
+    "seed": 178900,
+    "family": "products",
+    "index": 0,
+    "style": "conversational, in a hurry",
+    "question": "Next train from Pier? Train departures?",
+    "reject": "format"
+  },
+  {
+    "seed": 178901,
+    "family": "products",
+    "index": 0,
+    "style": "a polite visitor",
+    "question": "When does the next train depart from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 178940,
+    "family": "products",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 178980,
+    "family": "products",
+    "index": 2,
+    "style": "one concise sentence",
+    "question": "What's the next train from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 179020,
+    "family": "products",
+    "index": 3,
+    "style": "a traveler unsure how to ask",
+    "question": "How much is a single ticket from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 179060,
+    "family": "products",
+    "index": 4,
+    "style": "casual spoken English",
+    "question": "When does the next train leave from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 179100,
+    "family": "products",
+    "index": 5,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 179140,
+    "family": "products",
+    "index": 6,
+    "style": "an indirect question",
+    "question": "What is the next train departure from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 179180,
+    "family": "products",
+    "index": 7,
+    "style": "a brief text message",
+    "question": "What's the price of a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179181,
+    "family": "products",
+    "index": 7,
+    "style": "natural, friendly English",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 179220,
+    "family": "products",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "What's the next train from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179221,
+    "family": "products",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179222,
+    "family": "products",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179223,
+    "family": "products",
+    "index": 8,
+    "style": "an informal request",
+    "question": "What's the next train from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179224,
+    "family": "products",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179225,
+    "family": "products",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "What time does the next train depart from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 179260,
+    "family": "products",
+    "index": 9,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179261,
+    "family": "products",
+    "index": 9,
+    "style": "a local with a practical question",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179262,
+    "family": "products",
+    "index": 9,
+    "style": "an informal request",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179263,
+    "family": "products",
+    "index": 9,
+    "style": "conversational, in a hurry",
+    "question": "How much for a single ticket from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 179300,
+    "family": "products",
+    "index": 10,
+    "style": "a local with a practical question",
+    "question": "When does the next train leave from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179301,
+    "family": "products",
+    "index": 10,
+    "style": "an informal request",
+    "question": "When will the next train leave from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 179340,
+    "family": "products",
+    "index": 11,
+    "style": "an informal request",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179341,
+    "family": "products",
+    "index": 11,
+    "style": "conversational, in a hurry",
+    "question": "Need price single ticket Hill? How much? ¿Ticket price Hill?",
+    "reject": "format"
+  },
+  {
+    "seed": 179342,
+    "family": "products",
+    "index": 11,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179343,
+    "family": "products",
+    "index": 11,
+    "style": "one concise sentence",
+    "question": "What is the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179344,
+    "family": "products",
+    "index": 11,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the cost of a single ticket from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 179380,
+    "family": "amenities",
+    "index": 0,
+    "style": "a traveler unsure how to ask",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179381,
+    "family": "amenities",
+    "index": 0,
+    "style": "casual spoken English",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179382,
+    "family": "amenities",
+    "index": 0,
+    "style": "a commuter with little time",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179383,
+    "family": "amenities",
+    "index": 0,
+    "style": "an indirect question",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179384,
+    "family": "amenities",
+    "index": 0,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": ""
+  },
+  {
+    "seed": 179420,
+    "family": "amenities",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179421,
+    "family": "amenities",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179422,
+    "family": "amenities",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179423,
+    "family": "amenities",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179424,
+    "family": "amenities",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179425,
+    "family": "amenities",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179426,
+    "family": "amenities",
+    "index": 1,
+    "style": "a local with a practical question",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179427,
+    "family": "amenities",
+    "index": 1,
+    "style": "an informal request",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179428,
+    "family": "amenities",
+    "index": 1,
+    "style": "conversational, in a hurry",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179429,
+    "family": "amenities",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179430,
+    "family": "amenities",
+    "index": 1,
+    "style": "one concise sentence",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179431,
+    "family": "amenities",
+    "index": 1,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179432,
+    "family": "amenities",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179433,
+    "family": "amenities",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179434,
+    "family": "amenities",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179435,
+    "family": "amenities",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179436,
+    "family": "amenities",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179437,
+    "family": "amenities",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179438,
+    "family": "amenities",
+    "index": 1,
+    "style": "a local with a practical question",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179439,
+    "family": "amenities",
+    "index": 1,
+    "style": "an informal request",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179440,
+    "family": "amenities",
+    "index": 1,
+    "style": "conversational, in a hurry",
+    "question": "How much for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179441,
+    "family": "amenities",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179442,
+    "family": "amenities",
+    "index": 1,
+    "style": "one concise sentence",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179443,
+    "family": "amenities",
+    "index": 1,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the cost of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179444,
+    "family": "amenities",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179445,
+    "family": "amenities",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179446,
+    "family": "amenities",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179447,
+    "family": "amenities",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179448,
+    "family": "amenities",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179449,
+    "family": "amenities",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179450,
+    "family": "amenities",
+    "index": 1,
+    "style": "a local with a practical question",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179451,
+    "family": "amenities",
+    "index": 1,
+    "style": "an informal request",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179452,
+    "family": "amenities",
+    "index": 1,
+    "style": "conversational, in a hurry",
+    "question": "Need price single ticket Mill? How much?",
+    "reject": "format"
+  },
+  {
+    "seed": 179453,
+    "family": "amenities",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179454,
+    "family": "amenities",
+    "index": 1,
+    "style": "one concise sentence",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179455,
+    "family": "amenities",
+    "index": 1,
+    "style": "a traveler unsure how to ask",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179456,
+    "family": "amenities",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179457,
+    "family": "amenities",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "How much is a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179458,
+    "family": "amenities",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "What is the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 179459,
+    "family": "amenities",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "What's the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891350,
+    "family": "amenities",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "At Mill, how much is a single ticket from this station?",
+    "reject": ""
+  },
+  {
+    "seed": 891410,
+    "family": "amenities",
+    "index": 2,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Hill? ¿Cuánto tiempo antes?",
+    "reject": "format"
+  },
+  {
+    "seed": 891411,
+    "family": "amenities",
+    "index": 2,
+    "style": "an indirect question",
+    "question": "At Hill, when does the next train leave? ¿How soon?",
+    "reject": "format"
+  },
+  {
+    "seed": 891412,
+    "family": "amenities",
+    "index": 2,
+    "style": "a brief text message",
+    "question": "I need to know the next train departure from Hill right now. Train leaves soon?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 891413,
+    "family": "amenities",
+    "index": 2,
+    "style": "natural, friendly English",
+    "question": "At Hill, when is the next train leaving?",
+    "reject": ""
+  },
+  {
+    "seed": 891510,
+    "family": "amenities",
+    "index": 3,
+    "style": "an indirect question",
+    "question": "Can you tell me the price of a single ticket from Hill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 891511,
+    "family": "amenities",
+    "index": 3,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 891610,
+    "family": "amenities",
+    "index": 4,
+    "style": "a brief text message",
+    "question": "When does the next train depart from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891611,
+    "family": "amenities",
+    "index": 4,
+    "style": "natural, friendly English",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891612,
+    "family": "amenities",
+    "index": 4,
+    "style": "a first-time passenger",
+    "question": "What's the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891613,
+    "family": "amenities",
+    "index": 4,
+    "style": "a local with a practical question",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891614,
+    "family": "amenities",
+    "index": 4,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train coming soon?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 891615,
+    "family": "amenities",
+    "index": 4,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891616,
+    "family": "amenities",
+    "index": 4,
+    "style": "a polite visitor",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891617,
+    "family": "amenities",
+    "index": 4,
+    "style": "one concise sentence",
+    "question": "At Pier, when will the next train depart? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 891618,
+    "family": "amenities",
+    "index": 4,
+    "style": "a traveler unsure how to ask",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891619,
+    "family": "amenities",
+    "index": 4,
+    "style": "casual spoken English",
+    "question": "I need to know when the next train leaves from Pier.",
+    "reject": "format"
+  },
+  {
+    "seed": 891620,
+    "family": "amenities",
+    "index": 4,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891621,
+    "family": "amenities",
+    "index": 4,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 891710,
+    "family": "amenities",
+    "index": 5,
+    "style": "natural, friendly English",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891711,
+    "family": "amenities",
+    "index": 5,
+    "style": "a first-time passenger",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891712,
+    "family": "amenities",
+    "index": 5,
+    "style": "a local with a practical question",
+    "question": "At Pier, can you tell me the price of a single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 891713,
+    "family": "amenities",
+    "index": 5,
+    "style": "an informal request",
+    "question": "At Pier, can I find the price of a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 891810,
+    "family": "amenities",
+    "index": 6,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891811,
+    "family": "amenities",
+    "index": 6,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891812,
+    "family": "amenities",
+    "index": 6,
+    "style": "an informal request",
+    "question": "What's the next train from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 891813,
+    "family": "amenities",
+    "index": 6,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departing now?",
+    "reject": "format"
+  },
+  {
+    "seed": 891814,
+    "family": "amenities",
+    "index": 6,
+    "style": "a polite visitor",
+    "question": "Will the next train from Mill depart soon?",
+    "reject": ""
+  },
+  {
+    "seed": 891910,
+    "family": "amenities",
+    "index": 7,
+    "style": "a local with a practical question",
+    "question": "At Mill, how much for a single ticket? Price? 🚄",
+    "reject": "format"
+  },
+  {
+    "seed": 891911,
+    "family": "amenities",
+    "index": 7,
+    "style": "an informal request",
+    "question": "I need to know the price of a single ticket from Mill. How much is it?",
+    "reject": ""
+  },
+  {
+    "seed": 892010,
+    "family": "amenities",
+    "index": 8,
+    "style": "an informal request",
+    "question": "At Hill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892011,
+    "family": "amenities",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "I need to know when the next train leaves from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 892110,
+    "family": "amenities",
+    "index": 9,
+    "style": "conversational, in a hurry",
+    "question": "At Hill, how much is a single ticket? Price? Quick, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 892111,
+    "family": "amenities",
+    "index": 9,
+    "style": "a polite visitor",
+    "question": "I would like to know the price of a standard single ticket from Hill, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 892112,
+    "family": "amenities",
+    "index": 9,
+    "style": "one concise sentence",
+    "question": "At Hill, how much is a single ticket? ?",
+    "reject": "format"
+  },
+  {
+    "seed": 892113,
+    "family": "amenities",
+    "index": 9,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know the price of a single ticket from Hill. How much does it cost?",
+    "reject": ""
+  },
+  {
+    "seed": 892210,
+    "family": "amenities",
+    "index": 10,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the next train departure from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 892310,
+    "family": "amenities",
+    "index": 11,
+    "style": "one concise sentence",
+    "question": "Could you tell me the price of a single ticket from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 892410,
+    "family": "names",
+    "index": 0,
+    "style": "an indirect question",
+    "question": "What's the next train from Hill, please?",
+    "reject": ""
+  },
+  {
+    "seed": 892510,
+    "family": "names",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket? Any politeness?",
+    "reject": "format"
+  },
+  {
+    "seed": 892511,
+    "family": "names",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "At Hill, how much is a single ticket? Any price?",
+    "reject": "format"
+  },
+  {
+    "seed": 892512,
+    "family": "names",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "I need to know the price of a single ticket from Hill today. ¿Cuánto cuesta un ticket de un vuelo desde Hill?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 892513,
+    "family": "names",
+    "index": 1,
+    "style": "a local with a practical question",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892514,
+    "family": "names",
+    "index": 1,
+    "style": "an informal request",
+    "question": "Can you tell me the price of a single ticket from Hill? ?",
+    "reject": "format"
+  },
+  {
+    "seed": 892515,
+    "family": "names",
+    "index": 1,
+    "style": "conversational, in a hurry",
+    "question": "I need to know the price of a single ticket from Hill. The display is hard to read. Is it around £5?",
+    "reject": "extra station or number"
+  },
+  {
+    "seed": 892516,
+    "family": "names",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "At Hill, inquire about the price of a single ticket. Is it available?",
+    "reject": ""
+  },
+  {
+    "seed": 892610,
+    "family": "names",
+    "index": 2,
+    "style": "natural, friendly English",
+    "question": "At Pier, when will the next train depart? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 892611,
+    "family": "names",
+    "index": 2,
+    "style": "a first-time passenger",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892612,
+    "family": "names",
+    "index": 2,
+    "style": "a local with a practical question",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892613,
+    "family": "names",
+    "index": 2,
+    "style": "an informal request",
+    "question": "What's the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892614,
+    "family": "names",
+    "index": 2,
+    "style": "conversational, in a hurry",
+    "question": "Can I know when the next train leaves from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 892710,
+    "family": "names",
+    "index": 3,
+    "style": "a first-time passenger",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892711,
+    "family": "names",
+    "index": 3,
+    "style": "a local with a practical question",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892712,
+    "family": "names",
+    "index": 3,
+    "style": "an informal request",
+    "question": "I need to know the price of a single ticket from Pier to the station. Is it reasonable?",
+    "reject": ""
+  },
+  {
+    "seed": 892810,
+    "family": "names",
+    "index": 4,
+    "style": "a local with a practical question",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892811,
+    "family": "names",
+    "index": 4,
+    "style": "an informal request",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892812,
+    "family": "names",
+    "index": 4,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when is the next train leaving? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 892813,
+    "family": "names",
+    "index": 4,
+    "style": "a polite visitor",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892814,
+    "family": "names",
+    "index": 4,
+    "style": "one concise sentence",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892815,
+    "family": "names",
+    "index": 4,
+    "style": "a traveler unsure how to ask",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892816,
+    "family": "names",
+    "index": 4,
+    "style": "casual spoken English",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892817,
+    "family": "names",
+    "index": 4,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892818,
+    "family": "names",
+    "index": 4,
+    "style": "an indirect question",
+    "question": "At Mill, when will the next train depart?",
+    "reject": ""
+  },
+  {
+    "seed": 892910,
+    "family": "names",
+    "index": 5,
+    "style": "an informal request",
+    "question": "What's the price for a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 892911,
+    "family": "names",
+    "index": 5,
+    "style": "conversational, in a hurry",
+    "question": "Can I get the price of a single ticket from Mill? ¿Qué es el precio de un ticket de Mill?",
+    "reject": "format"
+  },
+  {
+    "seed": 892912,
+    "family": "names",
+    "index": 5,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Mill to any station?",
+    "reject": ""
+  },
+  {
+    "seed": 893010,
+    "family": "names",
+    "index": 6,
+    "style": "conversational, in a hurry",
+    "question": "Hill station, when is the next train leaving? Train departure? Hill? Yeah, hurry. How soon?",
+    "reject": "format"
+  },
+  {
+    "seed": 893011,
+    "family": "names",
+    "index": 6,
+    "style": "a polite visitor",
+    "question": "I need to know the next train departure from Hill station, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 893012,
+    "family": "names",
+    "index": 6,
+    "style": "one concise sentence",
+    "question": "At Hill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893013,
+    "family": "names",
+    "index": 6,
+    "style": "a traveler unsure how to ask",
+    "question": "When does the next train leave from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893014,
+    "family": "names",
+    "index": 6,
+    "style": "casual spoken English",
+    "question": "At Hill, when is the next train leaving? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 893015,
+    "family": "names",
+    "index": 6,
+    "style": "a commuter with little time",
+    "question": "At Hill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893016,
+    "family": "names",
+    "index": 6,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893017,
+    "family": "names",
+    "index": 6,
+    "style": "a brief text message",
+    "question": "When do the next trains leave from Hill?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 893018,
+    "family": "names",
+    "index": 6,
+    "style": "natural, friendly English",
+    "question": "Can you tell me when the next train leaves from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893019,
+    "family": "names",
+    "index": 6,
+    "style": "a first-time passenger",
+    "question": "When does the next train leave from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893020,
+    "family": "names",
+    "index": 6,
+    "style": "a local with a practical question",
+    "question": "At Hill, when does the next train leave?",
+    "reject": ""
+  },
+  {
+    "seed": 893110,
+    "family": "names",
+    "index": 7,
+    "style": "a polite visitor",
+    "question": "At Hill, inquire about the price of a single ticket. Is it possible to ask about the cost of a standard single ticket from this station?",
+    "reject": "format"
+  },
+  {
+    "seed": 893111,
+    "family": "names",
+    "index": 7,
+    "style": "one concise sentence",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893112,
+    "family": "names",
+    "index": 7,
+    "style": "a traveler unsure how to ask",
+    "question": "How much is a single ticket from Hill? What's the price for one?",
+    "reject": "format"
+  },
+  {
+    "seed": 893113,
+    "family": "names",
+    "index": 7,
+    "style": "casual spoken English",
+    "question": "Need to know the price of a single ticket from Hill? ¿How much?",
+    "reject": "format"
+  },
+  {
+    "seed": 893114,
+    "family": "names",
+    "index": 7,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893115,
+    "family": "names",
+    "index": 7,
+    "style": "an indirect question",
+    "question": "At Hill, what is the price of a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 893210,
+    "family": "names",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Pier, when will the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893211,
+    "family": "names",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Pier, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 893212,
+    "family": "names",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893213,
+    "family": "names",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "I need to know when the next train leaves from Pier. What time is the next departure?",
+    "reject": ""
+  },
+  {
+    "seed": 893310,
+    "family": "names",
+    "index": 9,
+    "style": "a traveler unsure how to ask",
+    "question": "Can I get the price of a single ticket from Pier to somewhere?",
+    "reject": ""
+  },
+  {
+    "seed": 893410,
+    "family": "names",
+    "index": 10,
+    "style": "casual spoken English",
+    "question": "Will the next train from Mill leave now?",
+    "reject": ""
+  },
+  {
+    "seed": 893510,
+    "family": "names",
+    "index": 11,
+    "style": "a commuter with little time",
+    "question": "I need to know the price of a single ticket from Mill. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893511,
+    "family": "names",
+    "index": 11,
+    "style": "an indirect question",
+    "question": "At Mill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893512,
+    "family": "names",
+    "index": 11,
+    "style": "a brief text message",
+    "question": "Could you please check the price of a single ticket from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 893610,
+    "family": "limits",
+    "index": 0,
+    "style": "a first-time passenger",
+    "question": "Will the next train from Pier depart soon?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893611,
+    "family": "limits",
+    "index": 0,
+    "style": "a local with a practical question",
+    "question": "At Pier, when does the next train leave?.train?",
+    "reject": "format"
+  },
+  {
+    "seed": 893612,
+    "family": "limits",
+    "index": 0,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train coming soon?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 893613,
+    "family": "limits",
+    "index": 0,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893614,
+    "family": "limits",
+    "index": 0,
+    "style": "a polite visitor",
+    "question": "Could you please let me know when the next train leaves from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 893710,
+    "family": "limits",
+    "index": 1,
+    "style": "a local with a practical question",
+    "question": "At Pier, can you tell me the price of a single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 893711,
+    "family": "limits",
+    "index": 1,
+    "style": "an informal request",
+    "question": "At Pier, can you tell me the price of a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 893810,
+    "family": "limits",
+    "index": 2,
+    "style": "an informal request",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893811,
+    "family": "limits",
+    "index": 2,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departing now?",
+    "reject": "format"
+  },
+  {
+    "seed": 893812,
+    "family": "limits",
+    "index": 2,
+    "style": "a polite visitor",
+    "question": "I would like to know the next train departure from Mill, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 893813,
+    "family": "limits",
+    "index": 2,
+    "style": "one concise sentence",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893814,
+    "family": "limits",
+    "index": 2,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Mill. Is there a train coming?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 893815,
+    "family": "limits",
+    "index": 2,
+    "style": "casual spoken English",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893816,
+    "family": "limits",
+    "index": 2,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893817,
+    "family": "limits",
+    "index": 2,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 893818,
+    "family": "limits",
+    "index": 2,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893819,
+    "family": "limits",
+    "index": 2,
+    "style": "natural, friendly English",
+    "question": "At Mill, when does the next train leave? Train departures?",
+    "reject": "format"
+  },
+  {
+    "seed": 893820,
+    "family": "limits",
+    "index": 2,
+    "style": "a first-time passenger",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893821,
+    "family": "limits",
+    "index": 2,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893822,
+    "family": "limits",
+    "index": 2,
+    "style": "an informal request",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893823,
+    "family": "limits",
+    "index": 2,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departing now?",
+    "reject": "format"
+  },
+  {
+    "seed": 893824,
+    "family": "limits",
+    "index": 2,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the next train departure from Mill station?",
+    "reject": ""
+  },
+  {
+    "seed": 893910,
+    "family": "limits",
+    "index": 3,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, how much for a single ticket? ¿Price?",
+    "reject": "format"
+  },
+  {
+    "seed": 893911,
+    "family": "limits",
+    "index": 3,
+    "style": "a polite visitor",
+    "question": "Could you please check the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 893912,
+    "family": "limits",
+    "index": 3,
+    "style": "one concise sentence",
+    "question": "At Mill station, what's the price of one standard single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 893913,
+    "family": "limits",
+    "index": 3,
+    "style": "a traveler unsure how to ask",
+    "question": "At Mill station, what's the cost of a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 894010,
+    "family": "limits",
+    "index": 4,
+    "style": "a polite visitor",
+    "question": "At Hill station, when will the next train depart?",
+    "reject": ""
+  },
+  {
+    "seed": 894110,
+    "family": "limits",
+    "index": 5,
+    "style": "one concise sentence",
+    "question": "At Hill, how much is a single ticket? ?",
+    "reject": "format"
+  },
+  {
+    "seed": 894111,
+    "family": "limits",
+    "index": 5,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know the price of a single ticket from Hill. How much does it cost?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894112,
+    "family": "limits",
+    "index": 5,
+    "style": "casual spoken English",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894113,
+    "family": "limits",
+    "index": 5,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894114,
+    "family": "limits",
+    "index": 5,
+    "style": "an indirect question",
+    "question": "Can you tell me the price of a single ticket from Hill without the destination? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894115,
+    "family": "limits",
+    "index": 5,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894116,
+    "family": "limits",
+    "index": 5,
+    "style": "natural, friendly English",
+    "question": "Do you know the price of a single ticket from Hill? How much does it cost?",
+    "reject": "format"
+  },
+  {
+    "seed": 894117,
+    "family": "limits",
+    "index": 5,
+    "style": "a first-time passenger",
+    "question": "What's the cost of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894118,
+    "family": "limits",
+    "index": 5,
+    "style": "a local with a practical question",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": ""
+  },
+  {
+    "seed": 894210,
+    "family": "limits",
+    "index": 6,
+    "style": "a traveler unsure how to ask",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894211,
+    "family": "limits",
+    "index": 6,
+    "style": "casual spoken English",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894212,
+    "family": "limits",
+    "index": 6,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894213,
+    "family": "limits",
+    "index": 6,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894214,
+    "family": "limits",
+    "index": 6,
+    "style": "a brief text message",
+    "question": "What's the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894215,
+    "family": "limits",
+    "index": 6,
+    "style": "natural, friendly English",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894216,
+    "family": "limits",
+    "index": 6,
+    "style": "a first-time passenger",
+    "question": "Will the next train from Pier depart soon?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894217,
+    "family": "limits",
+    "index": 6,
+    "style": "a local with a practical question",
+    "question": "At Pier, when does the next train leave? ¿What’s the latest departure?",
+    "reject": "format"
+  },
+  {
+    "seed": 894218,
+    "family": "limits",
+    "index": 6,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train departure? What time?",
+    "reject": "format"
+  },
+  {
+    "seed": 894219,
+    "family": "limits",
+    "index": 6,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894220,
+    "family": "limits",
+    "index": 6,
+    "style": "a polite visitor",
+    "question": "Could you please let me know when the next train departs from Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 894310,
+    "family": "limits",
+    "index": 7,
+    "style": "casual spoken English",
+    "question": "At Pier, how much is a single ticket? ¿Cuánto cuesta un ticket de un día en Pier?",
+    "reject": "format"
+  },
+  {
+    "seed": 894311,
+    "family": "limits",
+    "index": 7,
+    "style": "a commuter with little time",
+    "question": "How much does a single ticket from Pier cost? Is it affordable?",
+    "reject": "format"
+  },
+  {
+    "seed": 894312,
+    "family": "limits",
+    "index": 7,
+    "style": "an indirect question",
+    "question": "At Pier, how much is a single ticket? ?",
+    "reject": "format"
+  },
+  {
+    "seed": 894313,
+    "family": "limits",
+    "index": 7,
+    "style": "a brief text message",
+    "question": "I need to know the price of a single ticket from Pier. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894314,
+    "family": "limits",
+    "index": 7,
+    "style": "natural, friendly English",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894315,
+    "family": "limits",
+    "index": 7,
+    "style": "a first-time passenger",
+    "question": "What's the price of a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894316,
+    "family": "limits",
+    "index": 7,
+    "style": "a local with a practical question",
+    "question": "Can I get the price of a single ticket from Pier? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894317,
+    "family": "limits",
+    "index": 7,
+    "style": "an informal request",
+    "question": "At Pier, can you tell me the price of a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894318,
+    "family": "limits",
+    "index": 7,
+    "style": "conversational, in a hurry",
+    "question": "I need to know the price of a single ticket from Pier. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894319,
+    "family": "limits",
+    "index": 7,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Pier to any destination?",
+    "reject": ""
+  },
+  {
+    "seed": 894410,
+    "family": "limits",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894411,
+    "family": "limits",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894412,
+    "family": "limits",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894413,
+    "family": "limits",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "I need to know when the next train leaves from Mill.",
+    "reject": "format"
+  },
+  {
+    "seed": 894414,
+    "family": "limits",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894415,
+    "family": "limits",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894416,
+    "family": "limits",
+    "index": 8,
+    "style": "an informal request",
+    "question": "At Mill, when does the next train leave? What time?",
+    "reject": "format"
+  },
+  {
+    "seed": 894417,
+    "family": "limits",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departure? 🚄",
+    "reject": "format"
+  },
+  {
+    "seed": 894418,
+    "family": "limits",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the next train departure from Mill station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894419,
+    "family": "limits",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894420,
+    "family": "limits",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Mill. Is there a train coming?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 894421,
+    "family": "limits",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894422,
+    "family": "limits",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894423,
+    "family": "limits",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894424,
+    "family": "limits",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894425,
+    "family": "limits",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "At Mill, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894426,
+    "family": "limits",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894427,
+    "family": "limits",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894428,
+    "family": "limits",
+    "index": 8,
+    "style": "an informal request",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894429,
+    "family": "limits",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departures? Mill train? When does the next train leave? Train departure? Mill train? When is the next train leaving? Train? Mill?",
+    "reject": "format"
+  },
+  {
+    "seed": 894430,
+    "family": "limits",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the next train departure from Mill station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894431,
+    "family": "limits",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894432,
+    "family": "limits",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Mill. Any train?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 894433,
+    "family": "limits",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "At Mill, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894434,
+    "family": "limits",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894435,
+    "family": "limits",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894436,
+    "family": "limits",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894437,
+    "family": "limits",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "I need to know when the next train leaves from Mill. ¿Cuándo sale el próximo tren por Mill?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 894438,
+    "family": "limits",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "What’s the next train departure from Mill right now?",
+    "reject": ""
+  },
+  {
+    "seed": 894510,
+    "family": "limits",
+    "index": 9,
+    "style": "an indirect question",
+    "question": "Can you tell me the price of a single ticket from Mill to somewhere?",
+    "reject": ""
+  },
+  {
+    "seed": 894610,
+    "family": "limits",
+    "index": 10,
+    "style": "a brief text message",
+    "question": "I need to know when the next train leaves from Hill. ¿Cuándo sale el próximo tren por Hill?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 894611,
+    "family": "limits",
+    "index": 10,
+    "style": "natural, friendly English",
+    "question": "At Hill station, when is the next train leaving?",
+    "reject": ""
+  },
+  {
+    "seed": 894710,
+    "family": "limits",
+    "index": 11,
+    "style": "natural, friendly English",
+    "question": "I need to know the price of a single ticket from Hill. How much does it cost?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894711,
+    "family": "limits",
+    "index": 11,
+    "style": "a first-time passenger",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894712,
+    "family": "limits",
+    "index": 11,
+    "style": "a local with a practical question",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894713,
+    "family": "limits",
+    "index": 11,
+    "style": "an informal request",
+    "question": "At Hill, how much is a single ticket? What's the price?",
+    "reject": "format"
+  },
+  {
+    "seed": 894714,
+    "family": "limits",
+    "index": 11,
+    "style": "conversational, in a hurry",
+    "question": "At Hill, how much is a single ticket? What's the price for one ticket?",
+    "reject": "format"
+  },
+  {
+    "seed": 894715,
+    "family": "limits",
+    "index": 11,
+    "style": "a polite visitor",
+    "question": "Could you please inform me of the price for a single ticket from Hill to the station?",
+    "reject": ""
+  },
+  {
+    "seed": 894810,
+    "family": "context",
+    "index": 0,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train display blurry?",
+    "reject": "format"
+  },
+  {
+    "seed": 894811,
+    "family": "context",
+    "index": 0,
+    "style": "a polite visitor",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894812,
+    "family": "context",
+    "index": 0,
+    "style": "one concise sentence",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894813,
+    "family": "context",
+    "index": 0,
+    "style": "a traveler unsure how to ask",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894814,
+    "family": "context",
+    "index": 0,
+    "style": "casual spoken English",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894815,
+    "family": "context",
+    "index": 0,
+    "style": "a commuter with little time",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894816,
+    "family": "context",
+    "index": 0,
+    "style": "an indirect question",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894817,
+    "family": "context",
+    "index": 0,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart? How about the next train?",
+    "reject": "format"
+  },
+  {
+    "seed": 894818,
+    "family": "context",
+    "index": 0,
+    "style": "natural, friendly English",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894819,
+    "family": "context",
+    "index": 0,
+    "style": "a first-time passenger",
+    "question": "I need to know when the next train leaves Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 894910,
+    "family": "context",
+    "index": 1,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Mill to any station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894911,
+    "family": "context",
+    "index": 1,
+    "style": "one concise sentence",
+    "question": "At Mill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894912,
+    "family": "context",
+    "index": 1,
+    "style": "a traveler unsure how to ask",
+    "question": "Could you tell me the price of a single ticket from Mill to somewhere? Is it reasonable?",
+    "reject": "format"
+  },
+  {
+    "seed": 894913,
+    "family": "context",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "At Mill, how much for a single ticket? Price? 🚇",
+    "reject": "format"
+  },
+  {
+    "seed": 894914,
+    "family": "context",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "I need to know the price of a single ticket from Mill. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894915,
+    "family": "context",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "At Mill, how much is a single ticket from this station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894916,
+    "family": "context",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "Can you tell me the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 894917,
+    "family": "context",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "Can you tell me the price of a single ticket from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 894918,
+    "family": "context",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "At Mill, what's the price for a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 895010,
+    "family": "context",
+    "index": 2,
+    "style": "one concise sentence",
+    "question": "At Hill station, when is the next train departure?",
+    "reject": ""
+  },
+  {
+    "seed": 895110,
+    "family": "context",
+    "index": 3,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the price for a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895111,
+    "family": "context",
+    "index": 3,
+    "style": "casual spoken English",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895112,
+    "family": "context",
+    "index": 3,
+    "style": "a commuter with little time",
+    "question": "What's the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895113,
+    "family": "context",
+    "index": 3,
+    "style": "an indirect question",
+    "question": "At Hill, what is the price of a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895114,
+    "family": "context",
+    "index": 3,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket? Any politeness?",
+    "reject": "format"
+  },
+  {
+    "seed": 895115,
+    "family": "context",
+    "index": 3,
+    "style": "natural, friendly English",
+    "question": "At Hill, how much is a single ticket? Do you want it from this station?",
+    "reject": "format"
+  },
+  {
+    "seed": 895116,
+    "family": "context",
+    "index": 3,
+    "style": "a first-time passenger",
+    "question": "I need to know the price of a single ticket from Hill today. Is it £2.50?",
+    "reject": "extra station or number"
+  },
+  {
+    "seed": 895117,
+    "family": "context",
+    "index": 3,
+    "style": "a local with a practical question",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895118,
+    "family": "context",
+    "index": 3,
+    "style": "an informal request",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895119,
+    "family": "context",
+    "index": 3,
+    "style": "conversational, in a hurry",
+    "question": "I need to know the price of a single ticket from Hill. The display is hard to read. Is it cheap?",
+    "reject": ""
+  },
+  {
+    "seed": 895210,
+    "family": "context",
+    "index": 4,
+    "style": "casual spoken English",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895211,
+    "family": "context",
+    "index": 4,
+    "style": "a commuter with little time",
+    "question": "I need to know when the next train leaves from Pier. What time is the next departures?",
+    "reject": ""
+  },
+  {
+    "seed": 895310,
+    "family": "context",
+    "index": 5,
+    "style": "a commuter with little time",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895311,
+    "family": "context",
+    "index": 5,
+    "style": "an indirect question",
+    "question": "How much does a single ticket from Pier cost?",
+    "reject": ""
+  },
+  {
+    "seed": 895410,
+    "family": "context",
+    "index": 6,
+    "style": "an indirect question",
+    "question": "At Mill, when will the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895411,
+    "family": "context",
+    "index": 6,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart? Is that right now? 🚄",
+    "reject": "format"
+  },
+  {
+    "seed": 895412,
+    "family": "context",
+    "index": 6,
+    "style": "natural, friendly English",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895413,
+    "family": "context",
+    "index": 6,
+    "style": "a first-time passenger",
+    "question": "I need to know when the next train leaves from Mill. Is that all?",
+    "reject": ""
+  },
+  {
+    "seed": 895510,
+    "family": "context",
+    "index": 7,
+    "style": "a brief text message",
+    "question": "Could you tell me the price of a single ticket from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895511,
+    "family": "context",
+    "index": 7,
+    "style": "natural, friendly English",
+    "question": "At Mill, how much is a single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 895512,
+    "family": "context",
+    "index": 7,
+    "style": "a first-time passenger",
+    "question": "At Mill, what's the cost of a single ticket to the station?",
+    "reject": ""
+  },
+  {
+    "seed": 895610,
+    "family": "context",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "Can you tell me when the next train leaves from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895611,
+    "family": "context",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895612,
+    "family": "context",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "At Hill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895613,
+    "family": "context",
+    "index": 8,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Hill, please?",
+    "reject": ""
+  },
+  {
+    "seed": 895710,
+    "family": "context",
+    "index": 9,
+    "style": "a first-time passenger",
+    "question": "I need to know the price of a single ticket from Hill today. What's the cost for one trip?",
+    "reject": ""
+  },
+  {
+    "seed": 895810,
+    "family": "context",
+    "index": 10,
+    "style": "a local with a practical question",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895811,
+    "family": "context",
+    "index": 10,
+    "style": "an informal request",
+    "question": "When does the next train depart from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 895812,
+    "family": "context",
+    "index": 10,
+    "style": "conversational, in a hurry",
+    "question": "Do you need to know when the next train leaves Pier?",
+    "reject": ""
+  },
+  {
+    "seed": 895910,
+    "family": "context",
+    "index": 11,
+    "style": "an informal request",
+    "question": "Do you sell single tickets from Pier for £5? Is that the price?",
+    "reject": "format"
+  },
+  {
+    "seed": 895911,
+    "family": "context",
+    "index": 11,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, how much for a single ticket? How much? Ticket price? 🚂❓",
+    "reject": "format"
+  },
+  {
+    "seed": 895912,
+    "family": "context",
+    "index": 11,
+    "style": "a polite visitor",
+    "question": "I need to know the price of a single ticket from Pier. Is it standard?",
+    "reject": ""
+  },
+  {
+    "seed": 896010,
+    "family": "speech",
+    "index": 0,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the next train from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896011,
+    "family": "speech",
+    "index": 0,
+    "style": "casual spoken English",
+    "question": "At Hill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896012,
+    "family": "speech",
+    "index": 0,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Hill? Are there any delays?",
+    "reject": "format"
+  },
+  {
+    "seed": 896013,
+    "family": "speech",
+    "index": 0,
+    "style": "an indirect question",
+    "question": "At Hill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896014,
+    "family": "speech",
+    "index": 0,
+    "style": "a brief text message",
+    "question": "I need to know the next train departure from Hill right now. Train leaves soon.",
+    "reject": "format"
+  },
+  {
+    "seed": 896015,
+    "family": "speech",
+    "index": 0,
+    "style": "natural, friendly English",
+    "question": "At Hill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896016,
+    "family": "speech",
+    "index": 0,
+    "style": "a first-time passenger",
+    "question": "At Hill station, when will the next train leave?",
+    "reject": ""
+  },
+  {
+    "seed": 896110,
+    "family": "speech",
+    "index": 1,
+    "style": "casual spoken English",
+    "question": "At Hill, how much is a single ticket? Any price?",
+    "reject": "format"
+  },
+  {
+    "seed": 896111,
+    "family": "speech",
+    "index": 1,
+    "style": "a commuter with little time",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896112,
+    "family": "speech",
+    "index": 1,
+    "style": "an indirect question",
+    "question": "Can you tell me the price of a single ticket from Hill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896113,
+    "family": "speech",
+    "index": 1,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896114,
+    "family": "speech",
+    "index": 1,
+    "style": "natural, friendly English",
+    "question": "Do you know the price of a single ticket from Hill? How much does it cost?",
+    "reject": "format"
+  },
+  {
+    "seed": 896115,
+    "family": "speech",
+    "index": 1,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Hill to somewhere?",
+    "reject": ""
+  },
+  {
+    "seed": 896210,
+    "family": "speech",
+    "index": 2,
+    "style": "a commuter with little time",
+    "question": "When does the next train depart from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896211,
+    "family": "speech",
+    "index": 2,
+    "style": "an indirect question",
+    "question": "Will the next train from Pier leave soon?",
+    "reject": ""
+  },
+  {
+    "seed": 896310,
+    "family": "speech",
+    "index": 3,
+    "style": "an indirect question",
+    "question": "At Pier, how much is a single ticket from this station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896311,
+    "family": "speech",
+    "index": 3,
+    "style": "a brief text message",
+    "question": "I need to know the price of a single ticket from Pier. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896312,
+    "family": "speech",
+    "index": 3,
+    "style": "natural, friendly English",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896313,
+    "family": "speech",
+    "index": 3,
+    "style": "a first-time passenger",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896314,
+    "family": "speech",
+    "index": 3,
+    "style": "a local with a practical question",
+    "question": "Can you tell me the price of a single ticket from Pier? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896315,
+    "family": "speech",
+    "index": 3,
+    "style": "an informal request",
+    "question": "At Pier, can I check the price of a single ticket?",
+    "reject": ""
+  },
+  {
+    "seed": 896410,
+    "family": "speech",
+    "index": 4,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896411,
+    "family": "speech",
+    "index": 4,
+    "style": "natural, friendly English",
+    "question": "Are you ready for the next train from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 896510,
+    "family": "speech",
+    "index": 5,
+    "style": "natural, friendly English",
+    "question": "At Mill, how much is a single ticket from this station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896511,
+    "family": "speech",
+    "index": 5,
+    "style": "a first-time passenger",
+    "question": "At Mill station, how much is a single ticket from this station? Is it reasonable?",
+    "reject": "format"
+  },
+  {
+    "seed": 896512,
+    "family": "speech",
+    "index": 5,
+    "style": "a local with a practical question",
+    "question": "At Mill, how much for a single ticket? ¿Do you need it for something?",
+    "reject": "format"
+  },
+  {
+    "seed": 896513,
+    "family": "speech",
+    "index": 5,
+    "style": "an informal request",
+    "question": "I need to know the price of a single ticket from Mill. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896514,
+    "family": "speech",
+    "index": 5,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, how much for a single ticket? ¿Price? 🚇",
+    "reject": "format"
+  },
+  {
+    "seed": 896515,
+    "family": "speech",
+    "index": 5,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the price of a single ticket from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 896610,
+    "family": "speech",
+    "index": 6,
+    "style": "a first-time passenger",
+    "question": "At Hill station, when will the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896611,
+    "family": "speech",
+    "index": 6,
+    "style": "a local with a practical question",
+    "question": "At Hill, when will the next train leave? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896612,
+    "family": "speech",
+    "index": 6,
+    "style": "an informal request",
+    "question": "At Hill, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896613,
+    "family": "speech",
+    "index": 6,
+    "style": "conversational, in a hurry",
+    "question": "I need to know when the next train leaves from Hill. Is it gonna be soon?",
+    "reject": ""
+  },
+  {
+    "seed": 896710,
+    "family": "speech",
+    "index": 7,
+    "style": "a local with a practical question",
+    "question": "Can you tell me the price of a single ticket from Hill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896711,
+    "family": "speech",
+    "index": 7,
+    "style": "an informal request",
+    "question": "At Hill, how much is a single ticket? What's the price for a ticket from this station?",
+    "reject": "format"
+  },
+  {
+    "seed": 896712,
+    "family": "speech",
+    "index": 7,
+    "style": "conversational, in a hurry",
+    "question": "I need to know the price of a single ticket from Hill. How much is it? Is it $5?",
+    "reject": "format"
+  },
+  {
+    "seed": 896713,
+    "family": "speech",
+    "index": 7,
+    "style": "a polite visitor",
+    "question": "At Hill station, could you inform me of the price for a single ticket? Thank you.",
+    "reject": "format"
+  },
+  {
+    "seed": 896714,
+    "family": "speech",
+    "index": 7,
+    "style": "one concise sentence",
+    "question": "At Hill, how much is a single ticket? ¿Cuánto cuesta un ticket de un solo día?",
+    "reject": "format"
+  },
+  {
+    "seed": 896715,
+    "family": "speech",
+    "index": 7,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know the price of a single ticket from Hill. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896716,
+    "family": "speech",
+    "index": 7,
+    "style": "casual spoken English",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896717,
+    "family": "speech",
+    "index": 7,
+    "style": "a commuter with little time",
+    "question": "At Hill, how much is a single ticket? What's the price for one?",
+    "reject": "format"
+  },
+  {
+    "seed": 896718,
+    "family": "speech",
+    "index": 7,
+    "style": "an indirect question",
+    "question": "Can you tell me the price of a single ticket from Hill station? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896719,
+    "family": "speech",
+    "index": 7,
+    "style": "a brief text message",
+    "question": "At Hill, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896720,
+    "family": "speech",
+    "index": 7,
+    "style": "natural, friendly English",
+    "question": "I need to know the price of a single ticket from Hill. How much does it cost?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896721,
+    "family": "speech",
+    "index": 7,
+    "style": "a first-time passenger",
+    "question": "What is the price of a single ticket from Hill to the station?",
+    "reject": ""
+  },
+  {
+    "seed": 896810,
+    "family": "speech",
+    "index": 8,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train departure time?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 896811,
+    "family": "speech",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896812,
+    "family": "speech",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896813,
+    "family": "speech",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Pier, when will the next train depart? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896814,
+    "family": "speech",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "What’s the next train departure from Pier right now?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896815,
+    "family": "speech",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "Are you ready for the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896816,
+    "family": "speech",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896817,
+    "family": "speech",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896818,
+    "family": "speech",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "What's the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896819,
+    "family": "speech",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "At Pier, when will the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896820,
+    "family": "speech",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "I need to know the next train departure from Pier right now, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 896821,
+    "family": "speech",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "At Pier, when does the next train leave? ¿Qué hora es el próximo tren?",
+    "reject": "format"
+  },
+  {
+    "seed": 896822,
+    "family": "speech",
+    "index": 8,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train coming now?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 896823,
+    "family": "speech",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896824,
+    "family": "speech",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896825,
+    "family": "speech",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Pier, when will the next train depart? Is the display hard to read?",
+    "reject": "format"
+  },
+  {
+    "seed": 896826,
+    "family": "speech",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896827,
+    "family": "speech",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "At Pier, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896828,
+    "family": "speech",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train depart from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896829,
+    "family": "speech",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896830,
+    "family": "speech",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "What's the next train from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896831,
+    "family": "speech",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "At Pier, when will the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896832,
+    "family": "speech",
+    "index": 8,
+    "style": "a first-time passenger",
+    "question": "Will the next train from Pier depart soon?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896833,
+    "family": "speech",
+    "index": 8,
+    "style": "a local with a practical question",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896834,
+    "family": "speech",
+    "index": 8,
+    "style": "an informal request",
+    "question": "I need to know when the next train leaves from Pier. Train departure? What time?",
+    "reject": "format"
+  },
+  {
+    "seed": 896835,
+    "family": "speech",
+    "index": 8,
+    "style": "conversational, in a hurry",
+    "question": "At Pier, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896836,
+    "family": "speech",
+    "index": 8,
+    "style": "a polite visitor",
+    "question": "Could you please let me know when the next train leaves from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896837,
+    "family": "speech",
+    "index": 8,
+    "style": "one concise sentence",
+    "question": "At Pier, when will the next train depart? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896838,
+    "family": "speech",
+    "index": 8,
+    "style": "a traveler unsure how to ask",
+    "question": "At Pier, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896839,
+    "family": "speech",
+    "index": 8,
+    "style": "casual spoken English",
+    "question": "Do they leave now from Pier? When's the next train?",
+    "reject": "format"
+  },
+  {
+    "seed": 896840,
+    "family": "speech",
+    "index": 8,
+    "style": "a commuter with little time",
+    "question": "When does the next train depart from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896841,
+    "family": "speech",
+    "index": 8,
+    "style": "an indirect question",
+    "question": "Will the next train from Pier leave soon?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896842,
+    "family": "speech",
+    "index": 8,
+    "style": "a brief text message",
+    "question": "At Pier, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896843,
+    "family": "speech",
+    "index": 8,
+    "style": "natural, friendly English",
+    "question": "At Pier, when is the next train departing?",
+    "reject": ""
+  },
+  {
+    "seed": 896910,
+    "family": "speech",
+    "index": 9,
+    "style": "conversational, in a hurry",
+    "question": "Need price single ticket Pier? How much? Fast, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 896911,
+    "family": "speech",
+    "index": 9,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Pier to any destination?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896912,
+    "family": "speech",
+    "index": 9,
+    "style": "one concise sentence",
+    "question": "Can you tell me the price of a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896913,
+    "family": "speech",
+    "index": 9,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896914,
+    "family": "speech",
+    "index": 9,
+    "style": "casual spoken English",
+    "question": "At Pier, how much is a single ticket? ¿Pier? How much for a ticket?",
+    "reject": "format"
+  },
+  {
+    "seed": 896915,
+    "family": "speech",
+    "index": 9,
+    "style": "a commuter with little time",
+    "question": "How much does a single ticket from Pier cost? Let me know the price.",
+    "reject": "format"
+  },
+  {
+    "seed": 896916,
+    "family": "speech",
+    "index": 9,
+    "style": "an indirect question",
+    "question": "At Pier, how much is a single ticket? ¿How much?",
+    "reject": "format"
+  },
+  {
+    "seed": 896917,
+    "family": "speech",
+    "index": 9,
+    "style": "a brief text message",
+    "question": "I need to know the price of a single ticket from Pier. How much does it cost?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896918,
+    "family": "speech",
+    "index": 9,
+    "style": "natural, friendly English",
+    "question": "At Pier, how much is a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896919,
+    "family": "speech",
+    "index": 9,
+    "style": "a first-time passenger",
+    "question": "What's the price of a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896920,
+    "family": "speech",
+    "index": 9,
+    "style": "a local with a practical question",
+    "question": "At Pier, can you tell me the price of a single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 896921,
+    "family": "speech",
+    "index": 9,
+    "style": "an informal request",
+    "question": "At Pier, can you tell me the price of a single ticket?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896922,
+    "family": "speech",
+    "index": 9,
+    "style": "conversational, in a hurry",
+    "question": "I need to know the price of a single ticket from Pier. How much is it?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896923,
+    "family": "speech",
+    "index": 9,
+    "style": "a polite visitor",
+    "question": "What is the price of a single ticket from Pier to any destination?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896924,
+    "family": "speech",
+    "index": 9,
+    "style": "one concise sentence",
+    "question": "Can you tell me the price of a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896925,
+    "family": "speech",
+    "index": 9,
+    "style": "a traveler unsure how to ask",
+    "question": "What's the price for a single ticket from Pier?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 896926,
+    "family": "speech",
+    "index": 9,
+    "style": "casual spoken English",
+    "question": "At Pier, how much is a single ticket? ¿Pier? How much for a ticket?",
+    "reject": "format"
+  },
+  {
+    "seed": 896927,
+    "family": "speech",
+    "index": 9,
+    "style": "a commuter with little time",
+    "question": "I need to know the price of a single ticket from Pier to the station. How much is it?",
+    "reject": ""
+  },
+  {
+    "seed": 897010,
+    "family": "speech",
+    "index": 10,
+    "style": "a polite visitor",
+    "question": "Could you please let me know the next train departure from Mill station?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897011,
+    "family": "speech",
+    "index": 10,
+    "style": "one concise sentence",
+    "question": "At Mill, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897012,
+    "family": "speech",
+    "index": 10,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Mill. Is there a train coming now?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 897013,
+    "family": "speech",
+    "index": 10,
+    "style": "casual spoken English",
+    "question": "At Mill, when does the next train leave?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897014,
+    "family": "speech",
+    "index": 10,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897015,
+    "family": "speech",
+    "index": 10,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 897016,
+    "family": "speech",
+    "index": 10,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897017,
+    "family": "speech",
+    "index": 10,
+    "style": "natural, friendly English",
+    "question": "I need to know when the next train leaves from Mill.",
+    "reject": "format"
+  },
+  {
+    "seed": 897018,
+    "family": "speech",
+    "index": 10,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897019,
+    "family": "speech",
+    "index": 10,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897020,
+    "family": "speech",
+    "index": 10,
+    "style": "an informal request",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897021,
+    "family": "speech",
+    "index": 10,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when does the next train leave? Train departures? 🚄",
+    "reject": "format"
+  },
+  {
+    "seed": 897022,
+    "family": "speech",
+    "index": 10,
+    "style": "a polite visitor",
+    "question": "I would like to know the next train departure from Mill, please.",
+    "reject": "format"
+  },
+  {
+    "seed": 897023,
+    "family": "speech",
+    "index": 10,
+    "style": "one concise sentence",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897024,
+    "family": "speech",
+    "index": 10,
+    "style": "a traveler unsure how to ask",
+    "question": "I need to know when the next train leaves from Mill. Is there a train coming now?",
+    "reject": "missing or repeated slot"
+  },
+  {
+    "seed": 897025,
+    "family": "speech",
+    "index": 10,
+    "style": "casual spoken English",
+    "question": "At Mill, when is the next train leaving?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897026,
+    "family": "speech",
+    "index": 10,
+    "style": "a commuter with little time",
+    "question": "When does the next train leave from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897027,
+    "family": "speech",
+    "index": 10,
+    "style": "an indirect question",
+    "question": "Can you tell me when the next train leaves from Mill? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 897028,
+    "family": "speech",
+    "index": 10,
+    "style": "a brief text message",
+    "question": "At Mill, when does the next train depart?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897029,
+    "family": "speech",
+    "index": 10,
+    "style": "natural, friendly English",
+    "question": "I need to know when the next train leaves from Mill.",
+    "reject": "format"
+  },
+  {
+    "seed": 897030,
+    "family": "speech",
+    "index": 10,
+    "style": "a first-time passenger",
+    "question": "When does the next train depart from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897031,
+    "family": "speech",
+    "index": 10,
+    "style": "a local with a practical question",
+    "question": "Can you tell me when the next train leaves from Mill?",
+    "reject": "duplicate form"
+  },
+  {
+    "seed": 897032,
+    "family": "speech",
+    "index": 10,
+    "style": "an informal request",
+    "question": "At Mill, when does the next train leave? ¿train?",
+    "reject": "format"
+  },
+  {
+    "seed": 897033,
+    "family": "speech",
+    "index": 10,
+    "style": "conversational, in a hurry",
+    "question": "At Mill, when is the next train leaving? Train departures? ¿Qué hora?",
+    "reject": "format"
+  },
+  {
+    "seed": 897034,
+    "family": "speech",
+    "index": 10,
+    "style": "a polite visitor",
+    "question": "Would you please let me know when the next train leaves from Mill?",
+    "reject": ""
+  },
+  {
+    "seed": 897110,
+    "family": "speech",
+    "index": 11,
+    "style": "one concise sentence",
+    "question": "At Mill station, what is the price of one standard single ticket? The display is hard to read.",
+    "reject": "format"
+  },
+  {
+    "seed": 897111,
+    "family": "speech",
+    "index": 11,
+    "style": "a traveler unsure how to ask",
+    "question": "At Mill station, what's the price for a single ticket?",
+    "reject": ""
+  }
+]
