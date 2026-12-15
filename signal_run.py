@@ -82,7 +82,7 @@ def checked_record(row, spans, trial, batch):
         if operation == "invoke_agent":
             fields = dict(batch=batch, pair=trial.phrase, model=name, variant=arm, split=trial.split,
                           action=row["action"] or "ASK", expected=trial.route or "ASK")
-            if arm in ("signal", "signal_v2"):
+            if arm in ("signal", "signal_v2", "counter_mlx"):
                 fields.update(proposal=row["reply"] or "ASK", revised=row["reply"] != row["action"])
                 for key in ("text", "probe", "margin"):
                     record[key] = row[key]

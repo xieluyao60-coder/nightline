@@ -13,6 +13,16 @@
     if (new RegExp(model.conflict).test(tokens.join(" "))) {
       return {label: "ASK", reason: "clarify"};
     }
+    const scores = distribution(model, tokens);
+    const [a, b] = [0, 1, 2].sort((i, j) => scores[j] - scores[i]);
+    if (a === 2) return {label: "ASK", reason: "other_intent", scores};
+    if (scores[a] < model.minimum || scores[a] - scores[b] < model.gap) {
+      return {label: "ASK", reason: "uncertain", scores};
+    }
+    return {label: model.labels[a], reason: "in_scope", scores};
+  }
+
+  function distribution(model, tokens) {
     const features = new Map();
     tokens.forEach((w, i) => {
       features.set("w:" + w, 2.5);
@@ -30,13 +40,7 @@
     }
     const exp = logits.map(x => Math.exp(x - Math.max(...logits)));
     const total = exp.reduce((a, b) => a + b, 0);
-    const scores = exp.map(x => x / total);
-    const [a, b] = [0, 1, 2].sort((i, j) => scores[j] - scores[i]);
-    if (a === 2) return {label: "ASK", reason: "other_intent", scores};
-    if (scores[a] < model.minimum || scores[a] - scores[b] < model.gap) {
-      return {label: "ASK", reason: "uncertain", scores};
-    }
-    return {label: model.labels[a], reason: "in_scope", scores};
+    return exp.map(x => x / total);
   }
 
   function focus(model, question) {
@@ -184,7 +188,7 @@
     return {day, counts, ranges};
   }
 
-  const api = {classify, fictional, normalize, next, stations, metro, stationMatch, compareMinute, auditDay};
+  const api = {classify, distribution, fictional, normalize, next, stations, metro, stationMatch, compareMinute, auditDay};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NightlineDesk = api;
 })(globalThis);
