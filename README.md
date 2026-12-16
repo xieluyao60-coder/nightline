@@ -268,13 +268,15 @@ node counter_test.cjs
 npm install --prefix out/ui --ignore-scripts --no-audit --no-fund jsdom@26.1.0
 NODE_PATH="$PWD/out/ui/node_modules" node ui_test.cjs
 NODE_PATH="$PWD/out/ui/node_modules" node signal_test.cjs
+NODE_PATH="$PWD/out/ui/node_modules" node morning_test.cjs
+node morning_history_test.cjs
 ```
 
-The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The new page checks 6,480 trace references, 239 overrides, live scoring of all three wordings and explicit follow-up after a refusal. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. Browser rendering is outside this test.
+The tests open all 864 comparison paths through the outcome table and search every eight-character ID. For all 840 boarding point and date combinations, they move from noon to a miss and back to agreement. The new page checks 6,480 trace references, 239 overrides, live scoring of all three wordings and explicit follow-up after a refusal. The tests also check that no extra network requests or writes to Web Storage occur in the simulated interactions. The [morning tests](morning_test.cjs) cover 61 publication delays, both receipts for every window, the label swap and each wrong arrival. Browser rendering is outside this test.
 
 ## Data for the railway and speech studies
 
-Railway data © [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/railway-traffic/), API v1, 15 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected, paired and translated calls, joined to observed movements. Provided as is without warranty. [Source terms and limitations](https://www.digitraffic.fi/en/terms-of-service/).
+Railway data © [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/railway-traffic/), API v1, 15–16 December 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected, paired and translated calls, joined to observed movements. Provided as is without warranty. [Source terms and limitations](https://www.digitraffic.fi/en/terms-of-service/).
 
 Let's Go Database © 2010–2011 Carnegie Mellon University. [Original authors and documentation](https://github.com/DialRC/LetsGoDataset/tree/8e7a60c0e20ef5550d0f653475875b3faed8999e) · [License and disclaimer](https://github.com/DialRC/LetsGoDataset/blob/8e7a60c0e20ef5550d0f653475875b3faed8999e/LICENSE). Only new aggregate results are included.
 
