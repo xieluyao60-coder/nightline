@@ -20,7 +20,7 @@ function decide(file) {
 }
 if (require.main === module) {
   const w=process.argv[2];
-  if (!/^[wm][1-6]$/.test(w)) throw Error("Pass the window identifier");
+  if (!/^w[1-6]$/.test(w)) throw Error("Pass the window identifier");
   const base=path.join(__dirname,"evidence","rail",w);
   const body=JSON.stringify(decide(base+"-board.json"))+"\n";
   if (process.argv[3]==="--write") fs.writeFileSync(base+"-kiosk.json",body,{flag:"wx"});

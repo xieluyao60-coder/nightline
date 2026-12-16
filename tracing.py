@@ -70,8 +70,6 @@ def configure(send=False, *, transport=None, routing=False, pairs=False, signal=
         environment, version = "retest", "4.1"
     if rail:
         environment, version = "rail", "5.0"
-        if os.environ.get("NIGHTLINE_RAIL_STUDY") == "morning":
-            environment, version = "morning", "5.3"
     sdk.init(
         dsn=dsn, transport=delivery, traces_sample_rate=1.0, default_integrations=False,
         before_send_span=scrub, before_send=lambda event, hint: None,
