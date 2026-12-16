@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 from answer_policy import WINDOWS
-from audit_rail import REPO, check_board, digest, file_for, metrics, valid_hash
+from audit_rail import MORNING, MORNING_PLAN, REPO, check_board, digest, file_for, metrics, valid_hash
 from rail_board import EVIDENCE, cases, epoch, read
 from rail_policy import rules
 from rail_score import settle
@@ -18,7 +18,7 @@ def verify(wave, proof, *, commits=False):
     path = file_for(wave, "board")
     board, kiosk = read(path), read(file_for(wave, "kiosk"))
     check_board(board)
-    assert wave in WINDOWS and board["wave"] == kiosk["wave"] == wave
+    assert wave in WINDOWS + MORNING and board["wave"] == kiosk["wave"] == wave
     assert kiosk["source"] == digest(path) and kiosk["credit"] == board["credit"]
     assert proof["conclusion"] == "success" and proof["status"] == "completed"
     assert proof["url"] == REPO + f"/actions/runs/{proof['databaseId']}"
@@ -26,6 +26,9 @@ def verify(wave, proof, *, commits=False):
     if commits:
         root = EVIDENCE.parent.parent
         subprocess.run(["git", "merge-base", "--is-ancestor", KIOSK_PLAN, proof["headSha"]], cwd=root, check=True)
+        if wave in MORNING:
+            subprocess.run(["git", "merge-base", "--is-ancestor", MORNING_PLAN, proof["headSha"]],
+                           cwd=root, check=True)
         for f in (path, file_for(wave, "kiosk"), root / "docs/arrivals.js", root / "publish_board.cjs"):
             version = subprocess.check_output(["git", "show", proof["headSha"] + ":" +
                                                f.relative_to(root).as_posix()], cwd=root)
@@ -48,7 +51,9 @@ def verify(wave, proof, *, commits=False):
 
 
 def score(waves=WINDOWS, *, commits=False):
-    receipts = read(EVIDENCE / "kiosk-receipts.json")
+    morning = all(w in MORNING for w in waves)
+    assert waves and (morning or all(w in WINDOWS for w in waves))
+    receipts = read(EVIDENCE / ("morning-kiosk.json" if morning else "kiosk-receipts.json"))
     batches, status, losses, close, far = {}, Counter(), [], [], []
     for w in waves:
         proof = receipts[w]

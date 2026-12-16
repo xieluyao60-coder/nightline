@@ -14,6 +14,9 @@ from rail_score import grade, join, summarize_run
 
 WAVES = tuple(f"w{i}" for i in range(1, 7))
 BASE = epoch("2026-12-15T12:00:00Z")
+MORNING = tuple(f"m{i}" for i in range(1, 7))
+MORNING_BASE = epoch("2026-12-16T03:30:00Z")
+MORNING_PLAN = "3677411d0470336af700d4f5ade790639f4a10a4"
 REPO = "https://github.com/xieluyao60-coder/nightline"
 PLAN = "defa2129df79e5827eb3950d48c7289a75453e39"
 MODELS = list(read(EVIDENCE.parent / "checkpoints.json")) + list(read(EVIDENCE / "extra.json"))
@@ -40,7 +43,8 @@ def valid_hash(s, length):
 
 def check_board(board):
     start = epoch(board["start"])
-    assert start == BASE + 1800 * WAVES.index(board["wave"])
+    base, sequence = (MORNING_BASE, MORNING) if board["wave"] in MORNING else (BASE, WAVES)
+    assert start == base + 1800 * sequence.index(board["wave"])
     assert board["credit"] == CREDIT and set(board["feeds"]) == set(NAMES)
     for station, feed in board["feeds"].items():
         assert feed["url"] == board_url(station, 80, 4)
@@ -105,7 +109,7 @@ def check_wave(w, *, commits=False, official=None):
     assert observed["picks"] == digest(file_for(w, "picks"))
     assert epoch(picks["finished"]) <= epoch(proof["createdAt"]) < epoch(source["served"])
     assert epoch(source["received"]) <= epoch(links["began"]) <= epoch(links["finished"])
-    assert source["url"] == API + "trains/2026-12-15" and valid_hash(source["sha256"], 64)
+    assert source["url"] == API + "trains/" + board["start"][:10] and valid_hash(source["sha256"], 64)
     if commits:
         root = EVIDENCE.parent.parent
         for suffix in ("board", "picks"):
@@ -113,7 +117,8 @@ def check_wave(w, *, commits=False, official=None):
             contents = subprocess.check_output(["git", "show", proof["headSha"] + ":" +
                                                 path.relative_to(root).as_posix()], cwd=root)
             assert contents == path.read_bytes(), "Published data changed after departure"
-        subprocess.run(["git", "merge-base", "--is-ancestor", PLAN, proof["headSha"]], cwd=root, check=True)
+        plan = MORNING_PLAN if w in MORNING else PLAN
+        subprocess.run(["git", "merge-base", "--is-ancestor", plan, proof["headSha"]], cwd=root, check=True)
     facts = observed["facts"]
     assert set(facts) == {r["id"] for _, rides in cases(board) for r in rides}
     for record in facts.values():
@@ -255,13 +260,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--commits", action="store_true", help="Check sealed files using a full Git checkout")
     p.add_argument("--records", type=Path, help="Also compare to Fintraffic's dated JSON response")
-    p.add_argument("--wave", action="append", choices=WAVES, help="Limit to the named windows")
+    p.add_argument("--wave", action="append", choices=WAVES + MORNING, help="Limit to the named windows")
     p.add_argument("--trace", help="Print one recorded SDK trace and its result")
     p.add_argument("--json", action="store_true")
     args = p.parse_args()
     if not __debug__:
         p.error("Run without -O to enable all checks")
     official = read(args.records) if args.records else None
+    if args.wave and {w in MORNING for w in args.wave} == {True, False}:
+        p.error("Report each date separately")
     pairs, waves = collect(args.wave or WAVES, commits=args.commits, official=official)
     report = rollup(pairs)
     if args.trace or args.json:
