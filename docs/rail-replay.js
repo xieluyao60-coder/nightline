@@ -192,7 +192,7 @@
   }
   async function verify(s, entry, network, crypto) {
     const proof = entry.proof;
-    expectation((validWave(s) || /^e[12]$/.test(s)) && proof.wave === s && /^[0-9a-f]{40}$/.test(proof.headSha)
+    expectation((validWave(s) || /^e[12]$/.test(s) || /^m[1-6]$/.test(s)) && proof.wave === s && /^[0-9a-f]{40}$/.test(proof.headSha)
       && Number.isSafeInteger(proof.databaseId), "Invalid receipt");
     expectation(crypto?.subtle, "Use a secure connection for SHA-256 checks.");
     const files = entry.hashes.kiosk ? ["board","kiosk"] : (entry.hashes.answers ? ["board","picks","answers"] : ["board","picks"]);
