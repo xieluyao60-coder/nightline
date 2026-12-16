@@ -10,12 +10,14 @@ from pathlib import Path
 
 from answer_policy import WINDOWS
 from audit_evening import EVENING, check_wave as evening_check
-from audit_rail import WAVES, collect, file_for
+from audit_rail import MORNING, WAVES, collect, file_for
 from rail_board import EVIDENCE, epoch, read
 from rail_score import summarize_run
 
 
 def local(waves, evening=False):
+    morning = bool(waves) and all(w in MORNING for w in waves)
+    assert (morning and not evening) or all(w in WAVES for w in waves)
     pairs, _ = collect(waves)
     units, patterns, effects, arms, ids = {}, Counter(), Counter(), Counter(), set()
     groups = {"rail": Counter(), "answers": Counter()}
@@ -62,6 +64,8 @@ def local(waves, evening=False):
             ids.update(traces)
             units[key] = dict(batch=data["batch"], traces=n, spans=count)
     result = dict(rail=dict(groups["rail"]), patterns=dict(patterns), effects=dict(effects))
+    if morning:
+        result["morning"] = result.pop("rail")
     if groups["answers"]:
         result.update(answers=dict(groups["answers"]), arms=dict(arms))
     if evening:
@@ -123,7 +127,8 @@ def compare_inputs(lookup):
 def compare(path):
     evidence = read(path)
     waves = evidence["windows"]
-    assert waves == [w for w in WAVES if w in waves]
+    sequence = MORNING if waves and waves[0] in MORNING else WAVES
+    assert waves == [w for w in sequence if w in waves]
     assert len(waves) == len(set(waves)) and waves
     summary, expected, forecasts = local(waves, evening=evidence.get("evening", False))
     receipts = evidence["http"]

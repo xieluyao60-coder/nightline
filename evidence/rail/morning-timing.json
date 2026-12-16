@@ -1,0 +1,56 @@
+{
+  "plan": {
+    "conclusion": "success",
+    "createdAt": "2026-12-16T02:53:00Z",
+    "databaseId": 49705289472,
+    "headSha": "3677411d0470336af700d4f5ade790639f4a10a4",
+    "name": "pages build and deployment",
+    "status": "completed",
+    "updatedAt": "2026-12-16T02:53:28Z",
+    "url": "https://github.com/xieluyao60-coder/nightline/actions/runs/49705289472"
+  },
+  "timing": {
+    "m1": {
+      "start_ms": 1797390606211,
+      "kiosk_ms": 1797390616181,
+      "full_ms": 1797390881674,
+      "kiosk_elapsed_ms": 9970,
+      "full_elapsed_ms": 275461
+    },
+    "m2": {
+      "start_ms": 1797392404171,
+      "kiosk_ms": 1797392416489,
+      "full_ms": 1797392759332,
+      "kiosk_elapsed_ms": 12317,
+      "full_elapsed_ms": 355158
+    },
+    "m3": {
+      "start_ms": 1797394204401,
+      "kiosk_ms": 1797394221550,
+      "full_ms": 1797394639395,
+      "kiosk_elapsed_ms": 17149,
+      "full_elapsed_ms": 434992
+    },
+    "m4": {
+      "start_ms": 1797396003148,
+      "kiosk_ms": 1797396026391,
+      "full_ms": 1797396420347,
+      "kiosk_elapsed_ms": 23242,
+      "full_elapsed_ms": 417198
+    },
+    "m5": {
+      "start_ms": 1797397803615,
+      "kiosk_ms": 1797397819861,
+      "full_ms": 1797398230835,
+      "kiosk_elapsed_ms": 16246,
+      "full_elapsed_ms": 427216
+    },
+    "m6": {
+      "start_ms": 1797399603964,
+      "kiosk_ms": 1797399614879,
+      "full_ms": 1797400011685,
+      "kiosk_elapsed_ms": 10920,
+      "full_elapsed_ms": 407727
+    }
+  }
+}

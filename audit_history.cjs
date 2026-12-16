@@ -16,9 +16,9 @@ const totals = values => {
   for (const v of values) n[v]=(n[v]||0)+1;
   return n;
 };
-function inventory() {
+function inventory(windows=waves, date="2026-12-15") {
   const byTrain=new Map(), pairs=[];
-  for (const w of waves) {
+  for (const w of windows) {
     const board=read(w+"-board");
     const used=new Set();
     for (const r of board.races) {
@@ -27,7 +27,7 @@ function inventory() {
       pairs.push(ids.map(id=>w+"/"+id));
     }
     for (const r of board.offers.filter(t=>used.has(t.id))) {
-      assert.equal(r.date,"2026-12-15");
+      assert.equal(r.date,date);
       if (!byTrain.has(r.number)) byTrain.set(r.number,[]);
       const served=when(board.feeds[r.origin].served);
       assert.ok(Number.isInteger(served));
@@ -71,17 +71,17 @@ function summarize(checks, pairs) {
   });
   return {calls:totals(Object.values(checks).map(c=>c.status)),pairs:totals(groups)};
 }
-function loadStream(folder,n) {
+function loadStream(folder,n,date="2026-12-15") {
   const name=path.join(folder,n+".json");
   const raw=gunzipSync(fs.readFileSync(name+".gz"));
   const meta=JSON.parse(fs.readFileSync(name+".meta"));
   const events=JSON.parse(raw);
-  assert.equal(meta.url,rail.serviceURL({date:"2026-12-15",number:n},true));
+  assert.equal(meta.url,rail.serviceURL({date,number:n},true));
   assert.equal(events.length,meta.records);
   assert.equal(createHash("sha256").update(raw).digest("hex"),meta.sha256);
   for (const e of events) {
     assert.equal(e.id.trainNumber,n);
-    assert.equal(e.id.departureDate,"2026-12-15");
+    assert.equal(e.id.departureDate,date);
   }
   events.sort((a,b)=>when(a.id.fetchDate)-when(b.id.fetchDate)||a.version-b.version);
   const {url,served,sha256,records}=meta;
@@ -147,10 +147,10 @@ function check(record, index) {
   console.log(index.byTrain.size,"services,",total,"station legs,",index.pairs.length,
     "pairs. History checks:",record.summary,"First K lead",end.at-left,"s after departure.");
 }
-function recheckDay(file) {
+function recheckDay(file, windows=waves) {
   const official=JSON.parse(fs.readFileSync(file));
   let n=0, revised=0;
-  for(const w of waves) {
+  for(const w of windows) {
     const board=read(w+"-board");
     const byId=new Map(board.offers.map(r=>[r.id,r]));
     for(const [key,fact] of Object.entries(read(w+"-results").facts)) {
@@ -176,4 +176,4 @@ else if (require.main===module) {
   if (option==="--write") fs.writeFileSync(versionFile,JSON.stringify(record)+"\n",{flag:"wx"});
   else if (folder) assert.deepEqual(record,read("history"));
 }
-module.exports={example,inventory,summarize,loadStream};
+module.exports={example,inventory,summarize,loadStream,recheckDay};
