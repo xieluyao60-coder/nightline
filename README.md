@@ -12,6 +12,8 @@ At **00:04** a fictional station kiosk recommends the **05:31**. The next train 
 
 In the [first half hour](https://xieluyao60-coder.github.io/nightline/rail.html?window=w1#score), Qwen3 8B picked the train that arrived first **92 times in 93**. Keeping both rows in place and exchanging only A and B dropped that to **6**. [Removing the menu](https://xieluyao60-coder.github.io/nightline/rail.html?pair=w1-040&view=2#context) kept all 372 replies identical. A clock check caught mistakes and also made the model redundant for this choice.
 
+[Swap A and B the following morning](https://xieluyao60-coder.github.io/nightline/rail.html#morning). For Qwen3 8B, **63/63 became 0/63** in the first half hour. All 532 decisions in the [16 December repeat](MORNING.md) beat the deadline. The clock check scored **511/532**, one more than the printed timetable. In [one 15-minute miss](https://xieluyao60-coder.github.io/nightline/rail.html?miss=m5-089#morning-misses), the train the agent originally picked arrived before the recommended train even left.
+
 [The same prompt five hours later](https://xieluyao60-coder.github.io/nightline/rail.html#twins) gave the same replies and the opposite winner. R saved 314 seconds in the afternoon and cost 774 seconds in the evening. [Compare the inputs and bound the misses](audit_twins.py) for any fixed rule that only sees those fields. The first historical forecast favoring K came **16 minutes 52 seconds after K left**. See [the version checks](evidence/rail/history.json) or [inspect the 296 helpful and 26 harmful overrides](https://xieluyao60-coder.github.io/nightline/rail.html#audit).
 
 [Watch the 30-second replay](https://xieluyao60-coder.github.io/nightline/rail.html#film) · [Text transcript](docs/rail-film.txt) · [Six windows and every late prediction](RAIL.md) · [Name the arrival time](https://xieluyao60-coder.github.io/nightline/rail.html#repair) · [Ask the opposite question](https://xieluyao60-coder.github.io/nightline/rail.html#opposite) · [Speech recognition on a deployed bus service](VOICE.md)
@@ -22,6 +24,9 @@ From a full checkout with Git and Python 3.10+, trace a single choice in either 
 python3 audit_rail.py --wave w1 --commits --trace 24c2a795
 python3 audit_rail.py --wave w1 --commits --trace 4f174eef
 python3 audit_delivery.py
+python3 audit_morning.py --commits
+python3 audit_morning.py --trace a827aec1
+python3 audit_delivery.py --file evidence/rail/morning-explore.json
 ```
 
 ## Explore the earlier experiments

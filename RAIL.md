@@ -2,6 +2,8 @@
 
 [Try the board](https://xieluyao60-coder.github.io/nightline/rail.html?trace=24c2a795#board) · [30-second replay](https://xieluyao60-coder.github.io/nightline/rail.html#film) · [Follow a trace](https://xieluyao60-coder.github.io/nightline/rail.html?trace=4f174eef&show=1#trace) · [Read a current board](https://xieluyao60-coder.github.io/nightline/rail.html#live)
 
+**[16 December follow-up](MORNING.md)** · All 532 new choices met the deadline. The mandatory clock check got 511 right. [Try the label swap and the delay slider](https://xieluyao60-coder.github.io/nightline/rail.html#morning). The original results below stand.
+
 I asked a machine which train would arrive first, published its choices and waited for the trains. All times below are **Helsinki time on 15 December 2026** (UTC+2). The artifacts contain UTC timestamps or Unix seconds. No passenger relied on these recommendations. All model calls were local.
 
 ![R 9681 departed 8 minutes and 4 seconds after K 9209. R got to Kerava 314 seconds earlier.](docs/arrival.png)

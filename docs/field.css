@@ -2,6 +2,7 @@
 #clock {margin-bottom:22px}
 .nextstop {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:64px}
 .nextstop a {border:1px solid #3a5662;border-radius:13px;text-decoration:none;font-size:19px;font-weight:620;letter-spacing:-.02em;padding:19px 25px;line-height:1.35}
+.nextstop a:last-child:nth-child(odd) {grid-column:1/-1}
 .nextstop a:hover {background:var(--ink2);border-color:var(--mint)}
 .nextstop span {display:block;color:var(--mint);text-transform:uppercase;letter-spacing:.055em;font:600 12px/1.4 var(--mono);margin-bottom:4px}
 .nextstop b {float:right;color:var(--gold)}

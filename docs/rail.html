@@ -16,19 +16,20 @@
   <script defer src="rail-history.js"></script>
   <script defer src="rail.js"></script>
   <script defer src="current.js"></script>
+  <script defer src="morning.js"></script>
 </head>
 <body id="top">
   <a href="#board" class="skip">Skip to the trains</a>
   <header class="wrap">
     <a href="./" class="brand"><img src="lantern.svg" width="38" height="38" alt="">Nightline</a>
     <nav aria-label="On this page">
-      <a href="#repair">Fix</a><a href="#trace">Trace</a><a href="#score">Results</a><a href="#opposite">Evening</a><a href="#voice">Bus calls</a><a class="link-live" href="#live">Live board ↗</a>
+      <a href="#repair">Fix</a><a href="#trace">Trace</a><a href="#score">Results</a><a href="#morning">Morning</a><a href="#opposite">Evening</a><a href="#voice">Bus calls</a><a class="link-live" href="#live">Live board ↗</a>
     </nav>
   </header>
   <main>
     <section class="wrap lead" aria-labelledby="headline">
       <div>
-        <p class="eyebrow">Helsinki region &nbsp; / &nbsp; 15 Dec 2026 &nbsp; / &nbsp; Replay</p>
+        <p class="eyebrow">Helsinki region &nbsp; / &nbsp; 15–16 Dec 2026 &nbsp; / &nbsp; Replay</p>
         <h1 id="headline">Would you wait for<br>the <em>second train?</em></h1>
         <p class="intro">Both trains stop at your station. You can catch either one. Pick the train you think will <strong>arrive first</strong>.</p>
       </div>
@@ -273,6 +274,79 @@
           <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_rail.py">Recompute it</a>
         </div>
       </section>
+      <section class="wrap section" id="morning" aria-labelledby="morning-heading">
+        <p class="eyebrow">16 Dec 2026 &nbsp; / &nbsp; Helsinki 05:30–08:30 &nbsp; / &nbsp; Fresh predictions</p>
+        <h2 id="morning-heading">What did the next morning reveal?</h2>
+        <div class="technical" id="swap-lab" hidden>
+          <p class="eyebrow">Qwen3 8B &nbsp; / &nbsp; Raw answer &nbsp; / &nbsp; No clock check</p>
+          <h3>It was right 63 times. Then I swapped two letters.</h3>
+          <p class="note">Which train gets to Tikkurila first from Helsinki? The model saw the times shifted by three hours and fictional station names. Try changing just the labels.</p>
+          <div class="cluster swap-actions" role="group" aria-label="Train labels">
+            <button id="swap-normal" aria-pressed="true">Original A, B</button>
+            <button id="swap-letters" aria-pressed="false">Swap to B, A</button>
+          </div>
+          <div id="swap-options"></div>
+          <p id="swap-result" role="status"></p>
+          <p class="note" id="swap-aggregate"></p>
+          <label class="swap-choice" for="swap-window">Compare raw replies across a departure window
+            <select id="swap-window"></select>
+          </label>
+          <div id="swap-counts" aria-live="polite"></div>
+          <p id="swap-note" class="note"></p>
+          <details>
+            <summary>See both model calls and the linked result</summary>
+            <p class="note" id="swap-trace"></p>
+            <pre id="swap-inputs"></pre>
+          </details>
+        </div>
+        <p class="intro">On 15 December the full batch missed 299 deadlines. The next morning I ran all eleven models on six new boards of departures, kept the laptop on power and published the answers as soon as the checks passed.</p>
+        <p id="morning-report" class="note">The new sample covered 532 choices across 162 trains. The printed timetable alone scored 510/532. Always taking the first scheduled departure scored 468/532.</p>
+        <div class="metrics" aria-label="Observed results">
+          <div><span>15 Dec · full batch</span><strong>273/581</strong><small>46.99% · 299 late</small></div>
+          <div><span>16 Dec · full batch</span><strong>511/532</strong><small>96.05% · 0 late</small></div>
+          <div><span>16 Dec · instant kiosk</span><strong>511/532</strong><small>Same pairs, separate timestamp</small></div>
+        </div>
+        <p class="note">The final check always picks the earlier posted arrival. The kiosk can do that directly. Different trains ran on the two dates. A higher score here cannot establish that the models learned or that power alone made the difference.</p>
+        <details class="technical" id="morning-misses" hidden>
+          <summary id="morning-miss-title">What fooled the clock check?</summary>
+          <label for="morning-miss">Choose a missed arrival</label>
+          <select id="morning-miss"></select>
+          <div id="morning-miss-view" aria-live="polite" aria-atomic="true"></div>
+          <p class="note">Helsinki times. Due out is the scheduled departure. Due in is the original arrival estimate, or the timetable when marked with an asterisk. Select a train for its recorded journey or open its forecast history. The one-minute check uses archived estimates and cannot change the score.</p>
+        </details>
+        <div class="technical" id="morning-sim" hidden>
+          <div class="morning-heading">
+            <h3>Delay the full batch</h3>
+            <button id="morning-reset">Reset to recorded times</button>
+          </div>
+          <p class="note">Keep the picks and actual journeys fixed. A prediction earns zero when it reaches either train’s scheduled or actual departure.</p>
+          <div class="morning-panel">
+            <label for="morning-delay">Extra time to publish <output id="morning-extra" for="morning-delay"></output></label>
+            <input type="range" id="morning-delay" min="0" max="60" step="1" value="0" aria-describedby="morning-explain">
+            <div class="morning-marks" aria-hidden="true"><span>As recorded</span><span>+30 min</span><span>+60 min</span></div>
+          </div>
+          <p id="morning-explain" role="status"></p>
+          <div class="morning-legend"><span>Won</span><span>Arrived later</span><span>Late or unresolved</span></div>
+          <div id="morning-bars"></div>
+          <p class="note" id="morning-key">Rows show local departure windows. Check either publication against GitHub with the controls below.</p>
+          <div class="cluster morning-proof">
+            <label for="morning-wave">Receipt</label>
+            <select id="morning-wave"></select>
+            <a id="morning-fast">Kiosk</a>
+            <a id="morning-models">Full batch</a>
+            <button id="morning-verify">Verify both on GitHub</button>
+          </div>
+          <p id="morning-timing" class="note"></p>
+          <p id="morning-verified" role="status"></p>
+          <p class="note">Verification sends standard requests to GitHub for the original workflow times, commit IDs and file hashes. The slider stays in your browser.</p>
+        </div>
+        <p class="note" id="morning-error" role="status"></p>
+        <div class="cluster study-links">
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/main/MORNING.md">Model results and misses</a>
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/3677411d0470336af700d4f5ade790639f4a10a4/MORNING_PLAN.md">Morning protocol</a>
+          <a href="https://github.com/xieluyao60-coder/nightline/blob/main/audit_morning.py">Recompute every deadline</a>
+        </div>
+      </section>
       <section class="wrap section" id="opposite" aria-labelledby="opposite-heading" hidden>
         <p class="eyebrow">Two new half hours &nbsp; / &nbsp; One model &nbsp; / &nbsp; Helsinki region</p>
         <h2 id="opposite-heading">Ask the opposite question.</h2>
@@ -339,7 +413,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <p>Rail data © <a href="https://www.digitraffic.fi/en/railway-traffic/">Fintraffic / digitraffic.fi</a>, API v1. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Archived 15 Dec 2026 and as fetched for the optional live check. We filter and pair trains, convert clocks and join observations. Provided as is, without warranty. <a href="https://www.digitraffic.fi/en/terms-of-service/">Terms and limitations</a>.</p>
+    <p>Rail data © <a href="https://www.digitraffic.fi/en/railway-traffic/">Fintraffic / digitraffic.fi</a>, API v1. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Archived 15–16 Dec 2026 and as fetched for the optional live check. We filter and pair trains, convert clocks and join observations. Provided as is, without warranty. <a href="https://www.digitraffic.fi/en/terms-of-service/">Terms and limitations</a>.</p>
     <div class="cluster">
       <a href="./">The 24:17 train</a><a href="signal.html">The switch</a><a href="metro.html">Lille</a>
       <a href="https://github.com/xieluyao60-coder/nightline">Source</a><a href="#top">Back to top ↑</a>

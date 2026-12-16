@@ -124,6 +124,24 @@ def compare_inputs(lookup):
                 assert obs[arm + "Outputs"] == [row["replies"][key]["text"] for key in stages]
 
 
+def compare_morning_roots(observation, receipts, waves):
+    """Recreate both Explore tables using only the decisions published before departure."""
+    assert list(waves) == list(MORNING)
+    when = epoch(observation["asOf"])
+    assert all(epoch(receipts[w + "-forecast"]["last"]) <= when for w in waves)
+    model = observation["checkpoint"]
+    assert model == "Qwen3-8B-4bit"
+    names, replies = Counter(), Counter()
+    for wave in waves:
+        for run in read(file_for(wave, "picks"))["runs"]:
+            names[run["model"]] += 1
+            if run["model"] == model:
+                replies[run["labels"]] += 1
+    assert dict(names) == observation["models"]
+    assert dict(replies) == observation["replies"]
+    assert sum(n for letters, n in replies.items() if letters[0] == letters[2]) == observation["sameLetter"]
+
+
 def compare(path):
     evidence = read(path)
     waves = evidence["windows"]
@@ -141,6 +159,10 @@ def compare(path):
         assert all(receipt[k] == v for k, v in values.items())
         assert values["traces"] <= receipt["accepted"] <= values["spans"]
         assert epoch(receipt["first"]) <= epoch(receipt["last"]) <= epoch(evidence["asOf"])
+    if waves == list(MORNING):
+        assert "hurtLookup" in evidence
+        assert epoch(evidence["forecastRead"]["asOf"]) <= epoch(evidence["asOf"])
+        compare_morning_roots(evidence["forecastRead"], receipts, waves)
     actual = evidence["explore"]
     assert actual == expected, (actual, expected)
     example = evidence["lookup"]
@@ -148,8 +170,10 @@ def compare(path):
     linked = read(file_for(key.split("-")[0], "links"))["links"][example["forecast"]][0]
     assert example["case"] == key and example["effect"] == effect and example["spans"] == 1
     assert len(example["resultTracePrefix"]) >= 8 and linked.startswith(example["resultTracePrefix"])
-    if "hurtLookup" in evidence:
-        hurt = evidence["hurtLookup"]
+    for field in ("hurtLookup", "delayLookup"):
+        if field not in evidence:
+            continue
+        hurt = evidence[field]
         key, effect = forecasts[hurt["forecast"]]
         link = read(file_for(key.split("-")[0], "links"))["links"][hurt["forecast"]][0]
         assert hurt["case"] == key and hurt["effect"] == effect == "hurt" and hurt["spans"] == 1

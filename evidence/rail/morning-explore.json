@@ -1,0 +1,222 @@
+{
+  "windows": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6"
+  ],
+  "http": {
+    "m1-forecast": {
+      "wave": "m1",
+      "batch": "28178b8311",
+      "phase": "forecast",
+      "accepted": 737,
+      "traces": 693,
+      "spans": 4851,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T03:15:31Z",
+      "last": "2026-12-16T03:18:35Z"
+    },
+    "m2-forecast": {
+      "wave": "m2",
+      "batch": "0a67a11ca6",
+      "phase": "forecast",
+      "accepted": 915,
+      "traces": 858,
+      "spans": 6006,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T03:46:51Z",
+      "last": "2026-12-16T03:50:30Z"
+    },
+    "m3-forecast": {
+      "wave": "m3",
+      "batch": "6e413abe17",
+      "phase": "forecast",
+      "accepted": 1115,
+      "traces": 1045,
+      "spans": 7315,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T04:18:10Z",
+      "last": "2026-12-16T04:22:48Z"
+    },
+    "m4-forecast": {
+      "wave": "m4",
+      "batch": "76abac45b4",
+      "phase": "forecast",
+      "accepted": 1122,
+      "traces": 1056,
+      "spans": 7392,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T04:48:05Z",
+      "last": "2026-12-16T04:52:53Z"
+    },
+    "m5-forecast": {
+      "wave": "m5",
+      "batch": "01d7ce1b8c",
+      "phase": "forecast",
+      "accepted": 1192,
+      "traces": 1122,
+      "spans": 7854,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T05:18:30Z",
+      "last": "2026-12-16T05:23:38Z"
+    },
+    "m6-forecast": {
+      "wave": "m6",
+      "batch": "144989b528",
+      "phase": "forecast",
+      "accepted": 1145,
+      "traces": 1078,
+      "spans": 7546,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T05:48:13Z",
+      "last": "2026-12-16T05:53:14Z"
+    },
+    "m1-settle": {
+      "wave": "m1",
+      "batch": "28178b8311",
+      "phase": "settle",
+      "accepted": 693,
+      "traces": 693,
+      "spans": 693,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T04:39:23Z",
+      "last": "2026-12-16T04:42:25Z"
+    },
+    "m2-settle": {
+      "wave": "m2",
+      "batch": "0a67a11ca6",
+      "phase": "settle",
+      "accepted": 858,
+      "traces": 858,
+      "spans": 858,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T05:10:27Z",
+      "last": "2026-12-16T05:14:10Z"
+    },
+    "m3-settle": {
+      "wave": "m3",
+      "batch": "6e413abe17",
+      "phase": "settle",
+      "accepted": 1045,
+      "traces": 1045,
+      "spans": 1045,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T05:40:31Z",
+      "last": "2026-12-16T05:45:01Z"
+    },
+    "m4-settle": {
+      "wave": "m4",
+      "batch": "76abac45b4",
+      "phase": "settle",
+      "accepted": 1056,
+      "traces": 1056,
+      "spans": 1056,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T06:09:27Z",
+      "last": "2026-12-16T06:14:15Z"
+    },
+    "m5-settle": {
+      "wave": "m5",
+      "batch": "01d7ce1b8c",
+      "phase": "settle",
+      "accepted": 1122,
+      "traces": 1122,
+      "spans": 1122,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T06:39:57Z",
+      "last": "2026-12-16T06:44:59Z"
+    },
+    "m6-settle": {
+      "wave": "m6",
+      "batch": "144989b528",
+      "phase": "settle",
+      "accepted": 1078,
+      "traces": 1078,
+      "spans": 1078,
+      "status": 200,
+      "limited": 0,
+      "first": "2026-12-16T07:09:26Z",
+      "last": "2026-12-16T07:14:19Z"
+    }
+  },
+  "forecastRead": {
+    "asOf": "2026-12-16T05:56:08Z",
+    "models": {
+      "Qwen3-1.7B-4bit": 532,
+      "Qwen3-4B-4bit": 532,
+      "Qwen3-0.6B-4bit": 532,
+      "Qwen3-8B-4bit": 532,
+      "granite-4.0-h-1b-4bit": 532,
+      "Qwen3.5-0.8B-4bit": 532,
+      "lille-130m-instruct-8bit": 532,
+      "Qwen2.5-0.5B-Instruct-4bit": 532,
+      "SmolLM2-135M-Instruct-8bit": 532,
+      "SmolLM2-360M-Instruct-6bit": 532,
+      "h2o-danube2-1.8b-chat-4bit": 532
+    },
+    "replies": {
+      "AAAB": 343,
+      "ABAB": 85,
+      "BABA": 45,
+      "AAAA": 38,
+      "BAAA": 21
+    },
+    "checkpoint": "Qwen3-8B-4bit",
+    "sameLetter": 511
+  },
+  "lookup": {
+    "case": "m1-023",
+    "forecast": "810d255326f24aae995ce775c74cbcc1",
+    "effect": "unchanged",
+    "resultTracePrefix": "e4be8c98",
+    "spans": 1
+  },
+  "hurtLookup": {
+    "case": "m2-031",
+    "forecast": "48f6225417104b6794c97b751d059446",
+    "effect": "hurt",
+    "resultTracePrefix": "8d463da2",
+    "spans": 1
+  },
+  "asOf": "2026-12-16T07:16:50Z",
+  "explore": {
+    "morning": {
+      "gen_ai.chat": 23408,
+      "gen_ai.execute_tool": 11704,
+      "gen_ai.invoke_agent": 5852,
+      "rail.settle": 5852
+    },
+    "patterns": {
+      "letter": 784,
+      "train": 298,
+      "row": 3168,
+      "mixed": 1602
+    },
+    "effects": {
+      "helped": 522,
+      "hurt": 106,
+      "unchanged": 5224
+    }
+  },
+  "delayLookup": {
+    "case": "m5-089",
+    "forecast": "a827aec1766d402a9ad45e26ed6a5187",
+    "effect": "hurt",
+    "resultTracePrefix": "b588367e",
+    "spans": 1
+  }
+}

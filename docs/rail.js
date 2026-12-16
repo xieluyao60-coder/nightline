@@ -1178,7 +1178,7 @@
     if (!book.rows.some(item=>item.k===key)) key=book.featured.example;
     await jump(key,model,{initial:true,arm,view:[0,1,2,3].includes(candidateView)?candidateView:0,
       reveal:params.get("show")==="1"});
-    if (["#audit","#twins","#cost","#film","#kiosk-result","#trace","#board","#score","#search","#voice","#live","#seal","#repair","#opposite","#context"].includes(location.hash))
+    if (["#audit","#twins","#cost","#film","#kiosk-result","#trace","#board","#score","#search","#voice","#live","#seal","#repair","#morning","#morning-misses","#opposite","#context"].includes(location.hash))
       $(location.hash.slice(1)).scrollIntoView({block:"start"});
   }
   speech().catch(()=>{$("voice-panel").textContent="The local speech summary could not be loaded. See Every denominator below.";});
